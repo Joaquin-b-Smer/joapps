@@ -12,7 +12,7 @@ export const newsItems = [
     summary:
       'Ya podés acceder de forma directa y gratuita a PDFNauta desde el catálogo de JoApps para convertir, unir, dividir, comprimir, firmar y proteger documentos PDF.',
     actionLabel: 'Abrir PDFNauta',
-    actionUrl: 'https://pdfnauta.netlify.app',
+    actionUrl: 'https://pdfnauta.pages.dev',
   },
   {
     id: 'herramientas-en-desarrollo',
