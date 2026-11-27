@@ -1,12 +1,13 @@
-import { ExternalLink, Instagram, Video } from 'lucide-react';
+import { ExternalLink, Instagram, Mail, Video } from 'lucide-react';
 import { siteConfig } from '../../data/siteConfig';
 import styles from './SocialLinks.module.css';
 
-export function SocialLinks() {
+export function SocialLinks({ includeEmail = false }) {
   const { instagram, tiktok } = siteConfig.social;
+  const email = siteConfig.contact.email;
 
   return (
-    <div className={styles.list} aria-label="Redes sociales de JoApps">
+    <div className={styles.list} aria-label="Canales oficiales de JoApps">
       {instagram.url && (
         <a
           href={instagram.url}
@@ -34,6 +35,13 @@ export function SocialLinks() {
             {tiktok.label} ({tiktok.handle})
           </span>
           <ExternalLink size={13} aria-hidden="true" />
+        </a>
+      )}
+
+      {includeEmail && email && (
+        <a href={`mailto:${email}`} className={styles.linkActive}>
+          <Mail size={16} className={styles.icon} aria-hidden="true" />
+          <span>Correo electrónico ({email})</span>
         </a>
       )}
     </div>
