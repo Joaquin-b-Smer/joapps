@@ -136,13 +136,13 @@ export function DevelopmentServices() {
               </button>
             </div>
 
-            <form action="https://formsubmit.co/JoApps.info@gmail.com" method="POST">
-              <input type="hidden" name="_subject" value="Nueva consulta JoApps" />
-              <input type="hidden" name="_captcha" value="false" />
-              <input type="hidden" name="_template" value="table" />
+            <form action="https://api.web3forms.com/submit" method="POST">
+              <input type="hidden" name="access_key" value="e064131f-a674-43a0-83aa-6300985ff9af" />
+              <input type="hidden" name="subject" value="Nueva consulta JoApps" />
+              <input type="hidden" name="from_name" value="JoApps Web" />
               <input
                 type="hidden"
-                name="_next"
+                name="redirect"
                 value="https://joapps.netlify.app/gracias.html"
               />
 
