@@ -68,7 +68,7 @@ export function Footer({ onOpenLegal }) {
                   Instagram ({siteConfig.social.instagram.handle})
                 </a>
               </li>
-              {siteConfig.social.tiktok.url ? (
+              {siteConfig.social.tiktok.url && (
                 <li>
                   <a
                     href={siteConfig.social.tiktok.url}
@@ -79,19 +79,11 @@ export function Footer({ onOpenLegal }) {
                     TikTok ({siteConfig.social.tiktok.handle})
                   </a>
                 </li>
-              ) : (
-                <li className={styles.mutedItem}>TikTok (próximamente)</li>
               )}
-              {siteConfig.contact.email ? (
+              {siteConfig.contact.email && (
                 <li>
                   <a href={`mailto:${siteConfig.contact.email}`} className={styles.link}>
                     {siteConfig.contact.email}
-                  </a>
-                </li>
-              ) : (
-                <li>
-                  <a href="#sugerir" className={styles.link}>
-                    Sugerí una aplicación
                   </a>
                 </li>
               )}

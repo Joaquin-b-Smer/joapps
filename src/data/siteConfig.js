@@ -18,15 +18,14 @@ export const siteConfig = {
     },
     tiktok: {
       label: 'TikTok',
-      handle: 'Próximamente',
-      // Pegá acá la URL oficial de TikTok cuando esté disponible (ej: 'https://www.tiktok.com/@tuusuario')
-      url: '',
+      handle: '@joapps1',
+      url: 'https://www.tiktok.com/@joapps1?_r=1&_t=ZS-9Bl74btgdIF',
     },
   },
 
-  // Contacto real (sin direcciones inventadas; dejalo vacío hasta contar con tu casilla definitiva)
+  // Contacto oficial
   contact: {
-    email: '', // Ej: 'hola@joapps.com.ar'
+    email: 'joapps.info@gmail.com',
     // Número internacional sin signos ni espacios para WhatsApp comercial (ej: '5491112345678')
     whatsappNumber: '',
     whatsappDefaultMessage:

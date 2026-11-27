@@ -4,7 +4,7 @@ import { SocialLinks } from '../SocialLinks/SocialLinks';
 import styles from './Contact.module.css';
 
 export function Contact() {
-  const hasEmail = Boolean(siteConfig.contact.email);
+  const email = siteConfig.contact.email;
 
   return (
     <section id="contacto" className="section" aria-labelledby="contacto-heading">
@@ -32,13 +32,9 @@ export function Contact() {
                 Correo electrónico
               </div>
               <p className={styles.channelValue}>
-                {hasEmail ? (
-                  <a href={`mailto:${siteConfig.contact.email}`} className={styles.emailLink}>
-                    {siteConfig.contact.email}
-                  </a>
-                ) : (
-                  'Casilla oficial en preparación. Se publicará aquí apenas esté habilitada.'
-                )}
+                <a href={`mailto:${email}`} className={styles.emailLink}>
+                  {email}
+                </a>
               </p>
             </div>
 
@@ -48,15 +44,11 @@ export function Contact() {
                 Sugerencias y presupuestos
               </div>
               <p className={styles.channelValue}>
-                Usá el formulario de{' '}
-                <a href="#sugerir" className={styles.emailLink}>
-                  Sugerí una aplicación
-                </a>{' '}
-                para nuevas ideas o la sección de{' '}
-                <a href="#desarrollo" className={styles.emailLink}>
-                  Desarrollo a medida
-                </a>{' '}
-                para proyectos comerciales.
+                Para sugerencias y consultas de presupuestos, escribinos a{' '}
+                <a href={`mailto:${email}`} className={styles.emailLink}>
+                  {email}
+                </a>
+                .
               </p>
             </div>
           </div>

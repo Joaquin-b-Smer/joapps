@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import {
   Briefcase,
   CalendarCheck,
@@ -11,7 +11,7 @@ import {
   X,
 } from 'lucide-react';
 import { siteConfig } from '../../data/siteConfig';
-import { submitNetlifyForm } from '../../utils/forms';
+import { buildMailtoUrl } from '../../utils/forms';
 import styles from './DevelopmentServices.module.css';
 
 const SERVICES = [
@@ -51,12 +51,12 @@ export function DevelopmentServices() {
   const [showForm, setShowForm] = useState(false);
   const [nombre, setNombre] = useState('');
   const [email, setEmail] = useState('');
-  const [tipoServicio, setTipoServicio] = useState('Sistema de turnos');
+  const [tipoServicio, setTipoServicio] = useState(SERVICES[0].title);
   const [detalle, setDetalle] = useState('');
   const [botField, setBotField] = useState('');
-  const [submitting, setSubmitting] = useState(false);
   const [feedback, setFeedback] = useState(null);
 
+  const destinationEmail = siteConfig.contact.email;
   const hasWhatsApp = Boolean(siteConfig.contact.whatsappNumber);
   const whatsappUrl = hasWhatsApp
     ? `https://wa.me/${siteConfig.contact.whatsappNumber}?text=${encodeURIComponent(
@@ -64,55 +64,53 @@ export function DevelopmentServices() {
       )}`
     : '';
 
-  async function handleSubmit(event) {
-    event.preventDefault();
-    setFeedback(null);
+  const mailtoUrl = useMemo(() => {
+    const lines = ['Hola JoApps, quisiera consultar por el desarrollo de una aplicación a medida:', ''];
 
+    if (nombre.trim()) {
+      lines.push(`Nombre: ${nombre.trim()}`);
+    }
+    if (email.trim()) {
+      lines.push(`Correo electrónico: ${email.trim()}`);
+    }
+    if (tipoServicio.trim()) {
+      lines.push(`Tipo de solución: ${tipoServicio.trim()}`);
+    }
+    if (detalle.trim()) {
+      lines.push(`Descripción de la idea o necesidad:\n${detalle.trim()}`);
+    } else {
+      lines.push('Descripción de la idea o necesidad: ');
+    }
+
+    return buildMailtoUrl({
+      to: destinationEmail,
+      subject: `Consulta de presupuesto (${tipoServicio}) — JoApps`,
+      body: lines.join('\n'),
+    });
+  }, [destinationEmail, nombre, email, tipoServicio, detalle]);
+
+  function showPreparedNotice() {
+    setFeedback({
+      type: 'local',
+      message: `Se preparó tu consulta en tu programa de correo dirigida a ${destinationEmail}. Recordá presionar “Enviar” allí para completar el envío.`,
+    });
+  }
+
+  function handleLinkClick(event) {
+    if (botField.trim() !== '') {
+      event.preventDefault();
+      return;
+    }
+    showPreparedNotice();
+  }
+
+  function handleSubmit(event) {
+    event.preventDefault();
     if (botField.trim() !== '') {
       return;
     }
-
-    if (nombre.trim().length < 2) {
-      setFeedback({ type: 'error', message: 'Por favor ingresá tu nombre.' });
-      return;
-    }
-
-    if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-      setFeedback({
-        type: 'error',
-        message: 'Ingresá un correo electrónico válido para poder responderte.',
-      });
-      return;
-    }
-
-    if (detalle.trim().length < 12) {
-      setFeedback({
-        type: 'error',
-        message: 'Contanos brevemente qué necesitás desarrollar (al menos 12 caracteres).',
-      });
-      return;
-    }
-
-    setSubmitting(true);
-    const result = await submitNetlifyForm('solicitud-presupuesto', {
-      'bot-field': botField,
-      nombre: nombre.trim(),
-      email: email.trim(),
-      tipoServicio,
-      detalle: detalle.trim(),
-    });
-    setSubmitting(false);
-
-    if (result.ok) {
-      setFeedback({ type: 'success', message: result.message });
-      setNombre('');
-      setEmail('');
-      setDetalle('');
-    } else if (result.mode === 'local') {
-      setFeedback({ type: 'local', message: result.message });
-    } else {
-      setFeedback({ type: 'error', message: result.message });
-    }
+    showPreparedNotice();
+    window.location.href = mailtoUrl;
   }
 
   return (
@@ -195,15 +193,7 @@ export function DevelopmentServices() {
               </button>
             </div>
 
-            <form
-              name="solicitud-presupuesto"
-              method="POST"
-              data-netlify="true"
-              netlify-honeypot="bot-field"
-              onSubmit={handleSubmit}
-              noValidate
-            >
-              <input type="hidden" name="form-name" value="solicitud-presupuesto" />
+            <form onSubmit={handleSubmit} noValidate>
               <p className={styles.honeypot}>
                 <label>
                   No completar este campo:
@@ -218,13 +208,12 @@ export function DevelopmentServices() {
               <div className={styles.formGrid}>
                 <div className={styles.field}>
                   <label htmlFor="budget-name" className={styles.label}>
-                    Nombre *
+                    Nombre
                   </label>
                   <input
                     id="budget-name"
                     name="nombre"
                     type="text"
-                    required
                     value={nombre}
                     onChange={(event) => setNombre(event.target.value)}
                     placeholder="Tu nombre"
@@ -234,13 +223,12 @@ export function DevelopmentServices() {
 
                 <div className={styles.field}>
                   <label htmlFor="budget-email" className={styles.label}>
-                    Correo electrónico *
+                    Correo electrónico
                   </label>
                   <input
                     id="budget-email"
                     name="email"
                     type="email"
-                    required
                     value={email}
                     onChange={(event) => setEmail(event.target.value)}
                     placeholder="tu@email.com"
@@ -270,12 +258,11 @@ export function DevelopmentServices() {
 
               <div className={styles.field} style={{ marginTop: '14px' }}>
                 <label htmlFor="budget-detail" className={styles.label}>
-                  Descripción de tu idea o necesidad *
+                  Descripción de tu idea o necesidad
                 </label>
                 <textarea
                   id="budget-detail"
                   name="detalle"
-                  required
                   value={detalle}
                   onChange={(event) => setDetalle(event.target.value)}
                   placeholder="Contanos brevemente qué hace tu negocio y qué te gustaría resolver con la aplicación..."
@@ -284,28 +271,20 @@ export function DevelopmentServices() {
               </div>
 
               {feedback && (
-                <div
-                  role="status"
-                  className={`${styles.feedback} ${
-                    feedback.type === 'success'
-                      ? styles.feedbackSuccess
-                      : feedback.type === 'local'
-                        ? styles.feedbackLocal
-                        : styles.feedbackError
-                  }`}
-                >
+                <div role="status" className={`${styles.feedback} ${styles.feedbackLocal}`}>
                   {feedback.message}
                 </div>
               )}
 
               <div className={styles.submitRow}>
                 <span className={styles.helperText}>
-                  Protegido con validación y filtro antispam de Netlify Forms.
+                  Abre tu programa de correo con el mensaje preparado para {destinationEmail};
+                  deberás presionar “Enviar” allí.
                 </span>
-                <button type="submit" className={styles.btnPrimary} disabled={submitting}>
+                <a href={mailtoUrl} onClick={handleLinkClick} className={styles.btnPrimary}>
                   <Send size={15} aria-hidden="true" />
-                  {submitting ? 'Enviando...' : 'Enviar consulta'}
-                </button>
+                  Enviar consulta
+                </a>
               </div>
             </form>
           </div>
