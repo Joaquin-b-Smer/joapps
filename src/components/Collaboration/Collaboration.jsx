@@ -1,10 +1,43 @@
 import { ExternalLink, HeartHandshake } from 'lucide-react';
-import { siteConfig } from '../../data/siteConfig';
 import styles from './Collaboration.module.css';
 
-export function Collaboration() {
-  const hasSupportUrl = Boolean(siteConfig.support.url);
+const MERCADO_PAGO_TIERS = [
+  {
+    amount: '$1.000',
+    label: 'Invitame un cafecito',
+    url: 'https://mpago.la/2oc3tAy',
+  },
+  {
+    amount: '$3.000',
+    label: 'Colaborar con $3.000',
+    url: 'https://mpago.la/1EfQZYz',
+  },
+  {
+    amount: '$5.000',
+    label: 'Colaborar con $5.000',
+    url: 'https://mpago.la/1VGg32U',
+  },
+];
 
+const PAYPAL_TIERS = [
+  {
+    amount: '1 USD',
+    label: 'Invitame un cafecito',
+    url: 'https://www.paypal.me/Appsjoapps/1USD',
+  },
+  {
+    amount: '3 USD',
+    label: 'Colaborar con 3 USD',
+    url: 'https://www.paypal.me/Appsjoapps/3USD',
+  },
+  {
+    amount: '5 USD',
+    label: 'Colaborar con 5 USD',
+    url: 'https://www.paypal.me/Appsjoapps/5USD',
+  },
+];
+
+export function Collaboration() {
   return (
     <article id="colaborar" className={styles.card} aria-labelledby="colaborar-heading">
       <div>
@@ -38,22 +71,56 @@ export function Collaboration() {
       </div>
 
       <div className={styles.actionBox}>
-        {hasSupportUrl ? (
-          <a
-            href={siteConfig.support.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.supportBtn}
-          >
-            {siteConfig.support.buttonLabel}
-            <ExternalLink size={15} aria-hidden="true" />
-          </a>
-        ) : (
-          <div className={styles.placeholder}>
-            <strong>Próximamente habilitaremos el canal de aportes voluntarios.</strong> Mientras
-            tanto, compartir JoApps con personas a las que les pueda servir ya es una enorme ayuda.
+        <p className={styles.supportIntro}>
+          Si JoApps te sirve, podés ayudarnos a mantenerlo online. La colaboración es opcional,
+          JoApps sigue siendo gratis.
+        </p>
+
+        <div className={styles.tierGroup}>
+          <h3 className={styles.tierHeading}>Desde Argentina con Mercado Pago</h3>
+          <div className={styles.supportButtons}>
+            {MERCADO_PAGO_TIERS.map((tier) => (
+              <a
+                key={tier.url}
+                href={tier.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.supportBtn}
+              >
+                <span className={styles.supportBtnTop}>
+                  <span className={styles.supportAmount}>{tier.amount}</span>
+                  <ExternalLink size={13} strokeWidth={2.4} aria-hidden="true" />
+                </span>
+                <span className={styles.supportLabel}>{tier.label}</span>
+              </a>
+            ))}
           </div>
-        )}
+        </div>
+
+        <div className={styles.tierGroup}>
+          <h3 className={styles.tierHeading}>Desde el resto del mundo con PayPal</h3>
+          <div className={styles.supportButtons}>
+            {PAYPAL_TIERS.map((tier) => (
+              <a
+                key={tier.url}
+                href={tier.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.supportBtn}
+              >
+                <span className={styles.supportBtnTop}>
+                  <span className={styles.supportAmount}>{tier.amount}</span>
+                  <ExternalLink size={13} strokeWidth={2.4} aria-hidden="true" />
+                </span>
+                <span className={styles.supportLabel}>{tier.label}</span>
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <p className={styles.paypalNote}>
+          Pago seguro. Podés pagar con tarjeta sin tener cuenta. JoApps sigue siendo gratis.
+        </p>
       </div>
     </article>
   );
