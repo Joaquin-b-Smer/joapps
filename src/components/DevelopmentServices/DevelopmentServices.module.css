@@ -1,15 +1,16 @@
-.layout {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 32px;
-  align-items: start;
+.intro {
+  max-width: 720px;
+  margin-inline: auto;
+  text-align: center;
 }
 
-@media (min-width: 960px) {
-  .layout {
-    grid-template-columns: 5fr 7fr;
-    gap: 44px;
-  }
+.introSubtitle {
+  margin-top: 12px;
+  margin-inline: auto;
+  font-size: 0.98rem;
+  color: var(--text-secondary);
+  max-width: 620px;
+  line-height: 1.65;
 }
 
 .tag {
@@ -29,7 +30,9 @@
 
 .notice {
   margin-top: 16px;
-  padding: 12px 14px;
+  margin-inline: auto;
+  max-width: 680px;
+  padding: 12px 16px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-subtle);
   background-color: var(--bg-base);
@@ -38,10 +41,72 @@
   line-height: 1.55;
 }
 
+.servicesGrid {
+  margin-top: 32px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  align-items: stretch;
+}
+
+@media (min-width: 820px) {
+  .servicesGrid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+}
+
+.serviceCard {
+  height: 100%;
+  padding: 24px 22px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.serviceCard:hover {
+  border-color: var(--border-hover);
+  background-color: var(--bg-card-hover);
+  transform: translateY(-2px);
+}
+
+.serviceIcon {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-default);
+  color: var(--accent-yellow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.serviceTitle {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.serviceDesc {
+  margin-top: 8px;
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
 .ctaRow {
-  margin-top: 24px;
+  margin-top: 30px;
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 12px;
 }
 
@@ -50,7 +115,7 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 12px 20px;
+  padding: 12px 22px;
   border-radius: var(--radius-md);
   border: 0;
   background-color: var(--accent-yellow);
@@ -86,57 +151,6 @@
 .btnWhatsApp:hover {
   border-color: var(--accent-yellow-border);
   background-color: var(--bg-card-hover);
-}
-
-.servicesGrid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 14px;
-}
-
-@media (min-width: 600px) {
-  .servicesGrid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-.serviceCard {
-  padding: 20px;
-  border-radius: var(--radius-md);
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-  transition: border-color var(--transition-fast), background-color var(--transition-fast);
-}
-
-.serviceCard:hover {
-  border-color: var(--border-hover);
-  background-color: var(--bg-card-hover);
-}
-
-.serviceIcon {
-  width: 38px;
-  height: 38px;
-  border-radius: var(--radius-sm);
-  background-color: var(--bg-elevated);
-  border: 1px solid var(--border-default);
-  color: var(--accent-yellow);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 12px;
-}
-
-.serviceTitle {
-  font-size: 0.98rem;
-  font-weight: 700;
-  color: var(--text-primary);
-}
-
-.serviceDesc {
-  margin-top: 6px;
-  font-size: 0.83rem;
-  color: var(--text-secondary);
-  line-height: 1.55;
 }
 
 /* Formulario de solicitud de presupuesto */
@@ -229,32 +243,6 @@
   min-height: 96px;
 }
 
-.feedback {
-  margin-top: 14px;
-  padding: 12px 14px;
-  border-radius: var(--radius-sm);
-  font-size: 0.84rem;
-  line-height: 1.5;
-}
-
-.feedbackSuccess {
-  background-color: var(--status-available-bg);
-  border: 1px solid var(--status-available-border);
-  color: var(--status-available);
-}
-
-.feedbackLocal {
-  background-color: var(--status-dev-bg);
-  border: 1px solid var(--status-dev-border);
-  color: var(--status-dev);
-}
-
-.feedbackError {
-  background-color: var(--status-error-bg);
-  border: 1px solid var(--status-error-border);
-  color: var(--status-error);
-}
-
 .submitRow {
   margin-top: 16px;
   display: flex;
@@ -267,8 +255,4 @@
 .helperText {
   font-size: 0.78rem;
   color: var(--text-muted);
-}
-
-.honeypot {
-  display: none;
 }

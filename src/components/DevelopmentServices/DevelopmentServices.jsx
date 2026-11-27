@@ -1,48 +1,26 @@
 import { useState } from 'react';
-import {
-  Briefcase,
-  CalendarCheck,
-  Cog,
-  LayoutGrid,
-  MessageCircle,
-  Send,
-  ShoppingBag,
-  Wrench,
-  X,
-} from 'lucide-react';
+import { Cog, Globe, Layers, MessageCircle, Send, X } from 'lucide-react';
 import { siteConfig } from '../../data/siteConfig';
 import styles from './DevelopmentServices.module.css';
 
 const SERVICES = [
   {
-    icon: CalendarCheck,
-    title: 'Sistemas de turnos',
-    description: 'Agenda y reservas online simples para consultorios, estudios y profesionales.',
+    icon: Layers,
+    title: 'Aplicaciones Personalizadas',
+    description:
+      'Apps a medida para tu negocio: pedidos, gestión, turnos, catálogos, reservas y más. Tu idea convertida en una herramienta que usás todos los días.',
   },
   {
-    icon: LayoutGrid,
-    title: 'Catálogos digitales',
-    description: 'Mostrá productos o servicios de forma clara y rápida desde cualquier celular.',
-  },
-  {
-    icon: ShoppingBag,
-    title: 'Aplicaciones de pedidos',
-    description: 'Flujos ordenados para recibir y organizar solicitudes de clientes sin fricción.',
-  },
-  {
-    icon: Briefcase,
-    title: 'Sistemas de gestión',
-    description: 'Herramientas administrativas para llevar clientes, tareas o procesos internos.',
+    icon: Globe,
+    title: 'Páginas Web a medida',
+    description:
+      'Tu negocio en internet con una web rápida, moderna y pensada para vender. Landing pages, catálogos online y sitios institucionales.',
   },
   {
     icon: Cog,
     title: 'Automatizaciones',
-    description: 'Soluciones prácticas para reducir tareas manuales repetitivas en tu día a día.',
-  },
-  {
-    icon: Wrench,
-    title: 'Aplicaciones web personalizadas',
-    description: 'Desarrollos adaptados a la necesidad puntual de tu emprendimiento o pequeño negocio.',
+    description:
+      'Hacé que tu negocio trabaje solo: respuestas automáticas en WhatsApp, recordatorios, reportes y procesos que hoy hacés a mano.',
   },
 ];
 
@@ -59,62 +37,60 @@ export function DevelopmentServices() {
   return (
     <section id="desarrollo" className="section sectionAlt" aria-labelledby="desarrollo-heading">
       <div className="container">
-        <div className={styles.layout}>
-          <div>
-            <span className={styles.tag}>Servicio comercial independiente</span>
-            <h2 id="desarrollo-heading" className="sectionTitle">
-              ¿Tenés una idea? Podemos convertirla en una aplicación.
-            </h2>
-            <p className="sectionSubtitle">
-              Desarrollamos soluciones digitales a medida para emprendedores, profesionales y
-              pequeños negocios.
-            </p>
+        <div className={styles.intro}>
+          <span className={styles.tag}>Servicio comercial independiente</span>
+          <h2 id="desarrollo-heading" className="sectionTitle">
+            ¿Tenés una idea? Podemos convertirla en una aplicación.
+          </h2>
+          <p className={styles.introSubtitle}>
+            Desarrollamos soluciones digitales a medida para emprendedores, profesionales y pequeños
+            negocios.
+          </p>
 
-            <p className={styles.notice}>
-              Esta actividad comercial es independiente de las aplicaciones gratuitas de JoApps y
-              ayuda a financiar el crecimiento del ecosistema abierto. Cada proyecto se evalúa según
-              sus requerimientos reales.
-            </p>
+          <p className={styles.notice}>
+            Esta actividad comercial es independiente de las aplicaciones gratuitas de JoApps y
+            ayuda a financiar el crecimiento del ecosistema abierto. Cada proyecto se evalúa según
+            sus requerimientos reales.
+          </p>
+        </div>
 
-            <div className={styles.ctaRow}>
-              <button
-                type="button"
-                className={styles.btnPrimary}
-                onClick={() => setShowForm((prev) => !prev)}
-                aria-expanded={showForm}
-                aria-controls="budget-form-panel"
-              >
-                {showForm ? 'Ocultar formulario' : 'Solicitar presupuesto'}
-              </button>
+        <div className={styles.servicesGrid}>
+          {SERVICES.map((service) => {
+            const ServiceIcon = service.icon;
+            return (
+              <article key={service.title} className={styles.serviceCard}>
+                <div className={styles.serviceIcon}>
+                  <ServiceIcon size={20} strokeWidth={1.9} aria-hidden="true" />
+                </div>
+                <h3 className={styles.serviceTitle}>{service.title}</h3>
+                <p className={styles.serviceDesc}>{service.description}</p>
+              </article>
+            );
+          })}
+        </div>
 
-              {hasWhatsApp && (
-                <a
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={styles.btnWhatsApp}
-                >
-                  <MessageCircle size={16} aria-hidden="true" />
-                  Consultar por WhatsApp
-                </a>
-              )}
-            </div>
-          </div>
+        <div className={styles.ctaRow}>
+          <button
+            type="button"
+            className={styles.btnPrimary}
+            onClick={() => setShowForm((prev) => !prev)}
+            aria-expanded={showForm}
+            aria-controls="budget-form-panel"
+          >
+            {showForm ? 'Ocultar formulario' : 'Solicitar presupuesto'}
+          </button>
 
-          <div className={styles.servicesGrid}>
-            {SERVICES.map((service) => {
-              const ServiceIcon = service.icon;
-              return (
-                <article key={service.title} className={styles.serviceCard}>
-                  <div className={styles.serviceIcon}>
-                    <ServiceIcon size={19} strokeWidth={1.9} aria-hidden="true" />
-                  </div>
-                  <h3 className={styles.serviceTitle}>{service.title}</h3>
-                  <p className={styles.serviceDesc}>{service.description}</p>
-                </article>
-              );
-            })}
-          </div>
+          {hasWhatsApp && (
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.btnWhatsApp}
+            >
+              <MessageCircle size={16} aria-hidden="true" />
+              Consultar por WhatsApp
+            </a>
+          )}
         </div>
 
         {showForm && (
