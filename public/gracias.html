@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#09090B" />
+    <meta name="robots" content="noindex" />
+    <title>¡Gracias por tu consulta! — JoApps</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background-color: #09090b;
+        color: #fafafa;
+        font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .card {
+        width: 100%;
+        max-width: 520px;
+        padding: 36px 28px;
+        border-radius: 20px;
+        background-color: #16161a;
+        border: 1px solid #2c2c36;
+        text-align: center;
+        box-shadow: 0 20px 50px -24px rgba(0, 0, 0, 0.85);
+      }
+
+      .logo {
+        height: 34px;
+        width: auto;
+        margin: 0 auto 24px;
+        display: block;
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 5px 12px;
+        border-radius: 9999px;
+        background-color: rgba(52, 211, 153, 0.12);
+        border: 1px solid rgba(52, 211, 153, 0.32);
+        color: #34d399;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        margin-bottom: 14px;
+      }
+
+      h1 {
+        margin: 0;
+        font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+        font-size: clamp(1.55rem, 4vw, 2rem);
+        font-weight: 800;
+        line-height: 1.2;
+        letter-spacing: -0.02em;
+      }
+
+      p {
+        margin: 14px 0 0;
+        font-size: 0.95rem;
+        color: #a1a1aa;
+        line-height: 1.6;
+      }
+
+      .btn {
+        margin-top: 28px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 13px 24px;
+        border-radius: 12px;
+        background-color: #ffd22d;
+        color: #09090b;
+        font-size: 0.85rem;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        text-decoration: none;
+        transition: background-color 160ms ease, transform 160ms ease;
+      }
+
+      .btn:hover {
+        background-color: #ffe066;
+        transform: translateY(-1px);
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <img
+        src="/assets/JoApps_logo_transparente.png"
+        alt="JoApps"
+        class="logo"
+      />
+      <span class="badge">Consulta recibida</span>
+      <h1>¡Gracias! Te respondemos en 24hs</h1>
+      <p>
+        Recibimos tu consulta sobre el proyecto. La vamos a revisar y te contestaremos a tu correo
+        electrónico a la brevedad.
+      </p>
+      <a href="/" class="btn">Volver a JoApps</a>
+    </main>
+  </body>
+</html>

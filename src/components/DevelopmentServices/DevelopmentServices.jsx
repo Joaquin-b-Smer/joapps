@@ -13,9 +13,6 @@ import {
 import { siteConfig } from '../../data/siteConfig';
 import styles from './DevelopmentServices.module.css';
 
-const FORMSUBMIT_ACTION = 'https://formsubmit.co/JoApps.info@gmail.com';
-const FORMSUBMIT_AJAX_ENDPOINT = 'https://formsubmit.co/ajax/JoApps.info@gmail.com';
-
 const SERVICES = [
   {
     icon: CalendarCheck,
@@ -51,13 +48,6 @@ const SERVICES = [
 
 export function DevelopmentServices() {
   const [showForm, setShowForm] = useState(false);
-  const [nombre, setNombre] = useState('');
-  const [email, setEmail] = useState('');
-  const [tipoServicio, setTipoServicio] = useState(SERVICES[0].title);
-  const [detalle, setDetalle] = useState('');
-  const [botField, setBotField] = useState('');
-  const [submitting, setSubmitting] = useState(false);
-  const [feedback, setFeedback] = useState(null);
 
   const hasWhatsApp = Boolean(siteConfig.contact.whatsappNumber);
   const whatsappUrl = hasWhatsApp
@@ -65,71 +55,6 @@ export function DevelopmentServices() {
         siteConfig.contact.whatsappDefaultMessage
       )}`
     : '';
-
-  async function handleSubmit(event) {
-    event.preventDefault();
-    setFeedback(null);
-
-    if (botField.trim() !== '') {
-      return;
-    }
-
-    if (nombre.trim().length < 2) {
-      setFeedback({ type: 'error', message: 'Por favor ingresá tu nombre.' });
-      return;
-    }
-
-    if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-      setFeedback({
-        type: 'error',
-        message: 'Ingresá un correo electrónico válido para poder responderte.',
-      });
-      return;
-    }
-
-    if (detalle.trim().length < 12) {
-      setFeedback({
-        type: 'error',
-        message: 'Contanos brevemente qué necesitás desarrollar (al menos 12 caracteres).',
-      });
-      return;
-    }
-
-    setSubmitting(true);
-
-    try {
-      const formData = new FormData(event.currentTarget);
-      const response = await fetch(FORMSUBMIT_AJAX_ENDPOINT, {
-        method: 'POST',
-        headers: {
-          Accept: 'application/json',
-        },
-        body: formData,
-      });
-
-      const data = await response.json().catch(() => null);
-      const succeeded =
-        response.ok && (!data || data.success === true || data.success === 'true');
-
-      if (!succeeded) {
-        throw new Error(data?.message || `Error HTTP ${response.status}`);
-      }
-
-      setFeedback({ type: 'success', message: '¡Gracias! Te respondemos en 24hs' });
-      setNombre('');
-      setEmail('');
-      setTipoServicio(SERVICES[0].title);
-      setDetalle('');
-    } catch {
-      setFeedback({
-        type: 'error',
-        message:
-          'No pudimos enviar tu consulta en este momento. Verificá tu conexión o intentá nuevamente en unos minutos.',
-      });
-    } finally {
-      setSubmitting(false);
-    }
-  }
 
   return (
     <section id="desarrollo" className="section sectionAlt" aria-labelledby="desarrollo-heading">
@@ -211,25 +136,15 @@ export function DevelopmentServices() {
               </button>
             </div>
 
-            <form
-              action={FORMSUBMIT_ACTION}
-              method="POST"
-              onSubmit={handleSubmit}
-              noValidate
-            >
+            <form action="https://formsubmit.co/JoApps.info@gmail.com" method="POST">
               <input type="hidden" name="_subject" value="Nueva consulta JoApps" />
               <input type="hidden" name="_captcha" value="false" />
               <input type="hidden" name="_template" value="table" />
-              <p className={styles.honeypot}>
-                <label>
-                  No completar este campo:
-                  <input
-                    name="_honey"
-                    value={botField}
-                    onChange={(event) => setBotField(event.target.value)}
-                  />
-                </label>
-              </p>
+              <input
+                type="hidden"
+                name="_next"
+                value="https://joapps.netlify.app/gracias.html"
+              />
 
               <div className={styles.formGrid}>
                 <div className={styles.field}>
@@ -241,8 +156,6 @@ export function DevelopmentServices() {
                     name="nombre"
                     type="text"
                     required
-                    value={nombre}
-                    onChange={(event) => setNombre(event.target.value)}
                     placeholder="Tu nombre"
                     className={styles.input}
                   />
@@ -257,8 +170,6 @@ export function DevelopmentServices() {
                     name="email"
                     type="email"
                     required
-                    value={email}
-                    onChange={(event) => setEmail(event.target.value)}
                     placeholder="tu@email.com"
                     className={styles.input}
                   />
@@ -271,8 +182,7 @@ export function DevelopmentServices() {
                   <select
                     id="budget-service"
                     name="tipoServicio"
-                    value={tipoServicio}
-                    onChange={(event) => setTipoServicio(event.target.value)}
+                    defaultValue={SERVICES[0].title}
                     className={styles.select}
                   >
                     {SERVICES.map((item) => (
@@ -292,35 +202,18 @@ export function DevelopmentServices() {
                   id="budget-detail"
                   name="detalle"
                   required
-                  value={detalle}
-                  onChange={(event) => setDetalle(event.target.value)}
                   placeholder="Contanos brevemente qué hace tu negocio y qué te gustaría resolver con la aplicación..."
                   className={styles.textarea}
                 />
               </div>
 
-              {feedback && (
-                <div
-                  role="status"
-                  className={`${styles.feedback} ${
-                    feedback.type === 'success'
-                      ? styles.feedbackSuccess
-                      : feedback.type === 'local'
-                        ? styles.feedbackLocal
-                        : styles.feedbackError
-                  }`}
-                >
-                  {feedback.message}
-                </div>
-              )}
-
               <div className={styles.submitRow}>
                 <span className={styles.helperText}>
                   Tus datos se envían de forma directa a nuestro equipo para evaluar tu consulta.
                 </span>
-                <button type="submit" className={styles.btnPrimary} disabled={submitting}>
+                <button type="submit" className={styles.btnPrimary}>
                   <Send size={15} aria-hidden="true" />
-                  {submitting ? 'Enviando...' : 'Enviar consulta'}
+                  ENVIAR CONSULTA
                 </button>
               </div>
             </form>
