@@ -97,18 +97,6 @@
   <body>
     <div id="root"></div>
 
-    <!--
-      Formularios ocultos estáticos para detección automática de Netlify Forms en aplicaciones React (SPA).
-      No eliminar: permiten que Netlify reconozca los campos al compilar.
-    -->
-    <form name="sugerir-aplicacion" data-netlify="true" netlify-honeypot="bot-field" hidden>
-      <input type="hidden" name="form-name" value="sugerir-aplicacion" />
-      <input type="text" name="bot-field" />
-      <input type="text" name="nombre" />
-      <input type="email" name="email" />
-      <textarea name="sugerencia"></textarea>
-    </form>
-
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

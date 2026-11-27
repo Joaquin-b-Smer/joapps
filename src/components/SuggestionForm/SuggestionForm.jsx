@@ -1,65 +1,7 @@
-import { useState } from 'react';
 import { Lightbulb, Send } from 'lucide-react';
-import { submitNetlifyForm } from '../../utils/forms';
 import styles from './SuggestionForm.module.css';
 
 export function SuggestionForm() {
-  const [nombre, setNombre] = useState('');
-  const [email, setEmail] = useState('');
-  const [sugerencia, setSugerencia] = useState('');
-  const [botField, setBotField] = useState('');
-  const [submitting, setSubmitting] = useState(false);
-  const [feedback, setFeedback] = useState(null);
-
-  async function handleSubmit(event) {
-    event.preventDefault();
-    setFeedback(null);
-
-    // Protección antispam honeypot
-    if (botField.trim() !== '') {
-      return;
-    }
-
-    if (email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-      setFeedback({
-        type: 'error',
-        message: 'Si dejás un correo electrónico, verificá que tenga un formato válido.',
-      });
-      return;
-    }
-
-    if (sugerencia.trim().length < 10) {
-      setFeedback({
-        type: 'error',
-        message: 'Escribí tu idea o sugerencia con un poco más de detalle (al menos 10 caracteres).',
-      });
-      return;
-    }
-
-    setSubmitting(true);
-    const result = await submitNetlifyForm('sugerir-aplicacion', {
-      'bot-field': botField,
-      nombre: nombre.trim(),
-      email: email.trim(),
-      sugerencia: sugerencia.trim(),
-    });
-    setSubmitting(false);
-
-    if (result.ok) {
-      setFeedback({
-        type: 'success',
-        message: '¡Gracias por tu aporte! Recibimos tu sugerencia para futuras herramientas.',
-      });
-      setNombre('');
-      setEmail('');
-      setSugerencia('');
-    } else if (result.mode === 'local') {
-      setFeedback({ type: 'local', message: result.message });
-    } else {
-      setFeedback({ type: 'error', message: result.message });
-    }
-  }
-
   return (
     <article id="sugerir" className={styles.card} aria-labelledby="sugerir-heading">
       <div>
@@ -75,26 +17,18 @@ export function SuggestionForm() {
           futuros desarrollos.
         </p>
 
-        <form
-          name="sugerir-aplicacion"
-          method="POST"
-          data-netlify="true"
-          netlify-honeypot="bot-field"
-          onSubmit={handleSubmit}
-          className={styles.form}
-          noValidate
-        >
-          <input type="hidden" name="form-name" value="sugerir-aplicacion" />
-          <p className={styles.honeypot}>
-            <label>
-              No completar este campo:
-              <input
-                name="bot-field"
-                value={botField}
-                onChange={(event) => setBotField(event.target.value)}
-              />
-            </label>
-          </p>
+        <form action="https://api.web3forms.com/submit" method="POST" className={styles.form}>
+          <input type="hidden" name="access_key" value="e064131f-a674-43a0-83aa-6300985ff9af" />
+          <input type="hidden" name="subject" value="Nueva sugerencia de app - JoApps" />
+          <input type="hidden" name="from_name" value="JoApps Web" />
+          <input type="hidden" name="redirect" value="https://joapps.netlify.app/gracias.html" />
+          <input
+            type="checkbox"
+            name="botcheck"
+            className={styles.honeypot}
+            tabIndex={-1}
+            autoComplete="off"
+          />
 
           <div className={styles.row}>
             <div className={styles.field}>
@@ -105,8 +39,6 @@ export function SuggestionForm() {
                 id="suggest-name"
                 name="nombre"
                 type="text"
-                value={nombre}
-                onChange={(event) => setNombre(event.target.value)}
                 placeholder="Cómo te llamás"
                 className={styles.input}
               />
@@ -120,8 +52,6 @@ export function SuggestionForm() {
                 id="suggest-email"
                 name="email"
                 type="email"
-                value={email}
-                onChange={(event) => setEmail(event.target.value)}
                 placeholder="tu@email.com"
                 className={styles.input}
               />
@@ -136,33 +66,16 @@ export function SuggestionForm() {
               id="suggest-idea"
               name="sugerencia"
               required
-              value={sugerencia}
-              onChange={(event) => setSugerencia(event.target.value)}
               placeholder="Ej.: una herramienta simple para..."
               className={styles.textarea}
             />
           </div>
 
-          {feedback && (
-            <div
-              role="status"
-              className={`${styles.feedback} ${
-                feedback.type === 'success'
-                  ? styles.feedbackSuccess
-                  : feedback.type === 'local'
-                    ? styles.feedbackLocal
-                    : styles.feedbackError
-              }`}
-            >
-              {feedback.message}
-            </div>
-          )}
-
           <div className={styles.actions}>
-            <span className={styles.note}>Protección antispam integrada con Netlify Forms.</span>
-            <button type="submit" className={styles.submitBtn} disabled={submitting}>
+            <span className={styles.note}>Protección antispam integrada</span>
+            <button type="submit" className={styles.submitBtn}>
               <Send size={15} aria-hidden="true" />
-              {submitting ? 'Enviando...' : 'Enviar sugerencia'}
+              ENVIAR SUGERENCIA
             </button>
           </div>
         </form>
