@@ -11,8 +11,10 @@ import {
   X,
 } from 'lucide-react';
 import { siteConfig } from '../../data/siteConfig';
-import { submitNetlifyForm } from '../../utils/forms';
 import styles from './DevelopmentServices.module.css';
+
+const FORMSUBMIT_ACTION = 'https://formsubmit.co/JoApps.info@gmail.com';
+const FORMSUBMIT_AJAX_ENDPOINT = 'https://formsubmit.co/ajax/JoApps.info@gmail.com';
 
 const SERVICES = [
   {
@@ -51,7 +53,7 @@ export function DevelopmentServices() {
   const [showForm, setShowForm] = useState(false);
   const [nombre, setNombre] = useState('');
   const [email, setEmail] = useState('');
-  const [tipoServicio, setTipoServicio] = useState('Sistema de turnos');
+  const [tipoServicio, setTipoServicio] = useState(SERVICES[0].title);
   const [detalle, setDetalle] = useState('');
   const [botField, setBotField] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -94,24 +96,38 @@ export function DevelopmentServices() {
     }
 
     setSubmitting(true);
-    const result = await submitNetlifyForm('solicitud-presupuesto', {
-      'bot-field': botField,
-      nombre: nombre.trim(),
-      email: email.trim(),
-      tipoServicio,
-      detalle: detalle.trim(),
-    });
-    setSubmitting(false);
 
-    if (result.ok) {
-      setFeedback({ type: 'success', message: result.message });
+    try {
+      const formData = new FormData(event.currentTarget);
+      const response = await fetch(FORMSUBMIT_AJAX_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          Accept: 'application/json',
+        },
+        body: formData,
+      });
+
+      const data = await response.json().catch(() => null);
+      const succeeded =
+        response.ok && (!data || data.success === true || data.success === 'true');
+
+      if (!succeeded) {
+        throw new Error(data?.message || `Error HTTP ${response.status}`);
+      }
+
+      setFeedback({ type: 'success', message: '¡Gracias! Te respondemos en 24hs' });
       setNombre('');
       setEmail('');
+      setTipoServicio(SERVICES[0].title);
       setDetalle('');
-    } else if (result.mode === 'local') {
-      setFeedback({ type: 'local', message: result.message });
-    } else {
-      setFeedback({ type: 'error', message: result.message });
+    } catch {
+      setFeedback({
+        type: 'error',
+        message:
+          'No pudimos enviar tu consulta en este momento. Verificá tu conexión o intentá nuevamente en unos minutos.',
+      });
+    } finally {
+      setSubmitting(false);
     }
   }
 
@@ -196,19 +212,19 @@ export function DevelopmentServices() {
             </div>
 
             <form
-              name="solicitud-presupuesto"
+              action={FORMSUBMIT_ACTION}
               method="POST"
-              data-netlify="true"
-              netlify-honeypot="bot-field"
               onSubmit={handleSubmit}
               noValidate
             >
-              <input type="hidden" name="form-name" value="solicitud-presupuesto" />
+              <input type="hidden" name="_subject" value="Nueva consulta JoApps" />
+              <input type="hidden" name="_captcha" value="false" />
+              <input type="hidden" name="_template" value="table" />
               <p className={styles.honeypot}>
                 <label>
                   No completar este campo:
                   <input
-                    name="bot-field"
+                    name="_honey"
                     value={botField}
                     onChange={(event) => setBotField(event.target.value)}
                   />
@@ -300,7 +316,7 @@ export function DevelopmentServices() {
 
               <div className={styles.submitRow}>
                 <span className={styles.helperText}>
-                  Protegido con validación y filtro antispam de Netlify Forms.
+                  Tus datos se envían de forma directa a nuestro equipo para evaluar tu consulta.
                 </span>
                 <button type="submit" className={styles.btnPrimary} disabled={submitting}>
                   <Send size={15} aria-hidden="true" />

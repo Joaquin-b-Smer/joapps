@@ -28,13 +28,18 @@ Esta guía explica paso a paso cómo publicar el portal **JoApps** en Netlify y 
 
 El portal incluye dos formularios preparados con validación y campo oculto antispam (`bot-field`):
 * **`sugerir-aplicacion`** (Sección *Sugerí una aplicación*)
-* **`solicitud-presupuesto`** (Sección *Desarrollo a medida*)
+* **`consulta-proyecto`** (Sección *Desarrollo a medida — Contanos sobre tu proyecto*)
 
 Pasos luego del primer deploy en Netlify:
 1. Entrá a tu sitio en Netlify → **Forms**.
 2. Si aparece la opción **Enable form detection**, activala y hacé un nuevo deploy.
-3. Verificá que aparezcan listados ambos formularios (`sugerir-aplicacion` y `solicitud-presupuesto`).
-4. En **Forms → Form notifications**, podés configurar una alerta por correo electrónico para recibir un aviso cada vez que alguien envíe una sugerencia o solicitud.
+3. Verificá que aparezcan listados ambos formularios (`sugerir-aplicacion` y `consulta-proyecto`).
+4. Para recibir automáticamente un correo con todos los datos del cliente cada vez que envíen una consulta:
+   * Entrá a **Project configuration (o Site configuration) → Notifications → Emails and webhooks → Add notification → Email notification**.
+   * En **Event to listen for**, elegí **New form submission**.
+   * En **Email to notify**, ingresá `JoApps.info@gmail.com`.
+   * En **Form**, elegí **`consulta-proyecto`** (o *Any form* si también querés recibir las sugerencias).
+   * Guardá los cambios con **Save**.
 
 ---
 
