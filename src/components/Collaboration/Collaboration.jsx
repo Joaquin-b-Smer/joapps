@@ -1,20 +1,17 @@
-import { ExternalLink, HeartHandshake } from 'lucide-react';
+import { HeartHandshake } from 'lucide-react';
 import styles from './Collaboration.module.css';
 
 const MERCADO_PAGO_TIERS = [
   {
     amount: '$1.000',
-    label: 'Invitame un cafecito',
     url: 'https://mpago.la/2oc3tAy',
   },
   {
     amount: '$3.000',
-    label: 'Colaborar con $3.000',
     url: 'https://mpago.la/1EfQZYz',
   },
   {
     amount: '$5.000',
-    label: 'Colaborar con $5.000',
     url: 'https://mpago.la/1VGg32U',
   },
 ];
@@ -22,17 +19,14 @@ const MERCADO_PAGO_TIERS = [
 const PAYPAL_TIERS = [
   {
     amount: '1 USD',
-    label: 'Invitame un cafecito',
     url: 'https://www.paypal.me/Appsjoapps/1USD',
   },
   {
     amount: '3 USD',
-    label: 'Colaborar con 3 USD',
     url: 'https://www.paypal.me/Appsjoapps/3USD',
   },
   {
     amount: '5 USD',
-    label: 'Colaborar con 5 USD',
     url: 'https://www.paypal.me/Appsjoapps/5USD',
   },
 ];
@@ -86,12 +80,9 @@ export function Collaboration() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles.supportBtn}
+                aria-label={`Colaborar con ${tier.amount} por Mercado Pago`}
               >
-                <span className={styles.supportBtnTop}>
-                  <span className={styles.supportAmount}>{tier.amount}</span>
-                  <ExternalLink size={13} strokeWidth={2.4} aria-hidden="true" />
-                </span>
-                <span className={styles.supportLabel}>{tier.label}</span>
+                <span className={styles.supportAmount}>{tier.amount}</span>
               </a>
             ))}
           </div>
@@ -107,12 +98,9 @@ export function Collaboration() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles.supportBtn}
+                aria-label={`Colaborar con ${tier.amount} por PayPal`}
               >
-                <span className={styles.supportBtnTop}>
-                  <span className={styles.supportAmount}>{tier.amount}</span>
-                  <ExternalLink size={13} strokeWidth={2.4} aria-hidden="true" />
-                </span>
-                <span className={styles.supportLabel}>{tier.label}</span>
+                <span className={styles.supportAmount}>{tier.amount}</span>
               </a>
             ))}
           </div>
