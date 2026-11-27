@@ -1,4 +1,5 @@
 import { HeartHandshake } from 'lucide-react';
+import { useLanguage } from '../../context/LanguageContext';
 import styles from './Collaboration.module.css';
 
 const MERCADO_PAGO_TIERS = [
@@ -32,46 +33,35 @@ const PAYPAL_TIERS = [
 ];
 
 export function Collaboration() {
+  const { t } = useLanguage();
+
   return (
     <article id="colaborar" className={styles.card} aria-labelledby="colaborar-heading">
       <div>
         <div className={styles.iconWrap}>
           <HeartHandshake size={22} strokeWidth={1.9} aria-hidden="true" />
         </div>
-        <span className="eyebrow">Aporte voluntario</span>
+        <span className="eyebrow">{t.collaboration.eyebrow}</span>
         <h2 id="colaborar-heading" className={styles.title}>
-          Colaborá con JoApps
+          {t.collaboration.title}
         </h2>
-        <p className={styles.text}>
-          JoApps nació con una idea: crear herramientas digitales útiles y gratuitas para todos. Si
-          alguna de nuestras aplicaciones te ayudó, podés colaborar voluntariamente para que podamos
-          seguir desarrollando nuevas herramientas.
-        </p>
+        <p className={styles.text}>{t.collaboration.text}</p>
 
         <ul className={styles.points}>
-          <li>
-            <span className={styles.pointDot} aria-hidden="true" />
-            La colaboración es siempre opcional y nunca obligatoria.
-          </li>
-          <li>
-            <span className={styles.pointDot} aria-hidden="true" />
-            Todas las herramientas públicas siguen siendo gratuitas para cualquier persona.
-          </li>
-          <li>
-            <span className={styles.pointDot} aria-hidden="true" />
-            Los aportes ayudan a sostener infraestructura y desarrollar nuevas utilidades.
-          </li>
+          {t.collaboration.points.map((point) => (
+            <li key={point}>
+              <span className={styles.pointDot} aria-hidden="true" />
+              {point}
+            </li>
+          ))}
         </ul>
       </div>
 
       <div className={styles.actionBox}>
-        <p className={styles.supportIntro}>
-          Si JoApps te sirve, podés ayudarnos a mantenerlo online. La colaboración es opcional,
-          JoApps sigue siendo gratis.
-        </p>
+        <p className={styles.supportIntro}>{t.collaboration.intro}</p>
 
         <div className={styles.tierGroup}>
-          <h3 className={styles.tierHeading}>Desde Argentina con Mercado Pago</h3>
+          <h3 className={styles.tierHeading}>{t.collaboration.mpHeading}</h3>
           <div className={styles.supportButtons}>
             {MERCADO_PAGO_TIERS.map((tier) => (
               <a
@@ -80,7 +70,7 @@ export function Collaboration() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles.supportBtn}
-                aria-label={`Colaborar con ${tier.amount} por Mercado Pago`}
+                aria-label={t.collaboration.mpAria(tier.amount)}
               >
                 <span className={styles.supportAmount}>{tier.amount}</span>
               </a>
@@ -89,7 +79,7 @@ export function Collaboration() {
         </div>
 
         <div className={styles.tierGroup}>
-          <h3 className={styles.tierHeading}>Desde el resto del mundo con PayPal</h3>
+          <h3 className={styles.tierHeading}>{t.collaboration.paypalHeading}</h3>
           <div className={styles.supportButtons}>
             {PAYPAL_TIERS.map((tier) => (
               <a
@@ -98,7 +88,7 @@ export function Collaboration() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles.supportBtn}
-                aria-label={`Colaborar con ${tier.amount} por PayPal`}
+                aria-label={t.collaboration.paypalAria(tier.amount)}
               >
                 <span className={styles.supportAmount}>{tier.amount}</span>
               </a>
@@ -106,9 +96,7 @@ export function Collaboration() {
           </div>
         </div>
 
-        <p className={styles.paypalNote}>
-          Pago seguro. Podés pagar con tarjeta sin tener cuenta. JoApps sigue siendo gratis.
-        </p>
+        <p className={styles.paypalNote}>{t.collaboration.note}</p>
       </div>
     </article>
   );

@@ -1,22 +1,31 @@
 import { useMemo, useState } from 'react';
 import { Search } from 'lucide-react';
+import { useLanguage } from '../../context/LanguageContext';
 import { AppCard } from '../AppCard/AppCard';
 import styles from './AppCatalog.module.css';
 
 export function AppCatalog({ apps, categories, selectedCategory, onSelectCategory }) {
   const [query, setQuery] = useState('');
+  const { t } = useLanguage();
+
+  const localizedApps = useMemo(() => {
+    return apps.map((app) => {
+      const tr = t.catalog.apps[app.id];
+      return tr ? { ...app, ...tr } : app;
+    });
+  }, [apps, t]);
 
   const categoryMap = useMemo(() => {
     const map = {};
     categories.forEach((cat) => {
-      map[cat.id] = cat.name;
+      map[cat.id] = t.categoriesSection.items[cat.id]?.name || cat.name;
     });
     return map;
-  }, [categories]);
+  }, [categories, t]);
 
   const filteredApps = useMemo(() => {
     const normalized = query.trim().toLowerCase();
-    return apps.filter((app) => {
+    return localizedApps.filter((app) => {
       const matchesCategory = selectedCategory === 'all' || app.category === selectedCategory;
       if (!matchesCategory) return false;
       if (!normalized) return true;
@@ -26,37 +35,35 @@ export function AppCatalog({ apps, categories, selectedCategory, onSelectCategor
       const inTags = (app.tags || []).some((tag) => tag.toLowerCase().includes(normalized));
       return inName || inDesc || inTags;
     });
-  }, [apps, selectedCategory, query]);
+  }, [localizedApps, selectedCategory, query]);
 
   return (
     <section id="aplicaciones" className="section" aria-labelledby="catalogo-heading">
       <div className="container">
         <div className={styles.topBar}>
           <div>
-            <span className="eyebrow">Catálogo oficial</span>
+            <span className="eyebrow">{t.catalog.eyebrow}</span>
             <h2 id="catalogo-heading" className="sectionTitle">
-              Aplicaciones gratuitas
+              {t.catalog.title}
             </h2>
-            <p className="sectionSubtitle">
-              Accedé gratis a las herramientas ya disponibles y conocé las que estamos desarrollando
-              para el ecosistema JoApps.
-            </p>
+            <p className="sectionSubtitle">{t.catalog.subtitle}</p>
           </div>
         </div>
 
         <div className={styles.controls}>
-          <div className={styles.filters} role="group" aria-label="Filtrar aplicaciones por categoría">
+          <div className={styles.filters} role="group" aria-label={t.catalog.filterAria}>
             <button
               type="button"
               className={`${styles.filterBtn} ${selectedCategory === 'all' ? styles.filterBtnActive : ''}`}
               onClick={() => onSelectCategory('all')}
               aria-pressed={selectedCategory === 'all'}
             >
-              Todas ({apps.length})
+              {t.catalog.all} ({apps.length})
             </button>
             {categories.map((cat) => {
               const count = apps.filter((app) => app.category === cat.id).length;
               const isActive = selectedCategory === cat.id;
+              const label = categoryMap[cat.id] || cat.name;
               return (
                 <button
                   key={cat.id}
@@ -65,7 +72,7 @@ export function AppCatalog({ apps, categories, selectedCategory, onSelectCategor
                   onClick={() => onSelectCategory(cat.id)}
                   aria-pressed={isActive}
                 >
-                  {cat.name} ({count})
+                  {label} ({count})
                 </button>
               );
             })}
@@ -74,14 +81,14 @@ export function AppCatalog({ apps, categories, selectedCategory, onSelectCategor
           <div className={styles.searchWrap}>
             <Search size={15} className={styles.searchIcon} aria-hidden="true" />
             <label htmlFor="catalog-search" className="srOnly">
-              Buscar aplicación
+              {t.catalog.searchLabel}
             </label>
             <input
               id="catalog-search"
               type="search"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="Buscar herramienta..."
+              placeholder={t.catalog.searchPlaceholder}
               className={styles.searchInput}
             />
           </div>
@@ -93,13 +100,13 @@ export function AppCatalog({ apps, categories, selectedCategory, onSelectCategor
               <AppCard
                 key={app.id}
                 app={app}
-                categoryName={categoryMap[app.category] || 'General'}
+                categoryName={categoryMap[app.category] || t.catalog.defaultCategory}
               />
             ))}
           </div>
         ) : (
           <div className={styles.emptyState}>
-            <p>No encontramos aplicaciones que coincidan con tu búsqueda.</p>
+            <p>{t.catalog.emptyText}</p>
             <button
               type="button"
               className={styles.resetBtn}
@@ -108,7 +115,7 @@ export function AppCatalog({ apps, categories, selectedCategory, onSelectCategor
                 onSelectCategory('all');
               }}
             >
-              Ver todas las aplicaciones
+              {t.catalog.resetBtn}
             </button>
           </div>
         )}

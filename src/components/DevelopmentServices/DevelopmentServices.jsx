@@ -1,32 +1,20 @@
 import { useState } from 'react';
 import { Cog, Globe, Layers, MessageCircle, Send, X } from 'lucide-react';
 import { siteConfig } from '../../data/siteConfig';
+import { useLanguage } from '../../context/LanguageContext';
 import styles from './DevelopmentServices.module.css';
 
-const SERVICES = [
-  {
-    icon: Layers,
-    title: 'Aplicaciones Personalizadas',
-    description:
-      'Apps a medida para tu negocio: pedidos, gestión, turnos, catálogos, reservas y más. Tu idea convertida en una herramienta que usás todos los días.',
-  },
-  {
-    icon: Globe,
-    title: 'Páginas Web a medida',
-    description:
-      'Tu negocio en internet con una web rápida, moderna y pensada para vender. Landing pages, catálogos online y sitios institucionales.',
-  },
-  {
-    icon: Cog,
-    title: 'Automatizaciones',
-    description:
-      'Hacé que tu negocio trabaje solo: respuestas automáticas en WhatsApp, recordatorios, reportes y procesos que hoy hacés a mano.',
-  },
-];
+const SERVICE_ICONS = {
+  apps: Layers,
+  web: Globe,
+  auto: Cog,
+};
 
 export function DevelopmentServices() {
   const [showForm, setShowForm] = useState(false);
+  const { t } = useLanguage();
 
+  const services = t.development.services;
   const hasWhatsApp = Boolean(siteConfig.contact.whatsappNumber);
   const whatsappUrl = hasWhatsApp
     ? `https://wa.me/${siteConfig.contact.whatsappNumber}?text=${encodeURIComponent(
@@ -38,27 +26,19 @@ export function DevelopmentServices() {
     <section id="desarrollo" className="section sectionAlt" aria-labelledby="desarrollo-heading">
       <div className="container">
         <div className={styles.intro}>
-          <span className={styles.tag}>Servicio comercial independiente</span>
+          <span className={styles.tag}>{t.development.tag}</span>
           <h2 id="desarrollo-heading" className="sectionTitle">
-            ¿Tenés una idea? Podemos convertirla en una aplicación.
+            {t.development.title}
           </h2>
-          <p className={styles.introSubtitle}>
-            Desarrollamos soluciones digitales a medida para emprendedores, profesionales y pequeños
-            negocios.
-          </p>
-
-          <p className={styles.notice}>
-            Esta actividad comercial es independiente de las aplicaciones gratuitas de JoApps y
-            ayuda a financiar el crecimiento del ecosistema abierto. Cada proyecto se evalúa según
-            sus requerimientos reales.
-          </p>
+          <p className={styles.introSubtitle}>{t.development.subtitle}</p>
+          <p className={styles.notice}>{t.development.notice}</p>
         </div>
 
         <div className={styles.servicesGrid}>
-          {SERVICES.map((service) => {
-            const ServiceIcon = service.icon;
+          {services.map((service) => {
+            const ServiceIcon = SERVICE_ICONS[service.id] || Layers;
             return (
-              <article key={service.title} className={styles.serviceCard}>
+              <article key={service.id} className={styles.serviceCard}>
                 <div className={styles.serviceIcon}>
                   <ServiceIcon size={20} strokeWidth={1.9} aria-hidden="true" />
                 </div>
@@ -77,7 +57,7 @@ export function DevelopmentServices() {
             aria-expanded={showForm}
             aria-controls="budget-form-panel"
           >
-            {showForm ? 'Ocultar formulario' : 'Solicitar presupuesto'}
+            {showForm ? t.development.closeFormBtn : t.development.openFormBtn}
           </button>
 
           {hasWhatsApp && (
@@ -88,7 +68,7 @@ export function DevelopmentServices() {
               className={styles.btnWhatsApp}
             >
               <MessageCircle size={16} aria-hidden="true" />
-              Consultar por WhatsApp
+              {t.development.whatsappBtn}
             </a>
           )}
         </div>
@@ -97,16 +77,14 @@ export function DevelopmentServices() {
           <div id="budget-form-panel" className={styles.formBox}>
             <div className={styles.formHeader}>
               <div>
-                <h3 className={styles.formTitle}>Contanos sobre tu proyecto</h3>
-                <p className={styles.formSub}>
-                  Completá estos datos básicos para analizar tu idea y responderte sin compromiso.
-                </p>
+                <h3 className={styles.formTitle}>{t.development.form.title}</h3>
+                <p className={styles.formSub}>{t.development.form.subtitle}</p>
               </div>
               <button
                 type="button"
                 className={styles.closeBtn}
                 onClick={() => setShowForm(false)}
-                aria-label="Cerrar formulario de presupuesto"
+                aria-label={t.development.form.closeAria}
               >
                 <X size={16} aria-hidden="true" />
               </button>
@@ -125,44 +103,44 @@ export function DevelopmentServices() {
               <div className={styles.formGrid}>
                 <div className={styles.field}>
                   <label htmlFor="budget-name" className={styles.label}>
-                    Nombre *
+                    {t.development.form.nameLabel}
                   </label>
                   <input
                     id="budget-name"
                     name="nombre"
                     type="text"
                     required
-                    placeholder="Tu nombre"
+                    placeholder={t.development.form.namePlaceholder}
                     className={styles.input}
                   />
                 </div>
 
                 <div className={styles.field}>
                   <label htmlFor="budget-email" className={styles.label}>
-                    Correo electrónico *
+                    {t.development.form.emailLabel}
                   </label>
                   <input
                     id="budget-email"
                     name="email"
                     type="email"
                     required
-                    placeholder="tu@email.com"
+                    placeholder={t.development.form.emailPlaceholder}
                     className={styles.input}
                   />
                 </div>
 
                 <div className={styles.field}>
                   <label htmlFor="budget-service" className={styles.label}>
-                    Tipo de solución
+                    {t.development.form.serviceLabel}
                   </label>
                   <select
                     id="budget-service"
                     name="tipoServicio"
-                    defaultValue={SERVICES[0].title}
+                    defaultValue={services[0].title}
                     className={styles.select}
                   >
-                    {SERVICES.map((item) => (
-                      <option key={item.title} value={item.title}>
+                    {services.map((item) => (
+                      <option key={item.id} value={item.title}>
                         {item.title}
                       </option>
                     ))}
@@ -172,24 +150,22 @@ export function DevelopmentServices() {
 
               <div className={styles.field} style={{ marginTop: '14px' }}>
                 <label htmlFor="budget-detail" className={styles.label}>
-                  Descripción de tu idea o necesidad *
+                  {t.development.form.detailLabel}
                 </label>
                 <textarea
                   id="budget-detail"
                   name="detalle"
                   required
-                  placeholder="Contanos brevemente qué hace tu negocio y qué te gustaría resolver con la aplicación..."
+                  placeholder={t.development.form.detailPlaceholder}
                   className={styles.textarea}
                 />
               </div>
 
               <div className={styles.submitRow}>
-                <span className={styles.helperText}>
-                  Tus datos se envían de forma directa a nuestro equipo para evaluar tu consulta.
-                </span>
+                <span className={styles.helperText}>{t.development.form.helper}</span>
                 <button type="submit" className={styles.btnPrimary}>
                   <Send size={15} aria-hidden="true" />
-                  ENVIAR CONSULTA
+                  {t.development.form.submitBtn}
                 </button>
               </div>
             </form>

@@ -1,16 +1,18 @@
 import { useState } from 'react';
 import { ChevronDown, ChevronUp, Clock, ExternalLink, Wrench } from 'lucide-react';
-import { APP_STATUS, STATUS_META } from '../../data/apps';
+import { APP_STATUS } from '../../data/apps';
+import { useLanguage } from '../../context/LanguageContext';
 import { trackAppClick } from '../../utils/analytics';
 import { Icon } from '../Icon';
 import styles from './AppCard.module.css';
 
 export function AppCard({ app, categoryName }) {
   const [expanded, setExpanded] = useState(app.status === APP_STATUS.AVAILABLE);
+  const { t } = useLanguage();
 
   const isAvailable = app.status === APP_STATUS.AVAILABLE && Boolean(app.url);
   const isDev = app.status === APP_STATUS.IN_DEVELOPMENT;
-  const statusInfo = STATUS_META[app.status] || STATUS_META[APP_STATUS.COMING_SOON];
+  const statusInfo = t.catalog.status[app.status] || t.catalog.status[APP_STATUS.COMING_SOON];
 
   const statusBadgeClass = isAvailable
     ? styles.statusAvailable
@@ -46,7 +48,7 @@ export function AppCard({ app, categoryName }) {
               onClick={() => setExpanded((prev) => !prev)}
               aria-expanded={expanded}
             >
-              {app.featuresLabel || 'Detalles'}
+              {app.featuresLabel || t.catalog.detailsFallback}
               {expanded ? (
                 <ChevronUp size={15} aria-hidden="true" />
               ) : (
@@ -65,7 +67,7 @@ export function AppCard({ app, categoryName }) {
         )}
 
         {app.tags && app.tags.length > 0 && (
-          <div className={styles.tags} aria-label="Etiquetas">
+          <div className={styles.tags} aria-label={t.catalog.tagsAria}>
             {app.tags.map((tag) => (
               <span key={tag} className={styles.tag}>
                 {tag}

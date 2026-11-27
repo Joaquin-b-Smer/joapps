@@ -1,21 +1,21 @@
 import { Lightbulb, Send } from 'lucide-react';
+import { useLanguage } from '../../context/LanguageContext';
 import styles from './SuggestionForm.module.css';
 
 export function SuggestionForm() {
+  const { t } = useLanguage();
+
   return (
     <article id="sugerir" className={styles.card} aria-labelledby="sugerir-heading">
       <div>
         <div className={styles.iconWrap}>
           <Lightbulb size={22} strokeWidth={1.9} aria-hidden="true" />
         </div>
-        <span className="eyebrow">Comunidad</span>
+        <span className="eyebrow">{t.suggestion.eyebrow}</span>
         <h2 id="sugerir-heading" className={styles.title}>
-          Sugerí una aplicación
+          {t.suggestion.title}
         </h2>
-        <p className={styles.subtitle}>
-          ¿Qué herramienta gratuita te facilitaría el día? Contanos tu idea para evaluarla en
-          futuros desarrollos.
-        </p>
+        <p className={styles.subtitle}>{t.suggestion.subtitle}</p>
 
         <form action="https://api.web3forms.com/submit" method="POST" className={styles.form}>
           <input type="hidden" name="access_key" value="e064131f-a674-43a0-83aa-6300985ff9af" />
@@ -33,26 +33,26 @@ export function SuggestionForm() {
           <div className={styles.row}>
             <div className={styles.field}>
               <label htmlFor="suggest-name" className={styles.label}>
-                Nombre (opcional)
+                {t.suggestion.nameLabel}
               </label>
               <input
                 id="suggest-name"
                 name="nombre"
                 type="text"
-                placeholder="Cómo te llamás"
+                placeholder={t.suggestion.namePlaceholder}
                 className={styles.input}
               />
             </div>
 
             <div className={styles.field}>
               <label htmlFor="suggest-email" className={styles.label}>
-                Email (opcional)
+                {t.suggestion.emailLabel}
               </label>
               <input
                 id="suggest-email"
                 name="email"
                 type="email"
-                placeholder="tu@email.com"
+                placeholder={t.suggestion.emailPlaceholder}
                 className={styles.input}
               />
             </div>
@@ -60,22 +60,22 @@ export function SuggestionForm() {
 
           <div className={styles.field}>
             <label htmlFor="suggest-idea" className={styles.label}>
-              Idea o sugerencia *
+              {t.suggestion.ideaLabel}
             </label>
             <textarea
               id="suggest-idea"
               name="sugerencia"
               required
-              placeholder="Ej.: una herramienta simple para..."
+              placeholder={t.suggestion.ideaPlaceholder}
               className={styles.textarea}
             />
           </div>
 
           <div className={styles.actions}>
-            <span className={styles.note}>Protección antispam integrada</span>
+            <span className={styles.note}>{t.suggestion.note}</span>
             <button type="submit" className={styles.submitBtn}>
               <Send size={15} aria-hidden="true" />
-              ENVIAR SUGERENCIA
+              {t.suggestion.submitBtn}
             </button>
           </div>
         </form>

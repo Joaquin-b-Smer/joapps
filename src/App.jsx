@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { apps } from './data/apps';
 import { categories } from './data/categories';
+import { useLanguage } from './context/LanguageContext';
 import { Header } from './components/Header/Header';
 import { Hero } from './components/Hero/Hero';
 import { AppCatalog } from './components/AppCatalog/AppCatalog';
@@ -20,11 +21,12 @@ import styles from './App.module.css';
 export function App() {
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [legalModalType, setLegalModalType] = useState(null);
+  const { t } = useLanguage();
 
   return (
     <>
       <a href="#contenido-principal" className="skipLink">
-        Saltar al contenido principal
+        {t.skipLink}
       </a>
 
       <Header />
@@ -51,7 +53,7 @@ export function App() {
 
         <DevelopmentServices />
 
-        <section className="section" aria-label="Colaborar y sugerir aplicaciones">
+        <section className="section" aria-label={t.collaboration.sectionAria}>
           <div className="container">
             <div className={styles.communityGrid}>
               <Collaboration />

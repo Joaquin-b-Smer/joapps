@@ -64,6 +64,50 @@
   gap: 10px;
 }
 
+.langToggle {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-default);
+  background-color: var(--bg-card);
+  gap: 2px;
+}
+
+.langBtn {
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  line-height: 1;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.langBtn:hover {
+  color: var(--text-primary);
+}
+
+.langBtnActive {
+  background-color: var(--accent-yellow);
+  color: var(--text-on-accent);
+}
+
+.langBtnActive:hover {
+  color: var(--text-on-accent);
+}
+
+.langDivider {
+  color: var(--border-hover);
+  font-size: 0.7rem;
+  user-select: none;
+  line-height: 1;
+}
+
 .ctaDesktop {
   display: none;
   align-items: center;

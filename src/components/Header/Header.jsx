@@ -1,20 +1,12 @@
 import { useEffect, useState } from 'react';
 import { ArrowRight, Menu, X } from 'lucide-react';
 import { siteConfig } from '../../data/siteConfig';
+import { useLanguage } from '../../context/LanguageContext';
 import styles from './Header.module.css';
-
-const NAV_ITEMS = [
-  { label: 'Aplicaciones', href: '#aplicaciones' },
-  { label: 'Categorías', href: '#categorias' },
-  { label: 'Desarrollo a medida', href: '#desarrollo' },
-  { label: 'Colaborar', href: '#colaborar' },
-  { label: 'Novedades', href: '#novedades' },
-  { label: 'Ayuda', href: '#ayuda' },
-  { label: 'Contacto', href: '#contacto' },
-];
 
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const { lang, setLang, t } = useLanguage();
 
   useEffect(() => {
     function handleKeyDown(event) {
@@ -29,7 +21,7 @@ export function Header() {
   return (
     <header className={styles.header}>
       <div className={`container ${styles.inner}`}>
-        <a href="#inicio" className={styles.brand} aria-label="JoApps — Inicio">
+        <a href="#inicio" className={styles.brand} aria-label={t.header.homeAria}>
           <img
             src={siteConfig.logoPath}
             alt={siteConfig.brandName}
@@ -39,8 +31,8 @@ export function Header() {
           />
         </a>
 
-        <nav className={styles.navDesktop} aria-label="Navegación principal">
-          {NAV_ITEMS.map((item) => (
+        <nav className={styles.navDesktop} aria-label={t.header.navAria}>
+          {t.header.nav.map((item) => (
             <a key={item.href} href={item.href} className={styles.navLink}>
               {item.label}
             </a>
@@ -48,8 +40,30 @@ export function Header() {
         </nav>
 
         <div className={styles.actions}>
+          <div className={styles.langToggle} role="group" aria-label={t.header.langAria}>
+            <button
+              type="button"
+              onClick={() => setLang('es')}
+              className={`${styles.langBtn} ${lang === 'es' ? styles.langBtnActive : ''}`}
+              aria-pressed={lang === 'es'}
+            >
+              ES
+            </button>
+            <span className={styles.langDivider} aria-hidden="true">
+              |
+            </span>
+            <button
+              type="button"
+              onClick={() => setLang('en')}
+              className={`${styles.langBtn} ${lang === 'en' ? styles.langBtnActive : ''}`}
+              aria-pressed={lang === 'en'}
+            >
+              EN
+            </button>
+          </div>
+
           <a href="#aplicaciones" className={styles.ctaDesktop}>
-            Explorar apps
+            {t.header.ctaShort}
             <ArrowRight size={15} strokeWidth={2.5} aria-hidden="true" />
           </a>
 
@@ -59,7 +73,7 @@ export function Header() {
             onClick={() => setMenuOpen((prev) => !prev)}
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation"
-            aria-label={menuOpen ? 'Cerrar menú de navegación' : 'Abrir menú de navegación'}
+            aria-label={menuOpen ? t.header.closeMenu : t.header.openMenu}
           >
             {menuOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
           </button>
@@ -68,8 +82,8 @@ export function Header() {
 
       {menuOpen && (
         <div id="mobile-navigation" className={styles.mobileDrawer}>
-          <nav className={styles.mobileNav} aria-label="Navegación móvil">
-            {NAV_ITEMS.map((item) => (
+          <nav className={styles.mobileNav} aria-label={t.header.mobileNavAria}>
+            {t.header.nav.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
@@ -84,7 +98,7 @@ export function Header() {
               className={styles.mobileCta}
               onClick={() => setMenuOpen(false)}
             >
-              Explorar aplicaciones
+              {t.header.ctaFull}
               <ArrowRight size={16} strokeWidth={2.5} aria-hidden="true" />
             </a>
           </nav>

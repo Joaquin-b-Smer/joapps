@@ -1,0 +1,847 @@
+import { APP_STATUS } from './apps.js';
+
+export const translations = {
+  es: {
+    meta: {
+      title: 'JoApps — Herramientas digitales gratuitas para simplificar tu día',
+    },
+    skipLink: 'Saltar al contenido principal',
+    header: {
+      homeAria: 'JoApps — Inicio',
+      navAria: 'Navegación principal',
+      mobileNavAria: 'Navegación móvil',
+      langAria: 'Cambiar idioma',
+      openMenu: 'Abrir menú de navegación',
+      closeMenu: 'Cerrar menú de navegación',
+      ctaShort: 'Explorar apps',
+      ctaFull: 'Explorar aplicaciones',
+      nav: [
+        { label: 'Aplicaciones', href: '#aplicaciones' },
+        { label: 'Categorías', href: '#categorias' },
+        { label: 'Desarrollo a medida', href: '#desarrollo' },
+        { label: 'Colaborar', href: '#colaborar' },
+        { label: 'Novedades', href: '#novedades' },
+        { label: 'Ayuda', href: '#ayuda' },
+        { label: 'Contacto', href: '#contacto' },
+      ],
+    },
+    hero: {
+      badge: 'Ecosistema de herramientas gratuitas · Sin suscripciones',
+      titleStart: 'Herramientas digitales para',
+      titleHighlight: 'simplificar tu día',
+      titleEnd: '.',
+      subtitle:
+        'Aplicaciones gratuitas, simples y útiles para trabajar, crear y resolver tareas cotidianas. Sin suscripciones ni complicaciones.',
+      ctaPrimary: 'Explorar aplicaciones',
+      ctaSecondary: 'Conocer JoApps',
+      pillars: [
+        {
+          title: 'Uso 100% gratuito',
+          description:
+            'Sin suscripciones, planes ocultos ni límites artificiales para obligarte a pagar.',
+        },
+        {
+          title: 'Aplicaciones independientes',
+          description: 'Cada herramienta corre de forma autónoma para ofrecer estabilidad y rapidez.',
+        },
+        {
+          title: 'Sin registro obligatorio',
+          description: 'Entrás, resolvés tu tarea cotidiana y seguís, cuidando siempre tu privacidad.',
+        },
+      ],
+    },
+    catalog: {
+      eyebrow: 'Catálogo oficial',
+      title: 'Aplicaciones gratuitas',
+      subtitle:
+        'Accedé gratis a las herramientas ya disponibles y conocé las que estamos desarrollando para el ecosistema JoApps.',
+      filterAria: 'Filtrar aplicaciones por categoría',
+      all: 'Todas',
+      searchLabel: 'Buscar aplicación',
+      searchPlaceholder: 'Buscar herramienta...',
+      emptyText: 'No encontramos aplicaciones que coincidan con tu búsqueda.',
+      resetBtn: 'Ver todas las aplicaciones',
+      defaultCategory: 'General',
+      detailsFallback: 'Detalles',
+      tagsAria: 'Etiquetas',
+      status: {
+        [APP_STATUS.AVAILABLE]: { label: 'Disponible', ctaLabel: 'Utilizar gratis' },
+        [APP_STATUS.IN_DEVELOPMENT]: { label: 'En desarrollo', ctaLabel: 'En desarrollo' },
+        [APP_STATUS.COMING_SOON]: { label: 'Próximamente', ctaLabel: 'Próximamente' },
+      },
+      apps: {
+        pdfnauta: {
+          name: 'PDFNauta',
+          shortDescription:
+            'Herramientas gratuitas para trabajar con documentos PDF de forma sencilla.',
+          tags: ['PDF', 'Documentos', 'Gratis', 'Sin registro'],
+          featuresLabel: 'Funciones incluidas',
+          features: [
+            'Convertir PDF a Word',
+            'Unir documentos',
+            'Dividir documentos',
+            'Comprimir archivos',
+            'Convertir imágenes a PDF y PDF a imágenes',
+            'Firmar y proteger archivos PDF',
+          ],
+        },
+        'separador-pistas': {
+          name: 'Separador inteligente de pistas',
+          shortDescription:
+            'Herramienta orientada a músicos y guitarristas para separar pistas de una canción y practicar con precisión.',
+          tags: ['Música', 'Guitarristas', 'Audio', 'Metrónomo integrado'],
+          featuresLabel: 'Características previstas',
+          features: [
+            'Separación de voz, guitarra, bajo y batería',
+            'Detección de BPM, compás y primer tiempo (downbeat)',
+            'Reproducción sincronizada con volumen individual y silencio por pista',
+            'Cambio de velocidad y metrónomo sincronizado integrado',
+            'Descarga de pistas cuando sea técnicamente posible',
+          ],
+        },
+        'creador-reels': {
+          name: 'Creador automático de Reels e historias',
+          shortDescription:
+            'Aplicación basada en IA con enfoque “Hacelo por mí”: subís tus videos y prepara una propuesta lista para revisar.',
+          tags: ['IA', 'Reels', 'Video vertical', 'Hacelo por mí'],
+          featuresLabel: 'Experiencia prevista',
+          features: [
+            'Análisis de información pública de referencia respetando permisos y derechos',
+            'Detección de mejores momentos y recorte de silencios y pausas',
+            'Subtítulos sincronizados y optimización en formato vertical',
+            'Sugerencia de título inicial, descripción y hashtags para revisión',
+          ],
+        },
+        'agenda-inteligente': {
+          name: 'Agenda inteligente',
+          shortDescription:
+            'Agenda pensada para crear recordatorios usando voz o texto natural, como “Recordame el martes a las 10 que tengo turno con el dentista”.',
+          tags: ['Recordatorios', 'Voz', 'Calendario', 'Tareas'],
+          featuresLabel: 'Alcance previsto',
+          features: [
+            'Carga rápida de recordatorios por voz o texto',
+            'Vista de calendario y tareas diarias',
+            'Sistema de notificaciones configurables',
+          ],
+        },
+        'transcriptor-voz': {
+          name: 'Transcriptor de voz a texto',
+          shortDescription:
+            'Herramienta para convertir grabaciones de audio o dictados por voz en texto de manera sencilla y rápida.',
+          tags: ['Audio', 'Transcripción', 'Voz a texto'],
+          featuresLabel: 'Alcance previsto',
+          features: [
+            'Conversión de notas de voz y grabaciones a texto editable',
+            'Interfaz directa sin configuraciones complejas',
+          ],
+        },
+        'creador-baterias': {
+          name: 'Creador de baterías para guitarristas',
+          shortDescription:
+            'Generador de bases rítmicas personalizadas para practicar guitarra en Rock, Blues, Metal, Pop y Funk.',
+          tags: ['Baterías', 'Guitarristas', 'Loops', 'BPM'],
+          featuresLabel: 'Funciones previstas',
+          features: [
+            'Estilos Rock, Blues, Metal, Pop y Funk',
+            'Control de BPM, compás, patrones, rellenos, cortes y loops',
+            'Creación de ritmos personalizados para práctica diaria',
+          ],
+        },
+      },
+    },
+    categoriesSection: {
+      eyebrow: 'Organización clara',
+      title: 'Explorá por categorías',
+      subtitle:
+        'Elegí un área para filtrar el catálogo. La estructura está preparada para incorporar nuevas categorías a medida que crece el ecosistema.',
+      toolSingular: 'herramienta',
+      toolPlural: 'herramientas',
+      availableNow: (n) => `${n} disponible ahora · Ver categoría`,
+      viewProjects: 'Ver proyectos de esta categoría',
+      items: {
+        productividad: {
+          name: 'Productividad',
+          description:
+            'Herramientas prácticas para documentos, organización diaria y tareas frecuentes.',
+        },
+        musica: {
+          name: 'Música',
+          description:
+            'Utilidades pensadas para músicos, guitarristas, ensayo y práctica instrumental.',
+        },
+        contenido: {
+          name: 'Creación de contenido',
+          description:
+            'Soluciones simples para preparar videos, publicaciones y material para redes.',
+        },
+      },
+    },
+    development: {
+      tag: 'Servicio comercial independiente',
+      title: '¿Tenés una idea? Podemos convertirla en una aplicación.',
+      subtitle:
+        'Desarrollamos soluciones digitales a medida para emprendedores, profesionales y pequeños negocios.',
+      notice:
+        'Esta actividad comercial es independiente de las aplicaciones gratuitas de JoApps y ayuda a financiar el crecimiento del ecosistema abierto. Cada proyecto se evalúa según sus requerimientos reales.',
+      openFormBtn: 'Solicitar presupuesto',
+      closeFormBtn: 'Ocultar formulario',
+      whatsappBtn: 'Consultar por WhatsApp',
+      services: [
+        {
+          id: 'apps',
+          title: 'Aplicaciones Personalizadas',
+          description:
+            'Apps a medida para tu negocio: pedidos, gestión, turnos, catálogos, reservas y más. Tu idea convertida en una herramienta que usás todos los días.',
+        },
+        {
+          id: 'web',
+          title: 'Páginas Web a medida',
+          description:
+            'Tu negocio en internet con una web rápida, moderna y pensada para vender. Landing pages, catálogos online y sitios institucionales.',
+        },
+        {
+          id: 'auto',
+          title: 'Automatizaciones',
+          description:
+            'Hacé que tu negocio trabaje solo: respuestas automáticas en WhatsApp, recordatorios, reportes y procesos que hoy hacés a mano.',
+        },
+      ],
+      form: {
+        title: 'Contanos sobre tu proyecto',
+        subtitle:
+          'Completá estos datos básicos para analizar tu idea y responderte sin compromiso.',
+        closeAria: 'Cerrar formulario de presupuesto',
+        nameLabel: 'Nombre *',
+        namePlaceholder: 'Tu nombre',
+        emailLabel: 'Correo electrónico *',
+        emailPlaceholder: 'tu@email.com',
+        serviceLabel: 'Tipo de solución',
+        detailLabel: 'Descripción de tu idea o necesidad *',
+        detailPlaceholder:
+          'Contanos brevemente qué hace tu negocio y qué te gustaría resolver con la aplicación...',
+        helper: 'Tus datos se envían de forma directa a nuestro equipo para evaluar tu consulta.',
+        submitBtn: 'ENVIAR CONSULTA',
+      },
+    },
+    collaboration: {
+      sectionAria: 'Colaborar y sugerir aplicaciones',
+      eyebrow: 'Aporte voluntario',
+      title: 'Colaborá con JoApps',
+      text: 'JoApps nació con una idea: crear herramientas digitales útiles y gratuitas para todos. Si alguna de nuestras aplicaciones te ayudó, podés colaborar voluntariamente para que podamos seguir desarrollando nuevas herramientas.',
+      points: [
+        'La colaboración es siempre opcional y nunca obligatoria.',
+        'Todas las herramientas públicas siguen siendo gratuitas para cualquier persona.',
+        'Los aportes ayudan a sostener infraestructura y desarrollar nuevas utilidades.',
+      ],
+      intro:
+        'Si JoApps te sirve, podés ayudarnos a mantenerlo online. La colaboración es opcional, JoApps sigue siendo gratis.',
+      mpHeading: 'Desde Argentina con Mercado Pago',
+      paypalHeading: 'Desde el resto del mundo con PayPal',
+      mpAria: (amount) => `Colaborar con ${amount} por Mercado Pago`,
+      paypalAria: (amount) => `Colaborar con ${amount} por PayPal`,
+      note: 'Pago seguro. Podés pagar con tarjeta sin tener cuenta. JoApps sigue siendo gratis.',
+    },
+    suggestion: {
+      eyebrow: 'Comunidad',
+      title: 'Sugerí una aplicación',
+      subtitle:
+        '¿Qué herramienta gratuita te facilitaría el día? Contanos tu idea para evaluarla en futuros desarrollos.',
+      nameLabel: 'Nombre (opcional)',
+      namePlaceholder: 'Cómo te llamás',
+      emailLabel: 'Email (opcional)',
+      emailPlaceholder: 'tu@email.com',
+      ideaLabel: 'Idea o sugerencia *',
+      ideaPlaceholder: 'Ej.: una herramienta simple para...',
+      note: 'Protección antispam integrada',
+      submitBtn: 'ENVIAR SUGERENCIA',
+    },
+    about: {
+      eyebrow: 'Filosofía JoApps',
+      title: 'Acerca de JoApps',
+      lead1:
+        'JoApps es un ecosistema de herramientas digitales creado para hacer más simples las tareas cotidianas. Desarrollamos aplicaciones prácticas, accesibles y gratuitas, buscando que cualquier persona pueda aprovechar la tecnología sin barreras innecesarias.',
+      lead2:
+        'Cada herramienta funciona de forma independiente con su propia identidad y entorno, reunidas en este portal central para que siempre puedas encontrar lo que necesitás en un solo lugar.',
+      principles: [
+        {
+          title: 'Gratuitas y accesibles',
+          description:
+            'Queremos diferenciarnos de las plataformas que dejan usar unas pocas funciones y luego exigen pagar. Nuestras herramientas públicas son gratuitas.',
+        },
+        {
+          title: 'Transparencia real',
+          description:
+            'Si una aplicación requiere límites técnicos por seguridad, infraestructura o costos, los explicamos con claridad y nunca como bloqueos comerciales encubiertos.',
+        },
+        {
+          title: 'Respeto por tu privacidad',
+          description:
+            'No vendemos datos personales ni utilizamos archivos privados con fines publicitarios. Además, cada aplicación es independiente en código y datos.',
+        },
+      ],
+    },
+    news: {
+      eyebrow: 'Actualizaciones',
+      title: 'Novedades y lanzamientos',
+      subtitle:
+        'Enterate de las nuevas aplicaciones integradas, mejoras y avances reales dentro de JoApps.',
+      items: {
+        'portal-y-pdfnauta': {
+          tag: 'Disponible',
+          title: 'PDFNauta se integra como primera aplicación oficial de JoApps',
+          summary:
+            'Ya podés acceder de forma directa y gratuita a PDFNauta desde el catálogo de JoApps para convertir, unir, dividir, comprimir, firmar y proteger documentos PDF.',
+          actionLabel: 'Abrir PDFNauta',
+        },
+        'herramientas-en-desarrollo': {
+          tag: 'En desarrollo',
+          title: 'Nuevas herramientas de música y creación de contenido en construcción',
+          summary:
+            'Estamos trabajando en el Separador inteligente de pistas para músicos y en el Creador automático de Reels e historias bajo el concepto “Hacelo por mí”. Se habilitarán en el portal a medida que estén listas para usar.',
+          actionLabel: 'Ver catálogo',
+        },
+        'arquitectura-ecosistema': {
+          tag: 'Ecosistema',
+          title: 'Arquitectura modular pensada para sumar nuevas herramientas gratuitas',
+          summary:
+            'Cada aplicación de JoApps funciona de manera independiente, permitiendo incorporar nuevas utilidades sin afectar el rendimiento ni la estabilidad del resto del ecosistema.',
+          actionLabel: 'Sugerir una app',
+        },
+      },
+    },
+    faq: {
+      eyebrow: 'Soporte y respuestas',
+      title: 'Ayuda y preguntas frecuentes',
+      subtitle:
+        'Información clara sobre cómo funcionan las herramientas gratuitas de JoApps y cómo comunicarte con nosotros.',
+      guidesTitle: 'Guías y tutoriales',
+      guidesText:
+        'Este espacio queda preparado para incorporar guías paso a paso y tutoriales breves a medida que sumemos nuevas aplicaciones al ecosistema.',
+      items: {
+        'son-gratuitas': {
+          question: '¿Las aplicaciones de JoApps son realmente gratuitas?',
+          answer:
+            'Sí. Todas las aplicaciones públicas de JoApps son gratuitas. No trabajamos con suscripciones, planes pagos encubiertos ni límites artificiales para obligarte a pagar.',
+        },
+        'como-usar': {
+          question: '¿Cómo utilizo una aplicación del catálogo?',
+          answer:
+            'Entrá a la sección de Aplicaciones gratuitas, filtrá por categoría si lo necesitás y hacé clic en el botón “Utilizar gratis” de cualquier herramienta disponible. Se abrirá la aplicación correspondiente lista para usar.',
+        },
+        'necesitan-registro': {
+          question: '¿Necesito crear una cuenta o registrarme?',
+          answer:
+            'No exigimos registro obligatorio para utilizar las funciones principales siempre que sea técnicamente posible. La idea es que puedas entrar, resolver tu tarea y seguir con tu día.',
+        },
+        'como-funcionan': {
+          question: '¿Cómo funcionan las aplicaciones dentro del ecosistema JoApps?',
+          answer:
+            'JoApps es el portal central para descubrir herramientas. Cada aplicación funciona como un proyecto independiente: así una actualización o falla en una herramienta no afecta al resto del ecosistema.',
+        },
+        sostenibilidad: {
+          question: '¿Cómo se sostiene JoApps si las aplicaciones son gratuitas?',
+          answer:
+            'El proyecto se plantea de manera transparente mediante publicidad discreta y no invasiva (cuando se habilite), colaboraciones voluntarias, alianzas comerciales y servicios independientes de desarrollo a medida. Nunca vendemos datos personales ni usamos archivos privados con fines publicitarios.',
+        },
+        'sugerir-app': {
+          question: '¿Cómo puedo sugerir una nueva aplicación?',
+          answer:
+            'Podés enviarnos tu idea desde la sección “Sugerí una aplicación” en esta misma página. No es obligatorio dejar tu nombre ni tu correo electrónico.',
+        },
+        'informar-problema-contacto': {
+          question: '¿Cómo informo un problema o me pongo en contacto con JoApps?',
+          answer:
+            'Podés escribirnos por Instagram (@joapps.app), por correo electrónico o usar el formulario disponible en el portal indicando qué aplicación estabas usando y qué inconveniente encontraste.',
+        },
+      },
+    },
+    contact: {
+      eyebrow: 'Canales oficiales',
+      title: 'Contacto y redes',
+      subtitle:
+        '¿Querés consultar por una herramienta, reportar un inconveniente o seguir las novedades de JoApps? Podés comunicarte a través de nuestros canales oficiales.',
+      channelsAria: 'Canales oficiales de JoApps',
+      emailBtn: 'Correo electrónico',
+      emailAria: (email) => `Copiar correo electrónico ${email}`,
+      copiedToast: 'Correo copiado',
+    },
+    footer: {
+      homeAria: 'Volver al inicio de JoApps',
+      brandText:
+        'Herramientas digitales útiles, gratuitas y accesibles para todos. Un ecosistema de aplicaciones independientes diseñado para simplificar tu día.',
+      portalTitle: 'Portal',
+      communityTitle: 'Comunidad',
+      links: {
+        apps: 'Aplicaciones gratuitas',
+        categories: 'Categorías',
+        development: 'Desarrollo a medida',
+        collaborate: 'Colaborá con JoApps',
+        faq: 'Ayuda y FAQ',
+      },
+      copyright: (year) => `© ${year} JoApps. Herramientas digitales gratuitas.`,
+      privacy: 'Política de Privacidad',
+      terms: 'Términos de Uso',
+    },
+    legal: {
+      closeAria: 'Cerrar ventana',
+      privacyTitle: 'Política de Privacidad',
+      termsTitle: 'Términos de Uso',
+      privacy: {
+        intro:
+          'En JoApps valoramos la privacidad de las personas que utilizan el portal y nuestras herramientas digitales gratuitas.',
+        sections: [
+          {
+            heading: '1. Datos recopilados en el portal',
+            body: 'Podés navegar el portal sin registrarte ni brindar datos personales. Si enviás una sugerencia o una solicitud de presupuesto mediante los formularios, solo utilizamos la información que decidís compartir para evaluar tu idea o responder tu consulta.',
+          },
+          {
+            heading: '2. Independencia entre aplicaciones',
+            body: 'Cada aplicación de JoApps funciona en su propio entorno independiente. Los archivos o datos que proceses en una aplicación no se comparten entre distintas herramientas ni se utilizan con fines publicitarios.',
+          },
+          {
+            heading: '3. No venta de información y publicidad responsable',
+            body: 'No vendemos datos personales. Si en el futuro se incorporan espacios publicitarios o analítica agregada, se informará con claridad y se respetarán los mecanismos de consentimiento y la normativa vigente.',
+          },
+        ],
+      },
+      terms: {
+        intro:
+          'El acceso y uso del portal JoApps implica la aceptación de estas condiciones básicas pensadas para mantener un ecosistema útil y transparente.',
+        sections: [
+          {
+            heading: '1. Uso gratuito de herramientas públicas',
+            body: 'Las aplicaciones públicas listadas en JoApps se ofrecen de manera gratuita. En caso de que alguna herramienta requiera límites técnicos por motivos de seguridad, capacidad o costos de infraestructura, dichos límites se indicarán de forma explícita.',
+          },
+          {
+            heading: '2. Enlaces a aplicaciones independientes',
+            body: 'JoApps actúa como portal central de descubrimiento y redirige a cada aplicación independiente. Las herramientas marcadas como “En desarrollo” o “Próximamente” son informativas y estarán disponibles únicamente cuando completen su etapa de pruebas.',
+          },
+          {
+            heading: '3. Uso responsable',
+            body: 'Los usuarios son responsables del contenido y los archivos que procesan en cada herramienta, debiendo respetar los derechos de autor y la legislación aplicable.',
+          },
+        ],
+      },
+    },
+  },
+
+  en: {
+    meta: {
+      title: 'JoApps — Free digital tools to simplify your day',
+    },
+    skipLink: 'Skip to main content',
+    header: {
+      homeAria: 'JoApps — Home',
+      navAria: 'Main navigation',
+      mobileNavAria: 'Mobile navigation',
+      langAria: 'Change language',
+      openMenu: 'Open navigation menu',
+      closeMenu: 'Close navigation menu',
+      ctaShort: 'Explore apps',
+      ctaFull: 'Explore applications',
+      nav: [
+        { label: 'Apps', href: '#aplicaciones' },
+        { label: 'Categories', href: '#categorias' },
+        { label: 'Custom dev', href: '#desarrollo' },
+        { label: 'Support', href: '#colaborar' },
+        { label: 'News', href: '#novedades' },
+        { label: 'Help', href: '#ayuda' },
+        { label: 'Contact', href: '#contacto' },
+      ],
+    },
+    hero: {
+      badge: 'Free digital tools ecosystem · No subscriptions',
+      titleStart: 'Digital tools to',
+      titleHighlight: 'simplify your day',
+      titleEnd: '.',
+      subtitle:
+        'Free, simple, and useful apps to work, create, and solve everyday tasks. No subscriptions, no hassle.',
+      ctaPrimary: 'Explore applications',
+      ctaSecondary: 'About JoApps',
+      pillars: [
+        {
+          title: '100% free to use',
+          description: 'No subscriptions, hidden plans, or artificial limits designed to make you pay.',
+        },
+        {
+          title: 'Independent apps',
+          description: 'Each tool runs in its own independent environment for speed and stability.',
+        },
+        {
+          title: 'No signup required',
+          description: 'Jump in, finish your task, and move on while respecting your privacy.',
+        },
+      ],
+    },
+    catalog: {
+      eyebrow: 'Official catalog',
+      title: 'Free applications',
+      subtitle:
+        'Access ready-to-use tools for free and discover what we are building next for the JoApps ecosystem.',
+      filterAria: 'Filter applications by category',
+      all: 'All',
+      searchLabel: 'Search application',
+      searchPlaceholder: 'Search tool...',
+      emptyText: 'No applications matched your search.',
+      resetBtn: 'Show all applications',
+      defaultCategory: 'General',
+      detailsFallback: 'Details',
+      tagsAria: 'Tags',
+      status: {
+        [APP_STATUS.AVAILABLE]: { label: 'Available', ctaLabel: 'Use for free' },
+        [APP_STATUS.IN_DEVELOPMENT]: { label: 'In development', ctaLabel: 'In development' },
+        [APP_STATUS.COMING_SOON]: { label: 'Coming soon', ctaLabel: 'Coming soon' },
+      },
+      apps: {
+        pdfnauta: {
+          name: 'PDFNauta',
+          shortDescription: 'Free tools to work with your PDF documents quickly and effortlessly.',
+          tags: ['PDF', 'Documents', 'Free', 'No signup'],
+          featuresLabel: 'Included features',
+          features: [
+            'Convert PDF to Word',
+            'Merge documents',
+            'Split documents',
+            'Compress files',
+            'Convert images to PDF and PDF to images',
+            'Sign and protect PDF files',
+          ],
+        },
+        'separador-pistas': {
+          name: 'Smart Track Separator',
+          shortDescription:
+            'Built for musicians and guitarists to isolate song stems and practice with precision.',
+          tags: ['Music', 'Guitarists', 'Audio', 'Built-in metronome'],
+          featuresLabel: 'Planned features',
+          features: [
+            'Vocals, guitar, bass, and drum stem separation',
+            'BPM, time signature, and downbeat detection',
+            'Synchronized playback with per-track volume and mute',
+            'Speed control and synchronized built-in metronome',
+            'Track downloads whenever technically possible',
+          ],
+        },
+        'creador-reels': {
+          name: 'Automatic Reels & Stories Creator',
+          shortDescription:
+            'AI-powered app built around a “Do it for me” workflow: upload your clips and get a ready-to-review draft.',
+          tags: ['AI', 'Reels', 'Vertical video', 'Do it for me'],
+          featuresLabel: 'Planned experience',
+          features: [
+            'Public reference analysis respecting permissions and content rights',
+            'Highlight detection and automatic silence/pause trimming',
+            'Synced captions and vertical format optimization',
+            'Suggested opening hook, caption, and hashtags for review',
+          ],
+        },
+        'agenda-inteligente': {
+          name: 'Smart Planner',
+          shortDescription:
+            'Create reminders with natural voice or text, like “Remind me Tuesday at 10 AM about my dentist appointment”.',
+          tags: ['Reminders', 'Voice', 'Calendar', 'Tasks'],
+          featuresLabel: 'Planned scope',
+          features: [
+            'Quick voice or text reminder entry',
+            'Calendar and daily task views',
+            'Configurable notifications',
+          ],
+        },
+        'transcriptor-voz': {
+          name: 'Voice-to-Text Transcriber',
+          shortDescription:
+            'Turn audio recordings or voice dictation into clean, editable text quickly and easily.',
+          tags: ['Audio', 'Transcription', 'Speech to text'],
+          featuresLabel: 'Planned scope',
+          features: [
+            'Convert voice notes and recordings into editable text',
+            'Direct interface with no complicated settings',
+          ],
+        },
+        'creador-baterias': {
+          name: 'Drum Backing Track Creator',
+          shortDescription:
+            'Custom drum grooves for guitar practice in Rock, Blues, Metal, Pop, and Funk.',
+          tags: ['Drums', 'Guitarists', 'Loops', 'BPM'],
+          featuresLabel: 'Planned features',
+          features: [
+            'Rock, Blues, Metal, Pop, and Funk styles',
+            'BPM, time signature, patterns, fills, breaks, and loops',
+            'Custom rhythms tailored for daily practice',
+          ],
+        },
+      },
+    },
+    categoriesSection: {
+      eyebrow: 'Clear organization',
+      title: 'Explore by category',
+      subtitle:
+        'Choose an area to filter the catalog. The architecture is ready to add new categories as the ecosystem grows.',
+      toolSingular: 'tool',
+      toolPlural: 'tools',
+      availableNow: (n) => `${n} available now · View category`,
+      viewProjects: 'View projects in this category',
+      items: {
+        productividad: {
+          name: 'Productivity',
+          description: 'Practical tools for documents, daily organization, and frequent tasks.',
+        },
+        musica: {
+          name: 'Music',
+          description:
+            'Utilities designed for musicians, guitarists, rehearsals, and instrument practice.',
+        },
+        contenido: {
+          name: 'Content Creation',
+          description: 'Simple solutions to prepare videos, posts, and social media material.',
+        },
+      },
+    },
+    development: {
+      tag: 'Independent commercial service',
+      title: 'Have an idea? We can turn it into an application.',
+      subtitle:
+        'We build custom digital solutions for entrepreneurs, professionals, and small businesses.',
+      notice:
+        'This commercial service is independent from JoApps free tools and helps fund the growth of the open ecosystem. Every project is evaluated based on its real requirements.',
+      openFormBtn: 'Request a quote',
+      closeFormBtn: 'Hide form',
+      whatsappBtn: 'Ask on WhatsApp',
+      services: [
+        {
+          id: 'apps',
+          title: 'Custom Applications',
+          description:
+            'Tailor-made apps for your business: orders, management, appointments, catalogs, bookings, and more. Your idea turned into a tool you use every day.',
+        },
+        {
+          id: 'web',
+          title: 'Custom Websites',
+          description:
+            'Put your business online with a fast, modern website built to sell. Landing pages, online catalogs, and corporate sites.',
+        },
+        {
+          id: 'auto',
+          title: 'Automations',
+          description:
+            'Make your business run smoothly: automated WhatsApp replies, reminders, reports, and workflows you currently handle manually.',
+        },
+      ],
+      form: {
+        title: 'Tell us about your project',
+        subtitle:
+          'Fill in these basic details so we can review your idea and get back to you with no obligation.',
+        closeAria: 'Close quote form',
+        nameLabel: 'Name *',
+        namePlaceholder: 'Your name',
+        emailLabel: 'Email address *',
+        emailPlaceholder: 'you@email.com',
+        serviceLabel: 'Solution type',
+        detailLabel: 'Describe your idea or need *',
+        detailPlaceholder:
+          'Briefly tell us about your business and what you would like to solve with the app...',
+        helper: 'Your details are sent directly to our team to review your inquiry.',
+        submitBtn: 'SEND INQUIRY',
+      },
+    },
+    collaboration: {
+      sectionAria: 'Support JoApps and suggest an application',
+      eyebrow: 'Voluntary support',
+      title: 'Support JoApps',
+      text: 'JoApps started with one idea: building useful, free digital tools for everyone. If any of our apps helped you, you can voluntarily contribute so we can keep creating new tools.',
+      points: [
+        'Support is always optional and never required.',
+        'All public tools remain free for everyone.',
+        'Contributions help cover infrastructure and fund new utilities.',
+      ],
+      intro:
+        'If JoApps helps you, you can help us keep it online. Support is optional, JoApps stays free.',
+      mpHeading: 'From Argentina with Mercado Pago',
+      paypalHeading: 'From the rest of the world with PayPal',
+      mpAria: (amount) => `Support with ${amount} via Mercado Pago`,
+      paypalAria: (amount) => `Support with ${amount} via PayPal`,
+      note: 'Secure payment. You can pay by card without an account. JoApps stays free.',
+    },
+    suggestion: {
+      eyebrow: 'Community',
+      title: 'Suggest an application',
+      subtitle:
+        'What free tool would make your day easier? Share your idea so we can evaluate it for future releases.',
+      nameLabel: 'Name (optional)',
+      namePlaceholder: 'Your name',
+      emailLabel: 'Email (optional)',
+      emailPlaceholder: 'you@email.com',
+      ideaLabel: 'Idea or suggestion *',
+      ideaPlaceholder: 'E.g., a simple tool to...',
+      note: 'Built-in antispam protection',
+      submitBtn: 'SEND SUGGESTION',
+    },
+    about: {
+      eyebrow: 'JoApps philosophy',
+      title: 'About JoApps',
+      lead1:
+        'JoApps is an ecosystem of digital tools created to simplify everyday tasks. We build practical, accessible, and free applications so anyone can take advantage of technology without unnecessary barriers.',
+      lead2:
+        'Every tool runs independently with its own identity and environment, brought together in this central portal so you can always find what you need in one place.',
+      principles: [
+        {
+          title: 'Free and accessible',
+          description:
+            'We stand apart from platforms that give you a taste and then lock everything behind a paywall. Our public tools are free.',
+        },
+        {
+          title: 'Real transparency',
+          description:
+            'If an app needs technical limits for security, infrastructure, or cost reasons, we explain them clearly — never as disguised paywalls.',
+        },
+        {
+          title: 'Privacy respected',
+          description:
+            'We never sell personal data or use private files for advertising. Plus, each application is isolated in both code and data.',
+        },
+      ],
+    },
+    news: {
+      eyebrow: 'Updates',
+      title: 'News & releases',
+      subtitle:
+        'Stay up to date with newly integrated apps, improvements, and real progress across JoApps.',
+      items: {
+        'portal-y-pdfnauta': {
+          tag: 'Available',
+          title: 'PDFNauta joins as the first official JoApps application',
+          summary:
+            'You can now access PDFNauta directly and for free from the JoApps catalog to convert, merge, split, compress, sign, and protect PDF documents.',
+          actionLabel: 'Open PDFNauta',
+        },
+        'herramientas-en-desarrollo': {
+          tag: 'In development',
+          title: 'New music and content creation tools in progress',
+          summary:
+            'We are building the Smart Track Separator for musicians and the Automatic Reels & Stories Creator with a “Do it for me” approach. They will go live as soon as they are ready.',
+          actionLabel: 'View catalog',
+        },
+        'arquitectura-ecosistema': {
+          tag: 'Ecosystem',
+          title: 'Modular architecture designed to grow with new free tools',
+          summary:
+            'Each JoApps application runs independently, allowing us to ship new utilities without affecting the speed or stability of the rest of the ecosystem.',
+          actionLabel: 'Suggest an app',
+        },
+      },
+    },
+    faq: {
+      eyebrow: 'Support & answers',
+      title: 'Help & FAQ',
+      subtitle:
+        'Clear answers about how JoApps free tools work and how to get in touch with us.',
+      guidesTitle: 'Guides & tutorials',
+      guidesText:
+        'This section is prepared to host step-by-step guides and short tutorials as we add new applications to the ecosystem.',
+      items: {
+        'son-gratuitas': {
+          question: 'Are JoApps applications really free?',
+          answer:
+            'Yes. All public JoApps applications are free. We do not use subscriptions, hidden paid tiers, or artificial limits to force payments.',
+        },
+        'como-usar': {
+          question: 'How do I use an app from the catalog?',
+          answer:
+            'Go to the Free Applications section, filter by category if needed, and click “Use for free” on any available tool. It will open ready to use.',
+        },
+        'necesitan-registro': {
+          question: 'Do I need to create an account or sign up?',
+          answer:
+            'No mandatory signup is required for core features whenever technically possible. The goal is for you to jump in, finish your task, and get on with your day.',
+        },
+        'como-funcionan': {
+          question: 'How do applications work inside the JoApps ecosystem?',
+          answer:
+            'JoApps is the central portal to discover tools. Each application runs as an independent project, so an update or issue in one tool never affects the rest.',
+        },
+        sostenibilidad: {
+          question: 'How is JoApps sustained if the apps are free?',
+          answer:
+            'The project is transparently supported through non-intrusive ads (when enabled), voluntary contributions, partnerships, and independent custom development services. We never sell personal data or use private files for ads.',
+        },
+        'sugerir-app': {
+          question: 'How can I suggest a new application?',
+          answer:
+            'You can send your idea from the “Suggest an application” section on this page. Providing your name or email is optional.',
+        },
+        'informar-problema-contacto': {
+          question: 'How do I report an issue or contact JoApps?',
+          answer:
+            'You can reach out on Instagram (@joapps.app), by email, or via the portal form letting us know which app you were using and what issue you encountered.',
+        },
+      },
+    },
+    contact: {
+      eyebrow: 'Official channels',
+      title: 'Contact & social',
+      subtitle:
+        'Want to ask about a tool, report an issue, or follow JoApps updates? Reach out through our official channels.',
+      channelsAria: 'JoApps official channels',
+      emailBtn: 'Email',
+      emailAria: (email) => `Copy email address ${email}`,
+      copiedToast: 'Email copied',
+    },
+    footer: {
+      homeAria: 'Back to JoApps home',
+      brandText:
+        'Useful, free, and accessible digital tools for everyone. An ecosystem of independent applications built to simplify your day.',
+      portalTitle: 'Portal',
+      communityTitle: 'Community',
+      links: {
+        apps: 'Free applications',
+        categories: 'Categories',
+        development: 'Custom development',
+        collaborate: 'Support JoApps',
+        faq: 'Help & FAQ',
+      },
+      copyright: (year) => `© ${year} JoApps. Free digital tools.`,
+      privacy: 'Privacy Policy',
+      terms: 'Terms of Use',
+    },
+    legal: {
+      closeAria: 'Close modal',
+      privacyTitle: 'Privacy Policy',
+      termsTitle: 'Terms of Use',
+      privacy: {
+        intro:
+          'At JoApps we respect the privacy of everyone using our portal and free digital tools.',
+        sections: [
+          {
+            heading: '1. Data collected on the portal',
+            body: 'You can browse the portal without registering or sharing personal data. If you send a suggestion or project inquiry through our forms, we only use the details you choose to share to review your idea or reply to your message.',
+          },
+          {
+            heading: '2. Independence between applications',
+            body: 'Each JoApps application runs in its own independent environment. Files or data processed in one tool are never shared across other tools or used for advertising.',
+          },
+          {
+            heading: '3. No data selling & responsible advertising',
+            body: 'We never sell personal information. If non-intrusive ads or aggregated analytics are introduced in the future, they will be clearly disclosed in compliance with consent and privacy regulations.',
+          },
+        ],
+      },
+      terms: {
+        intro:
+          'Accessing and using the JoApps portal implies acceptance of these basic conditions designed to maintain a useful and transparent ecosystem.',
+        sections: [
+          {
+            heading: '1. Free use of public tools',
+            body: 'Public applications listed on JoApps are offered free of charge. If a tool requires technical limits for security, capacity, or infrastructure cost reasons, those limits will be stated explicitly.',
+          },
+          {
+            heading: '2. Links to independent applications',
+            body: 'JoApps serves as a central discovery portal linking to each independent application. Tools marked as “In development” or “Coming soon” are informational and will launch once testing is complete.',
+          },
+          {
+            heading: '3. Responsible use',
+            body: 'Users are responsible for the content and files they process in each tool and must respect copyright and applicable laws.',
+          },
+        ],
+      },
+    },
+  },
+};

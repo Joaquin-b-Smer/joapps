@@ -1,12 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 import { Check, Copy, ExternalLink, Instagram, Mail, Video } from 'lucide-react';
 import { siteConfig } from '../../data/siteConfig';
+import { useLanguage } from '../../context/LanguageContext';
 import styles from './SocialLinks.module.css';
 
 const COPY_EMAIL = 'JoApps.info@gmail.com';
 
 export function SocialLinks({ includeEmail = false }) {
   const { instagram, tiktok } = siteConfig.social;
+  const { t } = useLanguage();
   const [showToast, setShowToast] = useState(false);
   const timeoutRef = useRef(null);
 
@@ -48,7 +50,7 @@ export function SocialLinks({ includeEmail = false }) {
 
   return (
     <>
-      <div className={styles.list} aria-label="Canales oficiales de JoApps">
+      <div className={styles.list} aria-label={t.contact.channelsAria}>
         {instagram.url && (
           <a
             href={instagram.url}
@@ -86,10 +88,10 @@ export function SocialLinks({ includeEmail = false }) {
             title={COPY_EMAIL}
             data-tooltip={COPY_EMAIL}
             className={`${styles.linkActive} ${styles.emailBtn}`}
-            aria-label={`Copiar correo electrónico ${COPY_EMAIL}`}
+            aria-label={t.contact.emailAria(COPY_EMAIL)}
           >
             <Mail size={16} className={styles.icon} aria-hidden="true" />
-            <span>Correo electrónico</span>
+            <span>{t.contact.emailBtn}</span>
             <Copy size={14} className={styles.copyIcon} aria-hidden="true" />
           </button>
         )}
@@ -98,7 +100,7 @@ export function SocialLinks({ includeEmail = false }) {
       {showToast && (
         <div role="status" aria-live="polite" className={styles.toast}>
           <Check size={16} strokeWidth={2.5} className={styles.toastIcon} aria-hidden="true" />
-          <span>Correo copiado</span>
+          <span>{t.contact.copiedToast}</span>
         </div>
       )}
     </>

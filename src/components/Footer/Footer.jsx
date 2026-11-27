@@ -1,15 +1,17 @@
 import { siteConfig } from '../../data/siteConfig';
+import { useLanguage } from '../../context/LanguageContext';
 import styles from './Footer.module.css';
 
 export function Footer({ onOpenLegal }) {
   const year = new Date().getFullYear();
+  const { t } = useLanguage();
 
   return (
     <footer className={styles.footer}>
       <div className="container">
         <div className={styles.topGrid}>
           <div>
-            <a href="#inicio" aria-label="Volver al inicio de JoApps">
+            <a href="#inicio" aria-label={t.footer.homeAria}>
               <img
                 src={siteConfig.logoPath}
                 alt={siteConfig.brandName}
@@ -18,45 +20,42 @@ export function Footer({ onOpenLegal }) {
                 height="28"
               />
             </a>
-            <p className={styles.brandText}>
-              Herramientas digitales útiles, gratuitas y accesibles para todos. Un ecosistema de
-              aplicaciones independientes diseñado para simplificar tu día.
-            </p>
+            <p className={styles.brandText}>{t.footer.brandText}</p>
           </div>
 
           <div>
-            <h2 className={styles.columnTitle}>Portal</h2>
+            <h2 className={styles.columnTitle}>{t.footer.portalTitle}</h2>
             <ul className={styles.linkList}>
               <li>
                 <a href="#aplicaciones" className={styles.link}>
-                  Aplicaciones gratuitas
+                  {t.footer.links.apps}
                 </a>
               </li>
               <li>
                 <a href="#categorias" className={styles.link}>
-                  Categorías
+                  {t.footer.links.categories}
                 </a>
               </li>
               <li>
                 <a href="#desarrollo" className={styles.link}>
-                  Desarrollo a medida
+                  {t.footer.links.development}
                 </a>
               </li>
               <li>
                 <a href="#colaborar" className={styles.link}>
-                  Colaborá con JoApps
+                  {t.footer.links.collaborate}
                 </a>
               </li>
               <li>
                 <a href="#ayuda" className={styles.link}>
-                  Ayuda y FAQ
+                  {t.footer.links.faq}
                 </a>
               </li>
             </ul>
           </div>
 
           <div>
-            <h2 className={styles.columnTitle}>Comunidad</h2>
+            <h2 className={styles.columnTitle}>{t.footer.communityTitle}</h2>
             <ul className={styles.linkList}>
               <li>
                 <a
@@ -92,21 +91,21 @@ export function Footer({ onOpenLegal }) {
         </div>
 
         <div className={styles.bottomBar}>
-          <span>© {year} JoApps. Herramientas digitales gratuitas.</span>
+          <span>{t.footer.copyright(year)}</span>
           <div className={styles.legalLinks}>
             <button
               type="button"
               className={styles.legalBtn}
               onClick={() => onOpenLegal('privacy')}
             >
-              Política de Privacidad
+              {t.footer.privacy}
             </button>
             <button
               type="button"
               className={styles.legalBtn}
               onClick={() => onOpenLegal('terms')}
             >
-              Términos de Uso
+              {t.footer.terms}
             </button>
           </div>
         </div>

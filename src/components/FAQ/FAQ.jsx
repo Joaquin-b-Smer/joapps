@@ -1,10 +1,12 @@
 import { useState } from 'react';
 import { BookOpen, ChevronDown } from 'lucide-react';
 import { faqItems } from '../../data/faq';
+import { useLanguage } from '../../context/LanguageContext';
 import styles from './FAQ.module.css';
 
 export function FAQ() {
   const [openId, setOpenId] = useState(faqItems[0]?.id || null);
+  const { t } = useLanguage();
 
   function toggleItem(id) {
     setOpenId((prev) => (prev === id ? null : id));
@@ -15,29 +17,24 @@ export function FAQ() {
       <div className="container">
         <div className={styles.layout}>
           <div>
-            <span className="eyebrow">Soporte y respuestas</span>
+            <span className="eyebrow">{t.faq.eyebrow}</span>
             <h2 id="ayuda-heading" className="sectionTitle">
-              Ayuda y preguntas frecuentes
+              {t.faq.title}
             </h2>
-            <p className="sectionSubtitle">
-              Información clara sobre cómo funcionan las herramientas gratuitas de JoApps y cómo
-              comunicarte con nosotros.
-            </p>
+            <p className="sectionSubtitle">{t.faq.subtitle}</p>
 
             <div className={styles.guidesBox}>
               <div className={styles.guidesTitle}>
                 <BookOpen size={17} color="#FFD22D" aria-hidden="true" />
-                Guías y tutoriales
+                {t.faq.guidesTitle}
               </div>
-              <p>
-                Este espacio queda preparado para incorporar guías paso a paso y tutoriales breves a
-                medida que sumemos nuevas aplicaciones al ecosistema.
-              </p>
+              <p>{t.faq.guidesText}</p>
             </div>
           </div>
 
           <div className={styles.list}>
             {faqItems.map((item) => {
+              const localized = t.faq.items[item.id] || item;
               const isOpen = openId === item.id;
               const panelId = `faq-panel-${item.id}`;
               return (
@@ -50,7 +47,7 @@ export function FAQ() {
                       aria-expanded={isOpen}
                       aria-controls={panelId}
                     >
-                      <span>{item.question}</span>
+                      <span>{localized.question}</span>
                       <ChevronDown
                         size={18}
                         className={`${styles.triggerIcon} ${isOpen ? styles.triggerIconOpen : ''}`}
@@ -61,7 +58,7 @@ export function FAQ() {
 
                   {isOpen && (
                     <div id={panelId} className={styles.answerWrap}>
-                      {item.answer}
+                      {localized.answer}
                     </div>
                   )}
                 </div>
