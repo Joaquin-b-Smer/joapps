@@ -1,0 +1,11 @@
+.communityGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+@media (min-width: 900px) {
+  .communityGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+}

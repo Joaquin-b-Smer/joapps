@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#09090B" />
+
+    <!-- SEO principal -->
+    <title>JoApps — Herramientas digitales gratuitas para simplificar tu día</title>
+    <meta
+      name="description"
+      content="JoApps es un ecosistema de aplicaciones y herramientas digitales gratuitas, simples y útiles para trabajar, crear y resolver tareas cotidianas. Sin suscripciones ni complicaciones."
+    />
+    <meta
+      name="robots"
+      content="index, follow"
+    />
+    <link rel="canonical" href="https://joapps.com.ar/" />
+
+    <!-- Verificación futura de Google Search Console: descomentar y pegar el código cuando conectes el dominio -->
+    <!-- <meta name="google-site-verification" content="TU_CODIGO_DE_VERIFICACION_AQUI" /> -->
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/assets/JoApps_logo_transparente.png" />
+
+    <!-- Open Graph / Redes Sociales -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:site_name" content="JoApps" />
+    <meta property="og:title" content="JoApps — Herramientas digitales gratuitas para simplificar tu día" />
+    <meta
+      property="og:description"
+      content="Aplicaciones gratuitas, simples y útiles para trabajar, crear y resolver tareas cotidianas. Sin suscripciones ni complicaciones."
+    />
+    <meta property="og:url" content="https://joapps.com.ar/" />
+    <meta property="og:image" content="https://joapps.com.ar/assets/JoApps_logo_transparente.png" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="JoApps — Herramientas digitales gratuitas" />
+    <meta
+      name="twitter:description"
+      content="Aplicaciones gratuitas, simples y útiles para trabajar, crear y resolver tareas cotidianas."
+    />
+    <meta name="twitter:image" content="https://joapps.com.ar/assets/JoApps_logo_transparente.png" />
+
+    <!-- Tipografía moderna (Plus Jakarta Sans + Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Datos estructurados (JSON-LD) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "name": "JoApps",
+            "url": "https://joapps.com.ar",
+            "logo": "https://joapps.com.ar/assets/JoApps_logo_transparente.png",
+            "sameAs": [
+              "https://www.instagram.com/joapps.app/"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "name": "JoApps",
+            "url": "https://joapps.com.ar",
+            "inLanguage": "es",
+            "description": "Ecosistema de aplicaciones y herramientas digitales gratuitas para simplificar tareas cotidianas."
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "PDFNauta",
+            "applicationCategory": "ProductivityApplication",
+            "operatingSystem": "Web",
+            "url": "https://pdfnauta.netlify.app",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "ARS"
+            },
+            "publisher": {
+              "@type": "Organization",
+              "name": "JoApps"
+            }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <!--
+      Formularios ocultos estáticos para detección automática de Netlify Forms en aplicaciones React (SPA).
+      No eliminar: permiten que Netlify reconozca los campos al compilar.
+    -->
+    <form name="sugerir-aplicacion" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="hidden" name="form-name" value="sugerir-aplicacion" />
+      <input type="text" name="bot-field" />
+      <input type="text" name="nombre" />
+      <input type="email" name="email" />
+      <textarea name="sugerencia"></textarea>
+    </form>
+
+    <form name="solicitud-presupuesto" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="hidden" name="form-name" value="solicitud-presupuesto" />
+      <input type="text" name="bot-field" />
+      <input type="text" name="nombre" />
+      <input type="email" name="email" />
+      <input type="text" name="tipoServicio" />
+      <textarea name="detalle"></textarea>
+    </form>
+
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

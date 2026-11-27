@@ -1,0 +1,79 @@
+import { useState } from 'react';
+import { apps } from './data/apps';
+import { categories } from './data/categories';
+import { Header } from './components/Header/Header';
+import { Hero } from './components/Hero/Hero';
+import { AppCatalog } from './components/AppCatalog/AppCatalog';
+import { CategorySection } from './components/CategorySection/CategorySection';
+import { DevelopmentServices } from './components/DevelopmentServices/DevelopmentServices';
+import { Collaboration } from './components/Collaboration/Collaboration';
+import { SuggestionForm } from './components/SuggestionForm/SuggestionForm';
+import { About } from './components/About/About';
+import { News } from './components/News/News';
+import { FAQ } from './components/FAQ/FAQ';
+import { Contact } from './components/Contact/Contact';
+import { AdSlot } from './components/AdSlot/AdSlot';
+import { Footer } from './components/Footer/Footer';
+import { LegalModal } from './components/LegalModal/LegalModal';
+import styles from './App.module.css';
+
+export function App() {
+  const [selectedCategory, setSelectedCategory] = useState('all');
+  const [legalModalType, setLegalModalType] = useState(null);
+
+  return (
+    <>
+      <a href="#contenido-principal" className="skipLink">
+        Saltar al contenido principal
+      </a>
+
+      <Header />
+
+      <main id="contenido-principal">
+        <Hero />
+
+        <AppCatalog
+          apps={apps}
+          categories={categories}
+          selectedCategory={selectedCategory}
+          onSelectCategory={setSelectedCategory}
+        />
+
+        {/* Espacio reservado para publicidad discreta (inactivo por defecto) */}
+        <AdSlot slotId="catalogo-inferior" />
+
+        <CategorySection
+          categories={categories}
+          apps={apps}
+          selectedCategory={selectedCategory}
+          onSelectCategory={setSelectedCategory}
+        />
+
+        <DevelopmentServices />
+
+        <section className="section" aria-label="Colaborar y sugerir aplicaciones">
+          <div className="container">
+            <div className={styles.communityGrid}>
+              <Collaboration />
+              <SuggestionForm />
+            </div>
+          </div>
+        </section>
+
+        <About />
+
+        <News />
+
+        <FAQ />
+
+        <Contact />
+      </main>
+
+      <Footer onOpenLegal={setLegalModalType} />
+
+      <LegalModal type={legalModalType} onClose={() => setLegalModalType(null)} />
+    </>
+  );
+}
+
+export default App;

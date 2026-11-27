@@ -1,0 +1,162 @@
+/**
+ * Catálogo centralizado de aplicaciones de JoApps.
+ *
+ * ARQUITECTURA INDEPENDIENTE:
+ * Cada aplicación es un proyecto separado alojado en su propio despliegue de Netlify.
+ * Para incorporar una nueva aplicación (hasta 50 o más), agregá un nuevo objeto en `apps`.
+ *
+ * Estados posibles:
+ * - APP_STATUS.AVAILABLE       -> Disponible para usar ahora (requiere `url` válida)
+ * - APP_STATUS.IN_DEVELOPMENT  -> Actualmente en construcción (sin enlace activo)
+ * - APP_STATUS.COMING_SOON     -> Planificada para próximas etapas (sin enlace activo)
+ */
+
+export const APP_STATUS = {
+  AVAILABLE: 'disponible',
+  IN_DEVELOPMENT: 'en_desarrollo',
+  COMING_SOON: 'proximamente',
+};
+
+export const STATUS_META = {
+  [APP_STATUS.AVAILABLE]: {
+    label: 'Disponible',
+    ctaLabel: 'Utilizar gratis',
+  },
+  [APP_STATUS.IN_DEVELOPMENT]: {
+    label: 'En desarrollo',
+    ctaLabel: 'En desarrollo',
+  },
+  [APP_STATUS.COMING_SOON]: {
+    label: 'Próximamente',
+    ctaLabel: 'Próximamente',
+  },
+};
+
+export const apps = [
+  {
+    id: 'pdfnauta',
+    name: 'PDFNauta',
+    shortDescription:
+      'Herramientas gratuitas para trabajar con documentos PDF de forma sencilla.',
+    category: 'productividad',
+    icon: 'FileText',
+    // Cuando actives el dominio joapps.com.ar, podrás actualizar esta URL a https://pdfnauta.joapps.com.ar
+    url: 'https://pdfnauta.netlify.app',
+    plannedSubdomain: 'https://pdfnauta.joapps.com.ar',
+    status: APP_STATUS.AVAILABLE,
+    launchDate: null,
+    featured: true,
+    tags: ['PDF', 'Documentos', 'Gratis', 'Sin registro'],
+    featuresLabel: 'Funciones incluidas',
+    features: [
+      'Convertir PDF a Word',
+      'Unir documentos',
+      'Dividir documentos',
+      'Comprimir archivos',
+      'Convertir imágenes a PDF y PDF a imágenes',
+      'Firmar y proteger archivos PDF',
+    ],
+  },
+  {
+    id: 'separador-pistas',
+    name: 'Separador inteligente de pistas',
+    shortDescription:
+      'Herramienta orientada a músicos y guitarristas para separar pistas de una canción y practicar con precisión.',
+    category: 'musica',
+    icon: 'AudioLines',
+    url: '',
+    plannedSubdomain: 'https://musica.joapps.com.ar',
+    status: APP_STATUS.IN_DEVELOPMENT,
+    launchDate: null,
+    featured: false,
+    tags: ['Música', 'Guitarristas', 'Audio', 'Metrónomo integrado'],
+    featuresLabel: 'Características previstas',
+    features: [
+      'Separación de voz, guitarra, bajo y batería',
+      'Detección de BPM, compás y primer tiempo (downbeat)',
+      'Reproducción sincronizada con volumen individual y silencio por pista',
+      'Cambio de velocidad y metrónomo sincronizado integrado',
+      'Descarga de pistas cuando sea técnicamente posible',
+    ],
+  },
+  {
+    id: 'creador-reels',
+    name: 'Creador automático de Reels e historias',
+    shortDescription:
+      'Aplicación basada en IA con enfoque “Hacelo por mí”: subís tus videos y prepara una propuesta lista para revisar.',
+    category: 'contenido',
+    icon: 'Clapperboard',
+    url: '',
+    plannedSubdomain: 'https://reels.joapps.com.ar',
+    status: APP_STATUS.IN_DEVELOPMENT,
+    launchDate: null,
+    featured: false,
+    tags: ['IA', 'Reels', 'Video vertical', 'Hacelo por mí'],
+    featuresLabel: 'Experiencia prevista',
+    features: [
+      'Análisis de información pública de referencia respetando permisos y derechos',
+      'Detección de mejores momentos y recorte de silencios y pausas',
+      'Subtítulos sincronizados y optimización en formato vertical',
+      'Sugerencia de título inicial, descripción y hashtags para revisión',
+    ],
+  },
+  {
+    id: 'agenda-inteligente',
+    name: 'Agenda inteligente',
+    shortDescription:
+      'Agenda pensada para crear recordatorios usando voz o texto natural, como “Recordame el martes a las 10 que tengo turno con el dentista”.',
+    category: 'productividad',
+    icon: 'CalendarClock',
+    url: '',
+    plannedSubdomain: 'https://agenda.joapps.com.ar',
+    status: APP_STATUS.COMING_SOON,
+    launchDate: null,
+    featured: false,
+    tags: ['Recordatorios', 'Voz', 'Calendario', 'Tareas'],
+    featuresLabel: 'Alcance previsto',
+    features: [
+      'Carga rápida de recordatorios por voz o texto',
+      'Vista de calendario y tareas diarias',
+      'Sistema de notificaciones configurables',
+    ],
+  },
+  {
+    id: 'transcriptor-voz',
+    name: 'Transcriptor de voz a texto',
+    shortDescription:
+      'Herramienta para convertir grabaciones de audio o dictados por voz en texto de manera sencilla y rápida.',
+    category: 'productividad',
+    icon: 'Mic',
+    url: '',
+    plannedSubdomain: '',
+    status: APP_STATUS.COMING_SOON,
+    launchDate: null,
+    featured: false,
+    tags: ['Audio', 'Transcripción', 'Voz a texto'],
+    featuresLabel: 'Alcance previsto',
+    features: [
+      'Conversión de notas de voz y grabaciones a texto editable',
+      'Interfaz directa sin configuraciones complejas',
+    ],
+  },
+  {
+    id: 'creador-baterias',
+    name: 'Creador de baterías para guitarristas',
+    shortDescription:
+      'Generador de bases rítmicas personalizadas para practicar guitarra en Rock, Blues, Metal, Pop y Funk.',
+    category: 'musica',
+    icon: 'SlidersHorizontal',
+    url: '',
+    plannedSubdomain: '',
+    status: APP_STATUS.COMING_SOON,
+    launchDate: null,
+    featured: false,
+    tags: ['Baterías', 'Guitarristas', 'Loops', 'BPM'],
+    featuresLabel: 'Funciones previstas',
+    features: [
+      'Estilos Rock, Blues, Metal, Pop y Funk',
+      'Control de BPM, compás, patrones, rellenos, cortes y loops',
+      'Creación de ritmos personalizados para práctica diaria',
+    ],
+  },
+];

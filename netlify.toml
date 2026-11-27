@@ -1,0 +1,24 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# Cabeceras de seguridad recomendadas
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+# Caché prolongada para recursos estáticos con hash generados por Vite
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Caché moderada para el logotipo (no tiene hash en el nombre de archivo)
+[[headers]]
+  for = "/assets/JoApps_logo_transparente.png"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
