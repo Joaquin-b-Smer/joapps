@@ -1,7 +1,6 @@
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import { Lightbulb, Send } from 'lucide-react';
-import { siteConfig } from '../../data/siteConfig';
-import { buildMailtoUrl } from '../../utils/forms';
+import { submitNetlifyForm } from '../../utils/forms';
 import styles from './SuggestionForm.module.css';
 
 export function SuggestionForm() {
@@ -9,54 +8,56 @@ export function SuggestionForm() {
   const [email, setEmail] = useState('');
   const [sugerencia, setSugerencia] = useState('');
   const [botField, setBotField] = useState('');
+  const [submitting, setSubmitting] = useState(false);
   const [feedback, setFeedback] = useState(null);
 
-  const destinationEmail = siteConfig.contact.email;
-
-  const mailtoUrl = useMemo(() => {
-    const lines = ['Hola JoApps, quiero compartir una sugerencia de aplicación:', ''];
-
-    if (nombre.trim()) {
-      lines.push(`Nombre: ${nombre.trim()}`);
-    }
-    if (email.trim()) {
-      lines.push(`Email: ${email.trim()}`);
-    }
-    if (sugerencia.trim()) {
-      lines.push(`Idea o sugerencia:\n${sugerencia.trim()}`);
-    } else {
-      lines.push('Idea o sugerencia: ');
-    }
-
-    return buildMailtoUrl({
-      to: destinationEmail,
-      subject: 'Sugerencia de aplicación — JoApps',
-      body: lines.join('\n'),
-    });
-  }, [destinationEmail, nombre, email, sugerencia]);
-
-  function showPreparedNotice() {
-    setFeedback({
-      type: 'local',
-      message: `Se preparó el mensaje en tu programa de correo dirigido a ${destinationEmail}. Recordá presionar “Enviar” allí para completar el envío.`,
-    });
-  }
-
-  function handleLinkClick(event) {
-    if (botField.trim() !== '') {
-      event.preventDefault();
-      return;
-    }
-    showPreparedNotice();
-  }
-
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
+    setFeedback(null);
+
+    // Protección antispam honeypot
     if (botField.trim() !== '') {
       return;
     }
-    showPreparedNotice();
-    window.location.href = mailtoUrl;
+
+    if (email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      setFeedback({
+        type: 'error',
+        message: 'Si dejás un correo electrónico, verificá que tenga un formato válido.',
+      });
+      return;
+    }
+
+    if (sugerencia.trim().length < 10) {
+      setFeedback({
+        type: 'error',
+        message: 'Escribí tu idea o sugerencia con un poco más de detalle (al menos 10 caracteres).',
+      });
+      return;
+    }
+
+    setSubmitting(true);
+    const result = await submitNetlifyForm('sugerir-aplicacion', {
+      'bot-field': botField,
+      nombre: nombre.trim(),
+      email: email.trim(),
+      sugerencia: sugerencia.trim(),
+    });
+    setSubmitting(false);
+
+    if (result.ok) {
+      setFeedback({
+        type: 'success',
+        message: '¡Gracias por tu aporte! Recibimos tu sugerencia para futuras herramientas.',
+      });
+      setNombre('');
+      setEmail('');
+      setSugerencia('');
+    } else if (result.mode === 'local') {
+      setFeedback({ type: 'local', message: result.message });
+    } else {
+      setFeedback({ type: 'error', message: result.message });
+    }
   }
 
   return (
@@ -74,7 +75,16 @@ export function SuggestionForm() {
           futuros desarrollos.
         </p>
 
-        <form onSubmit={handleSubmit} className={styles.form} noValidate>
+        <form
+          name="sugerir-aplicacion"
+          method="POST"
+          data-netlify="true"
+          netlify-honeypot="bot-field"
+          onSubmit={handleSubmit}
+          className={styles.form}
+          noValidate
+        >
+          <input type="hidden" name="form-name" value="sugerir-aplicacion" />
           <p className={styles.honeypot}>
             <label>
               No completar este campo:
@@ -120,11 +130,12 @@ export function SuggestionForm() {
 
           <div className={styles.field}>
             <label htmlFor="suggest-idea" className={styles.label}>
-              Idea o sugerencia
+              Idea o sugerencia *
             </label>
             <textarea
               id="suggest-idea"
               name="sugerencia"
+              required
               value={sugerencia}
               onChange={(event) => setSugerencia(event.target.value)}
               placeholder="Ej.: una herramienta simple para..."
@@ -133,20 +144,26 @@ export function SuggestionForm() {
           </div>
 
           {feedback && (
-            <div role="status" className={`${styles.feedback} ${styles.feedbackLocal}`}>
+            <div
+              role="status"
+              className={`${styles.feedback} ${
+                feedback.type === 'success'
+                  ? styles.feedbackSuccess
+                  : feedback.type === 'local'
+                    ? styles.feedbackLocal
+                    : styles.feedbackError
+              }`}
+            >
               {feedback.message}
             </div>
           )}
 
           <div className={styles.actions}>
-            <span className={styles.note}>
-              Abre tu programa de correo con el mensaje preparado para {destinationEmail}; deberás
-              presionar “Enviar” allí.
-            </span>
-            <a href={mailtoUrl} onClick={handleLinkClick} className={styles.submitBtn}>
+            <span className={styles.note}>Protección antispam integrada con Netlify Forms.</span>
+            <button type="submit" className={styles.submitBtn} disabled={submitting}>
               <Send size={15} aria-hidden="true" />
-              Enviar sugerencia
-            </a>
+              {submitting ? 'Enviando...' : 'Enviar sugerencia'}
+            </button>
           </div>
         </form>
       </div>
