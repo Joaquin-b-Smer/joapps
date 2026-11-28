@@ -21,7 +21,7 @@ export function SuggestionForm() {
           <input type="hidden" name="access_key" value="e064131f-a674-43a0-83aa-6300985ff9af" />
           <input type="hidden" name="subject" value="Nueva sugerencia de app - JoApps" />
           <input type="hidden" name="from_name" value="JoApps Web" />
-          <input type="hidden" name="redirect" value="https://joapps.netlify.app/gracias.html" />
+          <input type="hidden" name="redirect" value="https://joapps.pages.dev/gracias.html" />
           <input
             type="checkbox"
             name="botcheck"

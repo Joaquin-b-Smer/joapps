@@ -97,7 +97,7 @@ export function DevelopmentServices() {
               <input
                 type="hidden"
                 name="redirect"
-                value="https://joapps.netlify.app/gracias.html"
+                value="https://joapps.pages.dev/gracias.html"
               />
 
               <div className={styles.formGrid}>
