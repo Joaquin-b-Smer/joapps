@@ -25,7 +25,7 @@ export const siteConfig = {
 
   // Contacto oficial
   contact: {
-    email: 'joapps.info@gmail.com',
+    email: 'jbs.microapps@gmail.com',
     // Número internacional sin signos ni espacios para WhatsApp comercial (ej: '5491112345678')
     whatsappNumber: '',
     whatsappDefaultMessage:

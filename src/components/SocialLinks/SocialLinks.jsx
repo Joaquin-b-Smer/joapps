@@ -4,7 +4,7 @@ import { siteConfig } from '../../data/siteConfig';
 import { useLanguage } from '../../context/LanguageContext';
 import styles from './SocialLinks.module.css';
 
-const COPY_EMAIL = 'JoApps.info@gmail.com';
+const COPY_EMAIL = 'jbs.microapps@gmail.com';
 
 export function SocialLinks({ includeEmail = false }) {
   const { instagram, tiktok } = siteConfig.social;

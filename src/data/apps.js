@@ -41,8 +41,8 @@ export const apps = [
     category: 'productividad',
     icon: 'FileText',
     // Cuando actives el dominio joapps.com.ar, podrás actualizar esta URL a https://pdfnauta.joapps.com.ar
-    url: 'https://pdfnauta.pages.dev',
-    plannedSubdomain: 'https://pdfnauta.pages.dev',
+    url: 'https://pdfnauta.joapps.com.ar',
+    plannedSubdomain: 'https://pdfnauta.joapps.com.ar',
     status: APP_STATUS.AVAILABLE,
     launchDate: null,
     featured: true,
