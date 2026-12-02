@@ -16,12 +16,12 @@ export const newsItems = [
   },
   {
     id: 'herramientas-en-desarrollo',
-    tag: 'En desarrollo',
-    title: 'Nuevas herramientas de música y creación de contenido en construcción',
+    tag: 'Disponible',
+    title: 'StemNauta ya está disponible gratis para músicos',
     summary:
-      'Estamos trabajando en el Separador inteligente de pistas para músicos y en el Creador automático de Reels e historias bajo el concepto “Hacelo por mí”. Se habilitarán en el portal a medida que estén listas para usar.',
-    actionLabel: 'Ver catálogo',
-    actionUrl: '#aplicaciones',
+      'Separá cualquier canción en 5 pistas reales (voz, batería, bajo, guitarra y otros), muteá tu instrumento en 1 clic, ajustá la velocidad sin cambiar el tono y descargá en WAV, MP3 o ZIP.',
+    actionLabel: 'Abrir StemNauta',
+    actionUrl: 'https://stemnauta.joapps.com.ar/',
   },
   {
     id: 'arquitectura-ecosistema',

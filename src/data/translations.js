@@ -86,17 +86,17 @@ export const translations = {
           ],
         },
         'separador-pistas': {
-          name: 'Separador inteligente de pistas',
+          name: 'StemNauta',
           shortDescription:
-            'Herramienta orientada a músicos y guitarristas para separar pistas de una canción y practicar con precisión.',
-          tags: ['Música', 'Guitarristas', 'Audio', 'Metrónomo integrado'],
-          featuresLabel: 'Características previstas',
+            'Separá tus canciones en 5 pistas reales y practicá encima de forma gratuita.',
+          tags: ['Música', '5 Pistas', 'WAV / MP3 / ZIP', 'Gratis'],
+          featuresLabel: 'Funciones incluidas',
           features: [
-            'Separación de voz, guitarra, bajo y batería',
-            'Detección de BPM, compás y primer tiempo (downbeat)',
-            'Reproducción sincronizada con volumen individual y silencio por pista',
-            'Cambio de velocidad y metrónomo sincronizado integrado',
-            'Descarga de pistas cuando sea técnicamente posible',
+            'Separá 5 pistas reales (Voz, Batería, Bajo, Guitarra y Otros)',
+            'Muteá tu instrumento en 1 clic y tocá encima',
+            'Bajá y aumentá la velocidad sin cambiar el tono',
+            'Metrónomo inteligente + paneo estéreo L/R',
+            'Descargá todo en WAV, MP3 o ZIP gratis',
           ],
         },
         'creador-reels': {
@@ -294,11 +294,11 @@ export const translations = {
           actionLabel: 'Abrir PDFNauta',
         },
         'herramientas-en-desarrollo': {
-          tag: 'En desarrollo',
-          title: 'Nuevas herramientas de música y creación de contenido en construcción',
+          tag: 'Disponible',
+          title: 'StemNauta ya está disponible gratis para músicos',
           summary:
-            'Estamos trabajando en el Separador inteligente de pistas para músicos y en el Creador automático de Reels e historias bajo el concepto “Hacelo por mí”. Se habilitarán en el portal a medida que estén listas para usar.',
-          actionLabel: 'Ver catálogo',
+            'Separá cualquier canción en 5 pistas reales (voz, batería, bajo, guitarra y otros), muteá tu instrumento en 1 clic, ajustá la velocidad sin cambiar el tono y descargá en WAV, MP3 o ZIP.',
+          actionLabel: 'Abrir StemNauta',
         },
         'arquitectura-ecosistema': {
           tag: 'Ecosistema',
@@ -508,17 +508,17 @@ export const translations = {
           ],
         },
         'separador-pistas': {
-          name: 'Smart Track Separator',
+          name: 'StemNauta',
           shortDescription:
-            'Built for musicians and guitarists to isolate song stems and practice with precision.',
-          tags: ['Music', 'Guitarists', 'Audio', 'Built-in metronome'],
-          featuresLabel: 'Planned features',
+            'Separate your songs into 5 real tracks and play along for free.',
+          tags: ['Music', '5 Stems', 'WAV / MP3 / ZIP', 'Free'],
+          featuresLabel: 'Included features',
           features: [
-            'Vocals, guitar, bass, and drum stem separation',
-            'BPM, time signature, and downbeat detection',
-            'Synchronized playback with per-track volume and mute',
-            'Speed control and synchronized built-in metronome',
-            'Track downloads whenever technically possible',
+            'Separate 5 real tracks (Vocals, Drums, Bass, Guitar, and Other)',
+            'Mute your instrument in 1 click and play along',
+            'Slow down and speed up without changing pitch',
+            'Smart metronome + stereo L/R panning',
+            'Download everything in WAV, MP3, or ZIP for free',
           ],
         },
         'creador-reels': {
@@ -714,11 +714,11 @@ export const translations = {
           actionLabel: 'Open PDFNauta',
         },
         'herramientas-en-desarrollo': {
-          tag: 'In development',
-          title: 'New music and content creation tools in progress',
+          tag: 'Available',
+          title: 'StemNauta is now available for free for musicians',
           summary:
-            'We are building the Smart Track Separator for musicians and the Automatic Reels & Stories Creator with a “Do it for me” approach. They will go live as soon as they are ready.',
-          actionLabel: 'View catalog',
+            'Separate any song into 5 real tracks (vocals, drums, bass, guitar, and other), mute your instrument in 1 click, change speed without shifting pitch, and download in WAV, MP3, or ZIP.',
+          actionLabel: 'Open StemNauta',
         },
         'arquitectura-ecosistema': {
           tag: 'Ecosystem',
