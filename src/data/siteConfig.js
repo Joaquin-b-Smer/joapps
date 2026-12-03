@@ -43,8 +43,8 @@ export const siteConfig = {
     enabled: false,
   },
 
-  // Analítica respetuosa de la privacidad (preparada para conectar a futuro)
+  // Analítica (Google Analytics 4 conectado en index.html)
   analytics: {
-    enabled: false,
+    enabled: true,
   },
 };
