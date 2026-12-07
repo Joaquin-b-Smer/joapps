@@ -8,9 +8,13 @@ import styles from './AppCard.module.css';
 
 export function AppCard({ app, categoryName }) {
   const [expanded, setExpanded] = useState(app.status === APP_STATUS.AVAILABLE);
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
 
   const isAvailable = app.status === APP_STATUS.AVAILABLE && Boolean(app.url);
+  const resolvedUrl =
+    isAvailable && lang === 'en' && app.url.includes('joapps.com.ar')
+      ? `${app.url.replace(/\/+$/, '')}/en`
+      : app.url;
   const isDev = app.status === APP_STATUS.IN_DEVELOPMENT;
   const statusInfo = t.catalog.status[app.status] || t.catalog.status[APP_STATUS.COMING_SOON];
 
@@ -80,7 +84,7 @@ export function AppCard({ app, categoryName }) {
       <div className={styles.footer}>
         {isAvailable ? (
           <a
-            href={app.url}
+            href={resolvedUrl}
             target="_blank"
             rel="noopener noreferrer"
             className={styles.ctaAvailable}

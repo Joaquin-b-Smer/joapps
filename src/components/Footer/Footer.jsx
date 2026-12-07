@@ -1,10 +1,13 @@
 import { siteConfig } from '../../data/siteConfig';
 import { useLanguage } from '../../context/LanguageContext';
+import { getRoutePath, SEO_ROUTES } from '../../lib/seo';
 import styles from './Footer.module.css';
 
 export function Footer({ onOpenLegal }) {
   const year = new Date().getFullYear();
-  const { t } = useLanguage();
+  const { lang, t, navigateToRoute } = useLanguage();
+  const langSuffix = lang === 'en' ? '/en' : '';
+  const seoCategoryRoutes = SEO_ROUTES.filter((r) => r.id !== 'home');
 
   return (
     <footer className={styles.footer}>
@@ -21,6 +24,46 @@ export function Footer({ onOpenLegal }) {
               />
             </a>
             <p className={styles.brandText}>{t.footer.brandText}</p>
+          </div>
+
+          <div>
+            <h2 className={styles.columnTitle}>{t.footer.ecosystemTitle}</h2>
+            <ul className={styles.linkList}>
+              {t.footer.ecosystemLinks.map((app) => (
+                <li key={app.baseUrl}>
+                  <a
+                    href={`${app.baseUrl}${langSuffix}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={styles.link}
+                  >
+                    {app.name}
+                  </a>
+                </li>
+              ))}
+              {seoCategoryRoutes.map((route) => {
+                const href = getRoutePath(route, lang);
+                return (
+                  <li key={route.id}>
+                    <a
+                      href={href}
+                      className={styles.link}
+                      onClick={(e) => {
+                        if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                          e.preventDefault();
+                          navigateToRoute(route, lang);
+                          document
+                            .getElementById('aplicaciones')
+                            ?.scrollIntoView({ behavior: 'smooth' });
+                        }
+                      }}
+                    >
+                      {route[lang].shortLabel}
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
 
           <div>

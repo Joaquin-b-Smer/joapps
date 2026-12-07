@@ -12,8 +12,8 @@
 
 @media (min-width: 768px) {
   .topGrid {
-    grid-template-columns: 2fr 1fr 1fr;
-    gap: 40px;
+    grid-template-columns: 1.7fr 1.2fr 1fr 1fr;
+    gap: 36px;
   }
 }
 

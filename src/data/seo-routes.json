@@ -1,0 +1,189 @@
+{
+  "siteUrl": "https://joapps.com.ar",
+  "routes": [
+    {
+      "id": "home",
+      "esPath": "/",
+      "enPath": "/en",
+      "category": "all",
+      "es": {
+        "shortLabel": "Inicio",
+        "title": "JoApps — Herramientas digitales gratuitas para simplificar tu día",
+        "description": "Ecosistema de aplicaciones web gratuitas y 100% locales en tu navegador: PDFNauta (suite PDF), StemNauta (separador de 5 pistas musicales) y ConverNauta (conversor multimedia). Sin registro ni suscripciones.",
+        "h1": "Herramientas digitales gratuitas para simplificar tu día",
+        "subtitle": "Aplicaciones gratuitas, simples y 100% locales para PDF, música y multimedia: PDFNauta, StemNauta y ConverNauta sin registros ni suscripciones.",
+        "faqs": [
+          {
+            "q": "¿Las aplicaciones de JoApps son realmente gratuitas?",
+            "a": "Sí. Todas las aplicaciones públicas de JoApps (PDFNauta, StemNauta y ConverNauta) son 100% gratuitas. No trabajamos con suscripciones, planes pagos encubiertos ni límites artificiales."
+          },
+          {
+            "q": "¿Qué herramientas están disponibles hoy en el ecosistema JoApps?",
+            "a": "Actualmente podés usar gratis PDFNauta (11 herramientas PDF con OCR y Excel), StemNauta (separador de canciones en 5 pistas con IA y metrónomo inteligente) y ConverNauta (conversor local de imágenes, video y audio)."
+          },
+          {
+            "q": "¿Necesito crear una cuenta o subir mis archivos a un servidor?",
+            "a": "No exigimos registro obligatorio y nuestras apps procesan tus documentos, canciones, fotos y videos 100% localmente en tu navegador con privacidad total."
+          },
+          {
+            "q": "¿Cómo funcionan las aplicaciones dentro del ecosistema JoApps?",
+            "a": "JoApps es el portal central para descubrir herramientas. Cada aplicación funciona como un proyecto independiente: así una actualización en una herramienta no afecta al resto del ecosistema."
+          },
+          {
+            "q": "¿Cómo se sostiene JoApps si las aplicaciones son gratuitas?",
+            "a": "El proyecto se sostiene de manera transparente mediante colaboraciones voluntarias, alianzas y servicios independientes de desarrollo web y de aplicaciones a medida. Nunca vendemos datos personales."
+          }
+        ]
+      },
+      "en": {
+        "shortLabel": "Home",
+        "title": "JoApps — Free Local-First Digital Tools to Simplify Your Day",
+        "description": "Ecosystem of free, 100% in-browser web apps: PDFNauta (PDF suite), StemNauta (AI 5-stem music separator), and ConverNauta (local media converter). No sign-up or subscriptions.",
+        "h1": "Free digital tools to simplify your day",
+        "subtitle": "Free, private, 100% local-first web tools for PDFs, music, and media: PDFNauta, StemNauta, and ConverNauta with no sign-up or subscriptions.",
+        "faqs": [
+          {
+            "q": "Are JoApps applications really free?",
+            "a": "Yes. All public JoApps apps (PDFNauta, StemNauta, and ConverNauta) are 100% free with no subscriptions, hidden tiers, or artificial daily caps."
+          },
+          {
+            "q": "Which tools are live in the JoApps ecosystem today?",
+            "a": "You can use PDFNauta (11 local PDF tools with OCR and Excel export), StemNauta (AI 5-stem song separator and smart metronome), and ConverNauta (local image, video, and audio converter) for free."
+          },
+          {
+            "q": "Do I need an account or to upload my files to a server?",
+            "a": "No sign-up is required, and our apps process your documents, songs, images, and videos 100% locally in your browser for complete privacy."
+          },
+          {
+            "q": "How do applications work inside the JoApps ecosystem?",
+            "a": "JoApps is the central hub to discover tools. Each application runs independently so updates or changes in one never affect the rest."
+          },
+          {
+            "q": "How is JoApps sustained if the apps are free?",
+            "a": "The ecosystem is transparently supported through voluntary contributions, partnerships, and independent custom web and app development services. We never sell personal data."
+          }
+        ]
+      }
+    },
+    {
+      "id": "pdf-tools",
+      "esPath": "/herramientas-pdf",
+      "enPath": "/en/pdf-tools",
+      "category": "productividad",
+      "es": {
+        "shortLabel": "Herramientas PDF y Productividad",
+        "title": "Herramientas PDF y Productividad Gratis — JoApps & PDFNauta",
+        "description": "Descubrí PDFNauta y las herramientas de productividad gratuitas de JoApps: convertir PDF a Word con OCR, extraer tablas a Excel, comprimir, unir, firmar y proteger PDFs 100% local.",
+        "h1": "Herramientas PDF y Productividad Gratis",
+        "subtitle": "Trabajá con tus documentos PDF directamente en tu navegador usando PDFNauta by JoApps, gratis, sin marcas de agua y sin subir archivos.",
+        "faqs": [
+          {
+            "q": "¿Qué puedo hacer con PDFNauta desde JoApps?",
+            "a": "Podés convertir PDF a Word (.docx) con OCR, extraer tablas a Excel (.xlsx), unir, dividir, comprimir, rotar, firmar, añadir marcas de agua y proteger PDFs 100% en tu navegador."
+          },
+          {
+            "q": "¿Mis documentos PDF se suben a internet?",
+            "a": "No. PDFNauta ejecuta todo localmente en tu PC o celular sin subir tus archivos a servidores externos."
+          }
+        ]
+      },
+      "en": {
+        "shortLabel": "PDF & Productivity Tools",
+        "title": "Free Local PDF & Productivity Tools — JoApps & PDFNauta",
+        "description": "Explore PDFNauta and JoApps free productivity tools: convert PDF to Word with OCR, extract tables to Excel, compress, merge, sign, and protect PDFs 100% locally.",
+        "h1": "Free PDF & Productivity Tools",
+        "subtitle": "Work with PDF documents right inside your browser with PDFNauta by JoApps — free, watermark-free, and zero server uploads.",
+        "faqs": [
+          {
+            "q": "What can I do with PDFNauta from JoApps?",
+            "a": "Convert PDF to Word (.docx) with OCR, extract tables to Excel (.xlsx), merge, split, compress, organize pages, sign, watermark, and protect PDFs 100% in your browser."
+          },
+          {
+            "q": "Are my PDF documents uploaded to the cloud?",
+            "a": "Never. PDFNauta processes every document locally on your device without sending files to external servers."
+          }
+        ]
+      }
+    },
+    {
+      "id": "music-tools",
+      "esPath": "/herramientas-musica",
+      "enPath": "/en/music-tools",
+      "category": "musica",
+      "es": {
+        "shortLabel": "Herramientas de Música e IA",
+        "title": "Herramientas de Música Gratis y Separador de Pistas — JoApps & StemNauta",
+        "description": "Explorá StemNauta y las herramientas musicales de JoApps: separá canciones en 5 pistas (voz, batería, bajo, guitarra y otros) con IA local WebGPU + metrónomo inteligente.",
+        "h1": "Herramientas Musicales Gratuitas",
+        "subtitle": "Separá canciones en 5 pistas reales, cambiá la velocidad sin alterar el tono y practicá con metrónomo inteligente en StemNauta by JoApps.",
+        "faqs": [
+          {
+            "q": "¿Qué instrumentos separa StemNauta?",
+            "a": "StemNauta separa automáticamente tus canciones en 5 pistas reales: Voz, Batería, Bajo, Guitarra y Otros (teclados, sintes y FX), además de generar un Click/Metrónomo inteligente."
+          },
+          {
+            "q": "¿Funciona sin subir mis canciones a servidores?",
+            "a": "Sí. StemNauta corre Demucs 100% localmente en tu navegador usando tu GPU (WebGPU) y CPU."
+          }
+        ]
+      },
+      "en": {
+        "shortLabel": "Music & AI Tools",
+        "title": "Free Music Tools & AI Stem Separator — JoApps & StemNauta",
+        "description": "Discover StemNauta and JoApps music tools: separate songs into 5 real stems (vocals, drums, bass, guitar, other) with local WebGPU AI and a smart metronome.",
+        "h1": "Free Music & Practice Tools",
+        "subtitle": "Split songs into 5 stems, change speed without altering pitch, and practice with a smart metronome on StemNauta by JoApps.",
+        "faqs": [
+          {
+            "q": "Which stems does StemNauta separate?",
+            "a": "StemNauta splits songs into 5 stems — Vocals, Drums, Bass, Guitar, and Other (keys, synths, FX) — plus an automatic smart metronome click track."
+          },
+          {
+            "q": "Does StemNauta upload my audio files?",
+            "a": "No. StemNauta runs Demucs 100% locally in your browser using WebGPU and CPU."
+          }
+        ]
+      }
+    },
+    {
+      "id": "media-tools",
+      "esPath": "/herramientas-multimedia",
+      "enPath": "/en/media-tools",
+      "category": "contenido",
+      "es": {
+        "shortLabel": "Herramientas Multimedia y Conversor",
+        "title": "Herramientas Multimedia y Conversor Local Gratis — JoApps & ConverNauta",
+        "description": "Usá ConverNauta by JoApps para convertir imágenes (HEIC, PNG, JPG, WebP, AVIF), videos (MP4, WebM, GIF) y audio (MP3, WAV, FLAC) 100% en tu navegador sin subir archivos.",
+        "h1": "Herramientas Multimedia y Conversor Local",
+        "subtitle": "Convertí y optimizá fotos, videos y audios al instante en tu navegador con ConverNauta by JoApps, gratis y con privacidad total.",
+        "faqs": [
+          {
+            "q": "¿Qué formatos convierte ConverNauta?",
+            "a": "Convierte imágenes (HEIC de iPhone, PNG, JPG, WebP, AVIF, SVG), videos (MP4, WebM, MOV, GIF) y audios (MP3, WAV, OGG, FLAC, M4A), incluyendo Video a MP3 y Video a GIF."
+          },
+          {
+            "q": "¿ConverNauta tiene límite de tamaño o marcas de agua?",
+            "a": "No agrega marcas de agua ni impone límites diarios artificiales porque todo se procesa localmente en tu navegador."
+          }
+        ]
+      },
+      "en": {
+        "shortLabel": "Media & Converter Tools",
+        "title": "Free Local Media Tools & File Converter — JoApps & ConverNauta",
+        "description": "Use ConverNauta by JoApps to convert images (HEIC, PNG, JPG, WebP, AVIF), videos (MP4, WebM, GIF), and audio (MP3, WAV, FLAC) 100% in your browser with zero uploads.",
+        "h1": "Free Local Media & Content Tools",
+        "subtitle": "Convert and optimize photos, videos, and audio right inside your browser with ConverNauta by JoApps — free and completely private.",
+        "faqs": [
+          {
+            "q": "What file formats does ConverNauta convert?",
+            "a": "It converts images (iPhone HEIC, PNG, JPG, WebP, AVIF, SVG), videos (MP4, WebM, MOV, GIF), and audio (MP3, WAV, OGG, FLAC, M4A), including Video to MP3 and Video to GIF."
+          },
+          {
+            "q": "Does ConverNauta add watermarks or daily limits?",
+            "a": "Never. Everything runs locally on your device with no watermarks, no sign-up, and no artificial daily caps."
+          }
+        ]
+      }
+    }
+  ]
+}

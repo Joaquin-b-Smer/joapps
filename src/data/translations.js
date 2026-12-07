@@ -99,6 +99,20 @@ export const translations = {
             'Descargá todo en WAV, MP3 o ZIP gratis',
           ],
         },
+        convernauta: {
+          name: 'ConverNauta',
+          shortDescription:
+            'Conversor multimedia 100% local en tu navegador para imágenes, video y audio con detección inteligente.',
+          tags: ['Imágenes', 'Video y Audio', '100% Local', 'Gratis'],
+          featuresLabel: 'Funciones incluidas',
+          features: [
+            'Convierte HEIC, PNG, JPG, WebP, AVIF, MP4, WebM, GIF, MP3, WAV y FLAC',
+            'Detección automática real por firma binaria y presets inteligentes',
+            'Conversiones cruzadas: Video a MP3, Video a GIF y compresión para WhatsApp',
+            'Comparador visual Antes/Después, recorte rápido y descarga en ZIP',
+            '100% en tu navegador, sin marcas de agua ni subida a servidores',
+          ],
+        },
         'creador-reels': {
           name: 'Creador automático de Reels e historias',
           shortDescription:
@@ -370,7 +384,13 @@ export const translations = {
       brandText:
         'Herramientas digitales útiles, gratuitas y accesibles para todos. Un ecosistema de aplicaciones independientes diseñado para simplificar tu día.',
       portalTitle: 'Portal',
+      ecosystemTitle: 'Apps del ecosistema',
       communityTitle: 'Comunidad',
+      ecosystemLinks: [
+        { name: 'PDFNauta — Suite PDF 100% Local', baseUrl: 'https://pdfnauta.joapps.com.ar' },
+        { name: 'StemNauta — Separador de 5 Pistas IA', baseUrl: 'https://stemnauta.joapps.com.ar' },
+        { name: 'ConverNauta — Conversor Multimedia Local', baseUrl: 'https://convernauta.joapps.com.ar' },
+      ],
       links: {
         apps: 'Aplicaciones gratuitas',
         categories: 'Categorías',
@@ -519,6 +539,20 @@ export const translations = {
             'Slow down and speed up without changing pitch',
             'Smart metronome + stereo L/R panning',
             'Download everything in WAV, MP3, or ZIP for free',
+          ],
+        },
+        convernauta: {
+          name: 'ConverNauta',
+          shortDescription:
+            '100% local browser media converter for images, video, and audio with smart auto-detection.',
+          tags: ['Images', 'Video & Audio', '100% Local', 'Free'],
+          featuresLabel: 'Included features',
+          features: [
+            'Convert HEIC, PNG, JPG, WebP, AVIF, MP4, WebM, GIF, MP3, WAV & FLAC',
+            'Automatic real binary-signature detection and smart presets',
+            'Cross-media conversions: Video to MP3, Video to GIF & WhatsApp presets',
+            'Before/After visual comparator, quick trim & batch ZIP download',
+            '100% in your browser, zero watermarks and zero server uploads',
           ],
         },
         'creador-reels': {
@@ -790,7 +824,13 @@ export const translations = {
       brandText:
         'Useful, free, and accessible digital tools for everyone. An ecosystem of independent applications built to simplify your day.',
       portalTitle: 'Portal',
+      ecosystemTitle: 'Ecosystem Apps',
       communityTitle: 'Community',
+      ecosystemLinks: [
+        { name: 'PDFNauta — 100% Local PDF Suite', baseUrl: 'https://pdfnauta.joapps.com.ar' },
+        { name: 'StemNauta — AI 5-Stem Music Separator', baseUrl: 'https://stemnauta.joapps.com.ar' },
+        { name: 'ConverNauta — Local Media Converter', baseUrl: 'https://convernauta.joapps.com.ar' },
+      ],
       links: {
         apps: 'Free applications',
         categories: 'Categories',

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { apps } from './data/apps';
 import { categories } from './data/categories';
 import { useLanguage } from './context/LanguageContext';
@@ -19,9 +19,15 @@ import { LegalModal } from './components/LegalModal/LegalModal';
 import styles from './App.module.css';
 
 export function App() {
-  const [selectedCategory, setSelectedCategory] = useState('all');
+  const { t, activeRoute } = useLanguage();
+  const [selectedCategory, setSelectedCategory] = useState(activeRoute?.category || 'all');
   const [legalModalType, setLegalModalType] = useState(null);
-  const { t } = useLanguage();
+
+  useEffect(() => {
+    if (activeRoute?.category) {
+      setSelectedCategory(activeRoute.category);
+    }
+  }, [activeRoute]);
 
   return (
     <>

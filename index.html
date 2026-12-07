@@ -18,13 +18,13 @@
     <title>JoApps — Herramientas digitales gratuitas para simplificar tu día</title>
     <meta
       name="description"
-      content="JoApps es un ecosistema de aplicaciones y herramientas digitales gratuitas, simples y útiles para trabajar, crear y resolver tareas cotidianas. Sin suscripciones ni complicaciones."
+      content="Ecosistema de aplicaciones web gratuitas y 100% locales en tu navegador: PDFNauta (suite PDF), StemNauta (separador de 5 pistas musicales) y ConverNauta (conversor multimedia). Sin registro ni suscripciones."
     />
-    <meta
-      name="robots"
-      content="index, follow"
-    />
-    <link rel="canonical" href="https://joapps.com.ar/" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://joapps.com.ar" />
+    <link rel="alternate" hreflang="es" href="https://joapps.com.ar" />
+    <link rel="alternate" hreflang="en" href="https://joapps.com.ar/en" />
+    <link rel="alternate" hreflang="x-default" href="https://joapps.com.ar" />
 
     <!-- Verificación futura de Google Search Console: descomentar y pegar el código cuando conectes el dominio -->
     <!-- <meta name="google-site-verification" content="TU_CODIGO_DE_VERIFICACION_AQUI" /> -->
@@ -40,19 +40,19 @@
     <meta property="og:title" content="JoApps — Herramientas digitales gratuitas para simplificar tu día" />
     <meta
       property="og:description"
-      content="Aplicaciones gratuitas, simples y útiles para trabajar, crear y resolver tareas cotidianas. Sin suscripciones ni complicaciones."
+      content="Aplicaciones gratuitas, simples y 100% locales para PDF, música y multimedia: PDFNauta, StemNauta y ConverNauta."
     />
-    <meta property="og:url" content="https://joapps.com.ar/" />
-    <meta property="og:image" content="https://joapps.com.ar/assets/JoApps_logo_transparente.png" />
+    <meta property="og:url" content="https://joapps.com.ar" />
+    <meta property="og:image" content="https://joapps.com.ar/og-cover.png" />
 
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="JoApps — Herramientas digitales gratuitas" />
     <meta
       name="twitter:description"
-      content="Aplicaciones gratuitas, simples y útiles para trabajar, crear y resolver tareas cotidianas."
+      content="Aplicaciones gratuitas, simples y 100% locales para PDF, música y multimedia: PDFNauta, StemNauta y ConverNauta."
     />
-    <meta name="twitter:image" content="https://joapps.com.ar/assets/JoApps_logo_transparente.png" />
+    <meta name="twitter:image" content="https://joapps.com.ar/og-cover.png" />
 
     <!-- Tipografía moderna (Plus Jakarta Sans + Inter) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -63,7 +63,7 @@
     />
 
     <!-- Datos estructurados (JSON-LD) -->
-    <script type="application/ld+json">
+    <script id="joapps-jsonld" type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@graph": [
@@ -81,39 +81,34 @@
             "name": "JoApps",
             "url": "https://joapps.com.ar",
             "inLanguage": "es",
-            "description": "Ecosistema de aplicaciones y herramientas digitales gratuitas para simplificar tareas cotidianas."
+            "description": "Ecosistema de aplicaciones web gratuitas y 100% locales para PDF, música y multimedia."
           },
           {
-            "@type": "SoftwareApplication",
-            "name": "PDFNauta",
+            "@type": "WebApplication",
+            "name": "PDFNauta by JoApps",
             "applicationCategory": "ProductivityApplication",
-            "operatingSystem": "Web",
+            "operatingSystem": "Any (Web Browser)",
             "url": "https://pdfnauta.joapps.com.ar",
-            "offers": {
-              "@type": "Offer",
-              "price": "0",
-              "priceCurrency": "ARS"
-            },
-            "publisher": {
-              "@type": "Organization",
-              "name": "JoApps"
-            }
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "publisher": { "@type": "Organization", "name": "JoApps", "url": "https://joapps.com.ar" }
           },
           {
-            "@type": "SoftwareApplication",
-            "name": "StemNauta",
+            "@type": "WebApplication",
+            "name": "StemNauta by JoApps",
             "applicationCategory": "MultimediaApplication",
-            "operatingSystem": "Web",
-            "url": "https://stemnauta.joapps.com.ar/",
-            "offers": {
-              "@type": "Offer",
-              "price": "0",
-              "priceCurrency": "ARS"
-            },
-            "publisher": {
-              "@type": "Organization",
-              "name": "JoApps"
-            }
+            "operatingSystem": "Any (Web Browser)",
+            "url": "https://stemnauta.joapps.com.ar",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "publisher": { "@type": "Organization", "name": "JoApps", "url": "https://joapps.com.ar" }
+          },
+          {
+            "@type": "WebApplication",
+            "name": "ConverNauta by JoApps",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "Any (Web Browser)",
+            "url": "https://convernauta.joapps.com.ar",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "publisher": { "@type": "Organization", "name": "JoApps", "url": "https://joapps.com.ar" }
           }
         ]
       }
