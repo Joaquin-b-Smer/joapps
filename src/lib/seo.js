@@ -102,6 +102,16 @@ export function buildJsonLd(route, lang) {
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
       publisher: { '@type': 'Organization', name: 'JoApps', url: SITE_URL },
     },
+    {
+      '@type': 'WebApplication',
+      name: 'VeriNauta by JoApps',
+      applicationCategory: 'UtilitiesApplication',
+      operatingSystem: 'Any (Web Browser)',
+      inLanguage: lang,
+      url: 'https://verinauta.joapps.com.ar/',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      publisher: { '@type': 'Organization', name: 'JoApps', url: SITE_URL },
+    },
   ];
 
   if (copy.faqs && copy.faqs.length > 0) {

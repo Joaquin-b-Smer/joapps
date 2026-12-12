@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://joapps.com.ar</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://joapps.com.ar" />
@@ -11,7 +11,7 @@
   </url>
   <url>
     <loc>https://joapps.com.ar/en</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://joapps.com.ar" />
@@ -20,7 +20,7 @@
   </url>
   <url>
     <loc>https://joapps.com.ar/herramientas-pdf</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://joapps.com.ar/herramientas-pdf" />
@@ -29,7 +29,7 @@
   </url>
   <url>
     <loc>https://joapps.com.ar/en/pdf-tools</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://joapps.com.ar/herramientas-pdf" />
@@ -38,7 +38,7 @@
   </url>
   <url>
     <loc>https://joapps.com.ar/herramientas-musica</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://joapps.com.ar/herramientas-musica" />
@@ -47,7 +47,7 @@
   </url>
   <url>
     <loc>https://joapps.com.ar/en/music-tools</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://joapps.com.ar/herramientas-musica" />
@@ -56,7 +56,7 @@
   </url>
   <url>
     <loc>https://joapps.com.ar/herramientas-multimedia</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://joapps.com.ar/herramientas-multimedia" />
@@ -65,7 +65,7 @@
   </url>
   <url>
     <loc>https://joapps.com.ar/en/media-tools</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://joapps.com.ar/herramientas-multimedia" />

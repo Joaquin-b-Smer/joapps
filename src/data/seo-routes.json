@@ -9,17 +9,17 @@
       "es": {
         "shortLabel": "Inicio",
         "title": "JoApps — Herramientas digitales gratuitas para simplificar tu día",
-        "description": "Ecosistema de aplicaciones web gratuitas y 100% locales en tu navegador: PDFNauta (suite PDF), StemNauta (separador de 5 pistas musicales) y ConverNauta (conversor multimedia). Sin registro ni suscripciones.",
+        "description": "Ecosistema de aplicaciones web gratuitas y 100% locales en tu navegador: PDFNauta (suite PDF), StemNauta (separador de 5 pistas musicales), ConverNauta (conversor multimedia) y VeriNauta (analizador de Instagram sin contraseñas). Sin registro ni suscripciones.",
         "h1": "Herramientas digitales gratuitas para simplificar tu día",
-        "subtitle": "Aplicaciones gratuitas, simples y 100% locales para PDF, música y multimedia: PDFNauta, StemNauta y ConverNauta sin registros ni suscripciones.",
+        "subtitle": "Aplicaciones gratuitas, simples y 100% locales para PDF, música, multimedia e Instagram: PDFNauta, StemNauta, ConverNauta y VeriNauta sin registros ni suscripciones.",
         "faqs": [
           {
             "q": "¿Las aplicaciones de JoApps son realmente gratuitas?",
-            "a": "Sí. Todas las aplicaciones públicas de JoApps (PDFNauta, StemNauta y ConverNauta) son 100% gratuitas. No trabajamos con suscripciones, planes pagos encubiertos ni límites artificiales."
+            "a": "Sí. Todas las aplicaciones públicas de JoApps (PDFNauta, StemNauta, ConverNauta y VeriNauta) son 100% gratuitas. No trabajamos con suscripciones, planes pagos encubiertos ni límites artificiales."
           },
           {
             "q": "¿Qué herramientas están disponibles hoy en el ecosistema JoApps?",
-            "a": "Actualmente podés usar gratis PDFNauta (11 herramientas PDF con OCR y Excel), StemNauta (separador de canciones en 5 pistas con IA y metrónomo inteligente) y ConverNauta (conversor local de imágenes, video y audio)."
+            "a": "Actualmente podés usar gratis PDFNauta (11 herramientas PDF con OCR y Excel), StemNauta (separador de canciones en 5 pistas con IA y metrónomo inteligente), ConverNauta (conversor local de imágenes, video y audio) y VeriNauta (analizador de seguidores y sorteos de Instagram 100% local)."
           },
           {
             "q": "¿Necesito crear una cuenta o subir mis archivos a un servidor?",
@@ -38,17 +38,17 @@
       "en": {
         "shortLabel": "Home",
         "title": "JoApps — Free Local-First Digital Tools to Simplify Your Day",
-        "description": "Ecosystem of free, 100% in-browser web apps: PDFNauta (PDF suite), StemNauta (AI 5-stem music separator), and ConverNauta (local media converter). No sign-up or subscriptions.",
+        "description": "Ecosystem of free, 100% in-browser web apps: PDFNauta (PDF suite), StemNauta (AI 5-stem music separator), ConverNauta (local media converter), and VeriNauta (private Instagram follower analyzer). No sign-up or subscriptions.",
         "h1": "Free digital tools to simplify your day",
-        "subtitle": "Free, private, 100% local-first web tools for PDFs, music, and media: PDFNauta, StemNauta, and ConverNauta with no sign-up or subscriptions.",
+        "subtitle": "Free, private, 100% local-first web tools for PDFs, music, media, and Instagram: PDFNauta, StemNauta, ConverNauta, and VeriNauta with no sign-up or subscriptions.",
         "faqs": [
           {
             "q": "Are JoApps applications really free?",
-            "a": "Yes. All public JoApps apps (PDFNauta, StemNauta, and ConverNauta) are 100% free with no subscriptions, hidden tiers, or artificial daily caps."
+            "a": "Yes. All public JoApps apps (PDFNauta, StemNauta, ConverNauta, and VeriNauta) are 100% free with no subscriptions, hidden tiers, or artificial daily caps."
           },
           {
             "q": "Which tools are live in the JoApps ecosystem today?",
-            "a": "You can use PDFNauta (11 local PDF tools with OCR and Excel export), StemNauta (AI 5-stem song separator and smart metronome), and ConverNauta (local image, video, and audio converter) for free."
+            "a": "You can use PDFNauta (11 local PDF tools with OCR and Excel export), StemNauta (AI 5-stem song separator and smart metronome), ConverNauta (local image, video, and audio converter), and VeriNauta (100% local Instagram follower analyzer and giveaway picker) for free."
           },
           {
             "q": "Do I need an account or to upload my files to a server?",

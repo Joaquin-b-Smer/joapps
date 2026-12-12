@@ -9,6 +9,7 @@ import {
   Music,
   SlidersHorizontal,
   Sparkles,
+  UserCheck,
   Wrench,
 } from 'lucide-react';
 
@@ -23,6 +24,7 @@ const ICON_MAP = {
   Music,
   SlidersHorizontal,
   Sparkles,
+  UserCheck,
   Wrench,
 };
 
