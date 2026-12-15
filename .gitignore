@@ -1,5 +1,6 @@
 node_modules/
 dist/
+youtube-kit/
 .env
 .env.local
 .DS_Store

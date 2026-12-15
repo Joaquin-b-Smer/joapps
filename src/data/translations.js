@@ -331,7 +331,18 @@ export const translations = {
         'Información clara sobre cómo funcionan las herramientas gratuitas de JoApps y cómo comunicarte con nosotros.',
       guidesTitle: 'Guías y tutoriales',
       guidesText:
-        'Este espacio queda preparado para incorporar guías paso a paso y tutoriales breves a medida que sumemos nuevas aplicaciones al ecosistema.',
+        'Mirá cómo usar cada herramienta paso a paso en nuestros videotutoriales de YouTube:',
+      tutorialsListAria: 'Videotutoriales en YouTube de JoApps',
+      watchTutorialAria: (name) => `Ver tutorial de ${name} en YouTube (abre en nueva pestaña)`,
+      tutorials: {
+        verinauta: 'Tutorial: analizador IG sin contraseña',
+        convernauta: 'Tutorial: conversor multimedia local',
+        stemnauta: 'Tutorial: separador de 5 pistas IA',
+        pdfnauta: 'Tutorial: 11 herramientas PDF gratis',
+      },
+      youtubeNote:
+        'Suscribite a nuestro canal de YouTube para ver nuevos tutoriales y enterarte primero de las próximas aplicaciones gratuitas.',
+      youtubeCta: 'Suscribite en YouTube (@joapps.aplicaciones)',
       items: {
         'son-gratuitas': {
           question: '¿Las aplicaciones de JoApps son realmente gratuitas?',
@@ -773,7 +784,18 @@ export const translations = {
         'Clear answers about how JoApps free tools work and how to get in touch with us.',
       guidesTitle: 'Guides & tutorials',
       guidesText:
-        'This section is prepared to host step-by-step guides and short tutorials as we add new applications to the ecosystem.',
+        'Watch how to use each tool step by step in our YouTube video tutorials:',
+      tutorialsListAria: 'JoApps YouTube video tutorials',
+      watchTutorialAria: (name) => `Watch ${name} tutorial on YouTube (opens in a new tab)`,
+      tutorials: {
+        verinauta: 'Tutorial: password-free IG analyzer',
+        convernauta: 'Tutorial: local media converter',
+        stemnauta: 'Tutorial: AI 5-stem separator',
+        pdfnauta: 'Tutorial: 11 free PDF tools',
+      },
+      youtubeNote:
+        'Subscribe to our YouTube channel for new tutorials and to be the first to hear about upcoming free apps.',
+      youtubeCta: 'Subscribe on YouTube (@joapps.aplicaciones)',
       items: {
         'son-gratuitas': {
           question: 'Are JoApps applications really free?',

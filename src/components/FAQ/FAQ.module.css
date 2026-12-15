@@ -14,9 +14,9 @@
 
 .guidesBox {
   margin-top: 22px;
-  padding: 18px;
+  padding: 20px;
   border-radius: var(--radius-md);
-  border: 1px dashed var(--border-default);
+  border: 1px solid var(--border-subtle);
   background-color: var(--bg-card);
   font-size: 0.84rem;
   color: var(--text-secondary);
@@ -27,10 +27,115 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 0.9rem;
+  font-size: 0.94rem;
   font-weight: 700;
   color: var(--text-primary);
   margin-bottom: 6px;
+}
+
+.tutorialsList {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tutorialLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-elevated);
+  color: var(--text-primary);
+  transition: border-color var(--transition-fast), background-color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.tutorialLink:hover {
+  border-color: var(--accent-yellow-border);
+  background-color: var(--bg-card-hover);
+  transform: translateY(-1px);
+}
+
+.tutorialLeft {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.tutorialPlay {
+  color: var(--accent-yellow);
+  flex-shrink: 0;
+}
+
+.tutorialText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.tutorialName {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.25;
+}
+
+.tutorialDesc {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  line-height: 1.3;
+  margin-top: 2px;
+}
+
+.tutorialExt {
+  color: var(--text-muted);
+  flex-shrink: 0;
+  transition: color var(--transition-fast);
+}
+
+.tutorialLink:hover .tutorialExt {
+  color: var(--accent-yellow);
+}
+
+.youtubeBox {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.youtubeNote {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin-bottom: 10px;
+}
+
+.youtubeBtn {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background-color: var(--accent-yellow);
+  color: var(--text-on-accent);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  transition: background-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.youtubeBtn:hover {
+  background-color: var(--accent-yellow-hover);
+  transform: translateY(-1px);
 }
 
 .list {
