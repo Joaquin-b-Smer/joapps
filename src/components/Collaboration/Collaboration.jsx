@@ -1,39 +1,59 @@
-import { HeartHandshake } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Coffee, ExternalLink, HeartHandshake } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
+import {
+  CAFECITO_URL,
+  PAYPAL_URL,
+  isArgentinaUser,
+  trackSupportEvent,
+} from '../Support/SupportPrompt';
 import styles from './Collaboration.module.css';
-
-const MERCADO_PAGO_TIERS = [
-  {
-    amount: '$1.000',
-    url: 'https://mpago.la/2oc3tAy',
-  },
-  {
-    amount: '$3.000',
-    url: 'https://mpago.la/1EfQZYz',
-  },
-  {
-    amount: '$5.000',
-    url: 'https://mpago.la/1VGg32U',
-  },
-];
-
-const PAYPAL_TIERS = [
-  {
-    amount: '1 USD',
-    url: 'https://www.paypal.me/Appsjoapps/1USD',
-  },
-  {
-    amount: '3 USD',
-    url: 'https://www.paypal.me/Appsjoapps/3USD',
-  },
-  {
-    amount: '5 USD',
-    url: 'https://www.paypal.me/Appsjoapps/5USD',
-  },
-];
 
 export function Collaboration() {
   const { t } = useLanguage();
+  const [isAR, setIsAR] = useState(true);
+
+  useEffect(() => {
+    setIsAR(isArgentinaUser());
+  }, []);
+
+  const options = isAR
+    ? [
+        {
+          id: 'cafecito',
+          heading: t.collaboration.cafecitoHeading,
+          label: t.collaboration.cafecitoBtn,
+          aria: t.collaboration.cafecitoAria,
+          url: CAFECITO_URL,
+          primary: true,
+        },
+        {
+          id: 'paypal',
+          heading: t.collaboration.paypalHeading,
+          label: t.collaboration.paypalBtn,
+          aria: t.collaboration.paypalAria,
+          url: PAYPAL_URL,
+          primary: false,
+        },
+      ]
+    : [
+        {
+          id: 'paypal',
+          heading: t.collaboration.paypalHeading,
+          label: t.collaboration.paypalBtn,
+          aria: t.collaboration.paypalAria,
+          url: PAYPAL_URL,
+          primary: true,
+        },
+        {
+          id: 'cafecito',
+          heading: t.collaboration.cafecitoHeading,
+          label: t.collaboration.cafecitoBtn,
+          aria: t.collaboration.cafecitoAria,
+          url: CAFECITO_URL,
+          primary: false,
+        },
+      ];
 
   return (
     <article id="colaborar" className={styles.card} aria-labelledby="colaborar-heading">
@@ -60,40 +80,24 @@ export function Collaboration() {
       <div className={styles.actionBox}>
         <p className={styles.supportIntro}>{t.collaboration.intro}</p>
 
-        <div className={styles.tierGroup}>
-          <h3 className={styles.tierHeading}>{t.collaboration.mpHeading}</h3>
-          <div className={styles.supportButtons}>
-            {MERCADO_PAGO_TIERS.map((tier) => (
+        <div className={styles.supportGrid}>
+          {options.map((opt) => (
+            <div key={opt.id} className={styles.tierGroup}>
+              <h3 className={styles.tierHeading}>{opt.heading}</h3>
               <a
-                key={tier.url}
-                href={tier.url}
+                href={opt.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={styles.supportBtn}
-                aria-label={t.collaboration.mpAria(tier.amount)}
+                onClick={() => trackSupportEvent('support_prompt_click', 'section', opt.id)}
+                className={opt.primary ? styles.supportBtn : styles.supportBtnSecondary}
+                aria-label={opt.aria}
               >
-                <span className={styles.supportAmount}>{tier.amount}</span>
+                {opt.id === 'cafecito' && <Coffee size={17} strokeWidth={2.3} aria-hidden="true" />}
+                <span className={styles.supportAmount}>{opt.label}</span>
+                <ExternalLink size={14} strokeWidth={2.2} aria-hidden="true" />
               </a>
-            ))}
-          </div>
-        </div>
-
-        <div className={styles.tierGroup}>
-          <h3 className={styles.tierHeading}>{t.collaboration.paypalHeading}</h3>
-          <div className={styles.supportButtons}>
-            {PAYPAL_TIERS.map((tier) => (
-              <a
-                key={tier.url}
-                href={tier.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles.supportBtn}
-                aria-label={t.collaboration.paypalAria(tier.amount)}
-              >
-                <span className={styles.supportAmount}>{tier.amount}</span>
-              </a>
-            ))}
-          </div>
+            </div>
+          ))}
         </div>
 
         <p className={styles.paypalNote}>{t.collaboration.note}</p>

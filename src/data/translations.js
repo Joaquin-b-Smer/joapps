@@ -256,10 +256,12 @@ export const translations = {
       ],
       intro:
         'Si JoApps te sirve, podés ayudarnos a mantenerlo online. La colaboración es opcional, JoApps sigue siendo gratis.',
-      mpHeading: 'Desde Argentina con Mercado Pago',
-      paypalHeading: 'Desde el resto del mundo con PayPal',
-      mpAria: (amount) => `Colaborar con ${amount} por Mercado Pago`,
-      paypalAria: (amount) => `Colaborar con ${amount} por PayPal`,
+      cafecitoHeading: 'Desde Argentina con Cafecito',
+      cafecitoBtn: 'Invitanos un cafecito',
+      cafecitoAria: 'Colaborar con JoApps en Cafecito',
+      paypalHeading: 'Desde el exterior con PayPal',
+      paypalBtn: 'PayPal · 1 USD',
+      paypalAria: 'Colaborar con 1 USD por PayPal',
       note: 'Pago seguro. Podés pagar con tarjeta sin tener cuenta. JoApps sigue siendo gratis.',
     },
     suggestion: {
@@ -716,10 +718,12 @@ export const translations = {
       ],
       intro:
         'If JoApps helps you, you can help us keep it online. Support is optional, JoApps stays free.',
-      mpHeading: 'From Argentina with Mercado Pago',
-      paypalHeading: 'From the rest of the world with PayPal',
-      mpAria: (amount) => `Support with ${amount} via Mercado Pago`,
-      paypalAria: (amount) => `Support with ${amount} via PayPal`,
+      cafecitoHeading: 'From Argentina with Cafecito',
+      cafecitoBtn: 'Buy us a Cafecito',
+      cafecitoAria: 'Support JoApps on Cafecito',
+      paypalHeading: 'Outside Argentina with PayPal',
+      paypalBtn: 'PayPal · $1 USD',
+      paypalAria: 'Support JoApps with $1 USD via PayPal',
       note: 'Secure payment. You can pay by card without an account. JoApps stays free.',
     },
     suggestion: {

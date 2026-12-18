@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { ArrowRight, Menu, X } from 'lucide-react';
 import { siteConfig } from '../../data/siteConfig';
 import { useLanguage } from '../../context/LanguageContext';
+import { SupportPill } from '../Support/SupportPrompt';
 import styles from './Header.module.css';
 
 export function Header() {
@@ -40,6 +41,8 @@ export function Header() {
         </nav>
 
         <div className={styles.actions}>
+          <SupportPill />
+
           <div className={styles.langToggle} role="group" aria-label={t.header.langAria}>
             <button
               type="button"
@@ -101,6 +104,7 @@ export function Header() {
               {t.header.ctaFull}
               <ArrowRight size={16} strokeWidth={2.5} aria-hidden="true" />
             </a>
+            <SupportPill variant="mobile" placement="mobile_menu_pill" onClick={() => setMenuOpen(false)} />
           </nav>
         </div>
       )}

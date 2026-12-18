@@ -16,6 +16,7 @@ import { Contact } from './components/Contact/Contact';
 import { AdSlot } from './components/AdSlot/AdSlot';
 import { Footer } from './components/Footer/Footer';
 import { LegalModal } from './components/LegalModal/LegalModal';
+import { SupportToast } from './components/Support/SupportPrompt';
 import styles from './App.module.css';
 
 export function App() {
@@ -80,6 +81,7 @@ export function App() {
       <Footer onOpenLegal={setLegalModalType} />
 
       <LegalModal type={legalModalType} onClose={() => setLegalModalType(null)} />
+      <SupportToast />
     </>
   );
 }

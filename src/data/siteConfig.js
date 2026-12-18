@@ -32,10 +32,12 @@ export const siteConfig = {
       'Hola JoApps, quisiera consultar por el desarrollo de una aplicación a medida.',
   },
 
-  // Plataforma de aportes voluntarios (dejalo vacío hasta definirla; nunca mostramos enlaces falsos)
+  // Plataforma de aportes voluntarios (Cafecito AR / PayPal 1 USD exterior)
   support: {
-    url: '', // Ej: enlace de Cafecito, Mercado Pago, Ko-fi, etc.
-    buttonLabel: 'Colaborar voluntariamente',
+    url: 'https://cafecito.app/joapps',
+    cafecitoUrl: 'https://cafecito.app/joapps',
+    paypalUrl: 'https://www.paypal.com/paypalme/Appsjoapps/1USD',
+    buttonLabel: 'Invitanos un cafecito',
   },
 
   // Espacios de publicidad discreta (desactivados hasta contar con una red aprobada)
