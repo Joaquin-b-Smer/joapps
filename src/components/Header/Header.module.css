@@ -13,7 +13,13 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: 8px;
+}
+
+@media (min-width: 480px) {
+  .inner {
+    gap: 20px;
+  }
 }
 
 .brand {
@@ -24,9 +30,15 @@
 }
 
 .logo {
-  height: 30px;
+  height: 24px;
   width: auto;
   object-fit: contain;
+}
+
+@media (min-width: 420px) {
+  .logo {
+    height: 30px;
+  }
 }
 
 @media (min-width: 640px) {
@@ -61,7 +73,13 @@
 .actions {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 6px;
+}
+
+@media (min-width: 480px) {
+  .actions {
+    gap: 10px;
+  }
 }
 
 .langToggle {
@@ -137,14 +155,21 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 42px;
-  height: 42px;
+  width: 36px;
+  height: 36px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-default);
   background-color: var(--bg-card);
   color: var(--text-primary);
   cursor: pointer;
   transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+@media (min-width: 420px) {
+  .menuButton {
+    width: 42px;
+    height: 42px;
+  }
 }
 
 .menuButton:hover {

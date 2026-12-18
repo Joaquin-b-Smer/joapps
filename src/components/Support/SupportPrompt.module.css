@@ -1,12 +1,7 @@
 .wrapDesktop {
   position: relative;
-  display: none;
-}
-
-@media (min-width: 1120px) {
-  .wrapDesktop {
-    display: inline-flex;
-  }
+  display: inline-flex;
+  flex-shrink: 0;
 }
 
 .wrapMobile {
@@ -19,18 +14,26 @@
 .pill {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 7px 12px;
+  gap: 5px;
+  padding: 6px 10px;
   border-radius: var(--radius-pill);
   border: 1px solid var(--accent-yellow-border);
   background-color: var(--accent-yellow-soft);
   color: var(--accent-yellow);
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   font-weight: 700;
   white-space: nowrap;
   cursor: pointer;
   transition: background-color var(--transition-fast), color var(--transition-fast),
     transform var(--transition-fast);
+}
+
+@media (min-width: 420px) {
+  .pill {
+    gap: 6px;
+    padding: 7px 12px;
+    font-size: 0.78rem;
+  }
 }
 
 .pill:hover {
