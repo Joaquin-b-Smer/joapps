@@ -1,8 +1,33 @@
 import { useState } from 'react';
-import { BookOpen, ChevronDown } from 'lucide-react';
+import { BookOpen, ChevronDown, ExternalLink, PlayCircle, Youtube } from 'lucide-react';
 import { faqItems } from '../../data/faq';
 import { useLanguage } from '../../context/LanguageContext';
 import styles from './FAQ.module.css';
+
+const YOUTUBE_CHANNEL_URL = 'https://www.youtube.com/@joapps.aplicaciones';
+
+const TUTORIAL_LINKS = [
+  {
+    id: 'verinauta',
+    name: 'VeriNauta',
+    url: 'https://www.youtube.com/watch?v=E4IYzgFjhzs',
+  },
+  {
+    id: 'convernauta',
+    name: 'ConverNauta',
+    url: 'https://www.youtube.com/watch?v=eJNlQvY6YcY',
+  },
+  {
+    id: 'stemnauta',
+    name: 'StemNauta',
+    url: 'https://www.youtube.com/watch?v=7deKt1f1JS4',
+  },
+  {
+    id: 'pdfnauta',
+    name: 'PDFNauta',
+    url: 'https://www.youtube.com/watch?v=6vKKbtaGE48',
+  },
+];
 
 export function FAQ() {
   const [openId, setOpenId] = useState(faqItems[0]?.id || null);
@@ -23,12 +48,52 @@ export function FAQ() {
             </h2>
             <p className="sectionSubtitle">{t.faq.subtitle}</p>
 
-            <div className={styles.guidesBox}>
-              <div className={styles.guidesTitle}>
+            <div className={styles.guidesBox} aria-labelledby="guias-tutoriales-heading">
+              <h3 id="guias-tutoriales-heading" className={styles.guidesTitle}>
                 <BookOpen size={17} color="#FFD22D" aria-hidden="true" />
                 {t.faq.guidesTitle}
-              </div>
+              </h3>
               <p>{t.faq.guidesText}</p>
+
+              <ul className={styles.tutorialsList} aria-label={t.faq.tutorialsListAria}>
+                {TUTORIAL_LINKS.map((tutorial) => {
+                  const subtitle = t.faq.tutorials[tutorial.id] || '';
+                  return (
+                    <li key={tutorial.id}>
+                      <a
+                        href={tutorial.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={styles.tutorialLink}
+                        aria-label={t.faq.watchTutorialAria(tutorial.name)}
+                      >
+                        <span className={styles.tutorialLeft}>
+                          <PlayCircle size={18} className={styles.tutorialPlay} aria-hidden="true" />
+                          <span className={styles.tutorialText}>
+                            <span className={styles.tutorialName}>{tutorial.name}</span>
+                            {subtitle && <span className={styles.tutorialDesc}>{subtitle}</span>}
+                          </span>
+                        </span>
+                        <ExternalLink size={14} className={styles.tutorialExt} aria-hidden="true" />
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+
+              <div className={styles.youtubeBox}>
+                <p className={styles.youtubeNote}>{t.faq.youtubeNote}</p>
+                <a
+                  href={YOUTUBE_CHANNEL_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.youtubeBtn}
+                >
+                  <Youtube size={17} strokeWidth={2.2} aria-hidden="true" />
+                  <span>{t.faq.youtubeCta}</span>
+                  <ExternalLink size={13} strokeWidth={2.4} aria-hidden="true" />
+                </a>
+              </div>
             </div>
           </div>
 

@@ -82,6 +82,16 @@ function buildHeadTags(route, lang) {
     },
     {
       '@type': 'WebApplication',
+      name: 'VeriNauta by JoApps',
+      applicationCategory: 'UtilitiesApplication',
+      operatingSystem: 'Any (Web Browser)',
+      inLanguage: lang,
+      url: 'https://verinauta.joapps.com.ar/',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      publisher: { '@type': 'Organization', name: 'JoApps', url: siteUrl },
+    },
+    {
+      '@type': 'WebApplication',
       name: 'VozNauta by JoApps',
       applicationCategory: 'ProductivityApplication',
       operatingSystem: 'Any (Web Browser)',
@@ -145,7 +155,7 @@ function buildNoscriptFallback(route, lang) {
     })
     .join(' · ');
 
-  const ecosystemLinks = `<p style="margin-top:20px">Apps: <a href="https://pdfnauta.joapps.com.ar${suffix}">PDFNauta</a> · <a href="https://stemnauta.joapps.com.ar${suffix}">StemNauta</a> · <a href="https://convernauta.joapps.com.ar${suffix}">ConverNauta</a> · <a href="https://voznauta.joapps.com.ar${suffix}">VozNauta</a></p>`;
+  const ecosystemLinks = `<p style="margin-top:20px">Apps: <a href="https://pdfnauta.joapps.com.ar${suffix}">PDFNauta</a> · <a href="https://stemnauta.joapps.com.ar${suffix}">StemNauta</a> · <a href="https://convernauta.joapps.com.ar${suffix}">ConverNauta</a> · <a href="https://verinauta.joapps.com.ar/">VeriNauta</a> · <a href="https://voznauta.joapps.com.ar${suffix}">VozNauta</a></p>`;
 
   return `<noscript><main style="max-width:860px;margin:40px auto;padding:20px;font-family:system-ui,sans-serif;color:#fff;background:#09090b;"><h1>${escapeHtml(copy.h1)}</h1><p>${escapeHtml(copy.subtitle)}</p>${faqsHtml}<nav style="margin-top:24px">${internalLinks}</nav>${ecosystemLinks}</main></noscript>`;
 }

@@ -113,17 +113,18 @@ export const translations = {
             '100% en tu navegador, sin marcas de agua ni subida a servidores',
           ],
         },
-        'creador-reels': {
-          name: 'Creador automático de Reels e historias',
+        verinauta: {
+          name: 'VeriNauta',
           shortDescription:
-            'Aplicación basada en IA con enfoque “Hacelo por mí”: subís tus videos y prepara una propuesta lista para revisar.',
-          tags: ['IA', 'Reels', 'Video vertical', 'Hacelo por mí'],
-          featuresLabel: 'Experiencia prevista',
+            'Analizador de seguidores de Instagram 100% local en tu navegador, gratis y sin contraseñas.',
+          tags: ['Instagram', '100% Local', 'Sin contraseñas', 'Gratis'],
+          featuresLabel: 'Funciones incluidas',
           features: [
-            'Análisis de información pública de referencia respetando permisos y derechos',
-            'Detección de mejores momentos y recorte de silencios y pausas',
-            'Subtítulos sincronizados y optimización en formato vertical',
-            'Sugerencia de título inicial, descripción y hashtags para revisión',
+            'Descubrí quién no te sigue, mutuos y fans desde tu .ZIP, JSON, HTML o listas',
+            'Compará 2 exportaciones .ZIP para ver quién dejó de seguirte y nuevos seguidores',
+            'Sorteo IG transparente con verificación de seguidores y placa 9:16 para Historias',
+            'Limpieza segura por lotes, cuentas protegidas y control de ritmo por hora',
+            'Exportación a CSV, respaldo local (.json) y procesamiento 100% en tu navegador',
           ],
         },
         'agenda-inteligente': {
@@ -334,7 +335,18 @@ export const translations = {
         'Información clara sobre cómo funcionan las herramientas gratuitas de JoApps y cómo comunicarte con nosotros.',
       guidesTitle: 'Guías y tutoriales',
       guidesText:
-        'Este espacio queda preparado para incorporar guías paso a paso y tutoriales breves a medida que sumemos nuevas aplicaciones al ecosistema.',
+        'Mirá cómo usar cada herramienta paso a paso en nuestros videotutoriales de YouTube:',
+      tutorialsListAria: 'Videotutoriales en YouTube de JoApps',
+      watchTutorialAria: (name) => `Ver tutorial de ${name} en YouTube (abre en nueva pestaña)`,
+      tutorials: {
+        verinauta: 'Tutorial: analizador IG sin contraseña',
+        convernauta: 'Tutorial: conversor multimedia local',
+        stemnauta: 'Tutorial: separador de 5 pistas IA',
+        pdfnauta: 'Tutorial: 11 herramientas PDF gratis',
+      },
+      youtubeNote:
+        'Suscribite a nuestro canal de YouTube para ver nuevos tutoriales y enterarte primero de las próximas aplicaciones gratuitas.',
+      youtubeCta: 'Suscribite en YouTube (@joapps.aplicaciones)',
       items: {
         'son-gratuitas': {
           question: '¿Las aplicaciones de JoApps son realmente gratuitas?',
@@ -394,6 +406,7 @@ export const translations = {
         { name: 'PDFNauta — Suite PDF 100% Local', baseUrl: 'https://pdfnauta.joapps.com.ar' },
         { name: 'StemNauta — Separador de 5 Pistas IA', baseUrl: 'https://stemnauta.joapps.com.ar' },
         { name: 'ConverNauta — Conversor Multimedia Local', baseUrl: 'https://convernauta.joapps.com.ar' },
+        { name: 'VeriNauta — Analizador IG 100% Local', baseUrl: 'https://verinauta.joapps.com.ar' },
         { name: 'VozNauta — Voz a Texto con Whisper IA', baseUrl: 'https://voznauta.joapps.com.ar' },
       ],
       links: {
@@ -560,17 +573,18 @@ export const translations = {
             '100% in your browser, zero watermarks and zero server uploads',
           ],
         },
-        'creador-reels': {
-          name: 'Automatic Reels & Stories Creator',
+        verinauta: {
+          name: 'VeriNauta',
           shortDescription:
-            'AI-powered app built around a “Do it for me” workflow: upload your clips and get a ready-to-review draft.',
-          tags: ['AI', 'Reels', 'Vertical video', 'Do it for me'],
-          featuresLabel: 'Planned experience',
+            '100% local browser Instagram follower analyzer — free, private, and no passwords.',
+          tags: ['Instagram', '100% Local', 'No passwords', 'Free'],
+          featuresLabel: 'Included features',
           features: [
-            'Public reference analysis respecting permissions and content rights',
-            'Highlight detection and automatic silence/pause trimming',
-            'Synced captions and vertical format optimization',
-            'Suggested opening hook, caption, and hashtags for review',
+            'See who doesn’t follow back, mutuals, and fans from your .ZIP, JSON, HTML, or pasted lists',
+            'Compare 2 .ZIP exports to track unfollowers and new followers over time',
+            'Transparent IG Giveaway picker with follower verification and 9:16 Stories card',
+            'Safe batch cleanup, protected accounts, and hourly pace tracking',
+            'CSV export, local backup (.json), and 100% local processing in your browser',
           ],
         },
         'agenda-inteligente': {
@@ -778,7 +792,18 @@ export const translations = {
         'Clear answers about how JoApps free tools work and how to get in touch with us.',
       guidesTitle: 'Guides & tutorials',
       guidesText:
-        'This section is prepared to host step-by-step guides and short tutorials as we add new applications to the ecosystem.',
+        'Watch how to use each tool step by step in our YouTube video tutorials:',
+      tutorialsListAria: 'JoApps YouTube video tutorials',
+      watchTutorialAria: (name) => `Watch ${name} tutorial on YouTube (opens in a new tab)`,
+      tutorials: {
+        verinauta: 'Tutorial: password-free IG analyzer',
+        convernauta: 'Tutorial: local media converter',
+        stemnauta: 'Tutorial: AI 5-stem separator',
+        pdfnauta: 'Tutorial: 11 free PDF tools',
+      },
+      youtubeNote:
+        'Subscribe to our YouTube channel for new tutorials and to be the first to hear about upcoming free apps.',
+      youtubeCta: 'Subscribe on YouTube (@joapps.aplicaciones)',
       items: {
         'son-gratuitas': {
           question: 'Are JoApps applications really free?',
@@ -838,6 +863,7 @@ export const translations = {
         { name: 'PDFNauta — 100% Local PDF Suite', baseUrl: 'https://pdfnauta.joapps.com.ar' },
         { name: 'StemNauta — AI 5-Stem Music Separator', baseUrl: 'https://stemnauta.joapps.com.ar' },
         { name: 'ConverNauta — Local Media Converter', baseUrl: 'https://convernauta.joapps.com.ar' },
+        { name: 'VeriNauta — 100% Local IG Analyzer', baseUrl: 'https://verinauta.joapps.com.ar' },
         { name: 'VozNauta — Local Whisper Speech-to-Text', baseUrl: 'https://voznauta.joapps.com.ar' },
       ],
       links: {
