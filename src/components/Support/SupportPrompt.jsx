@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { Coffee, ExternalLink, X } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { ChevronDown, Coffee, ExternalLink, Heart, X } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import styles from './SupportPrompt.module.css';
 
@@ -7,10 +7,10 @@ export const CAFECITO_URL = 'https://cafecito.app/joapps';
 export const PAYPAL_URL = 'https://www.paypal.com/paypalme/Appsjoapps/1USD';
 
 const STORAGE_KEY = 'joapps_support_prompt_v1';
-const DISMISS_COOLDOWN_MS = 14 * 24 * 60 * 60 * 1000; // 14 días en el portal
-const CLICK_COOLDOWN_MS = 60 * 24 * 60 * 60 * 1000; // 60 días si ya colaboró
-const SHOW_DELAY_MS = 15000; // 15 segundos
-const SCROLL_THRESHOLD = 0.4; // 40% de scroll
+const DISMISS_COOLDOWN_MS = 14 * 24 * 60 * 60 * 1000;
+const CLICK_COOLDOWN_MS = 60 * 24 * 60 * 60 * 1000;
+const SHOW_DELAY_MS = 15000;
+const SCROLL_THRESHOLD = 0.4;
 
 const AR_TZ_RE =
   /^America\/(Argentina\/|Buenos_Aires|Catamarca|Cordoba|Jujuy|Mendoza|Rosario|Salta|San_Juan|San_Luis|Tucuman|Ushuaia|La_Rioja|Rio_Gallegos)/i;
@@ -77,48 +77,107 @@ function saveCooldown(field) {
   }
 }
 
+function getOrderedOptions(isAR, lang) {
+  const cafecito = {
+    id: 'cafecito',
+    name: 'Cafecito',
+    sub: 'Argentina',
+    href: CAFECITO_URL,
+  };
+  const paypal = {
+    id: 'paypal',
+    name: 'PayPal',
+    sub: lang === 'en' ? 'International · $1 USD' : 'Exterior · $1 USD',
+    href: PAYPAL_URL,
+  };
+  return isAR ? [cafecito, paypal] : [paypal, cafecito];
+}
+
 export function SupportPill({ placement = 'header_pill', variant = 'header', onClick }) {
   const { lang } = useLanguage();
+  const [open, setOpen] = useState(false);
   const [isAR, setIsAR] = useState(true);
+  const wrapRef = useRef(null);
 
   useEffect(() => {
     setIsAR(isArgentinaUser());
   }, []);
 
-  const provider = isAR ? 'cafecito' : 'paypal';
-  const href = isAR ? CAFECITO_URL : PAYPAL_URL;
-  const label = isAR
-    ? lang === 'en'
-      ? 'Cafecito'
-      : 'Cafecito'
-    : lang === 'en'
-      ? 'Support $1'
-      : 'Apoyar $1';
-  const title = isAR
-    ? lang === 'en'
-      ? 'Support JoApps on Cafecito (Argentina)'
-      : 'Invitanos un cafecito para mantener JoApps gratis'
-    : lang === 'en'
-      ? 'Support JoApps with $1 USD on PayPal'
-      : 'Apoyá a JoApps con $1 USD por PayPal';
+  useEffect(() => {
+    if (!open) return;
+    const onPointerDown = (e) => {
+      if (wrapRef.current && !wrapRef.current.contains(e.target)) {
+        setOpen(false);
+      }
+    };
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setOpen(false);
+    };
+    document.addEventListener('pointerdown', onPointerDown);
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('pointerdown', onPointerDown);
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [open]);
+
+  const label = lang === 'en' ? 'Donate' : 'Donar';
+  const ariaLabel = lang === 'en' ? 'Donate to JoApps' : 'Donar a JoApps';
+  const options = getOrderedOptions(isAR, lang);
 
   return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      title={title}
-      aria-label={title}
-      onClick={() => {
-        saveCooldown('clickedAt');
-        trackSupportEvent('support_prompt_click', placement, provider);
-        if (onClick) onClick();
-      }}
-      className={variant === 'mobile' ? styles.pillMobile : styles.pill}
+    <div
+      ref={wrapRef}
+      className={variant === 'mobile' ? styles.wrapMobile : styles.wrapDesktop}
     >
-      <Coffee size={14} strokeWidth={2.4} aria-hidden="true" />
-      <span>{label}</span>
-    </a>
+      <button
+        type="button"
+        aria-label={ariaLabel}
+        aria-expanded={open}
+        aria-haspopup="menu"
+        onClick={() => setOpen((v) => !v)}
+        className={variant === 'mobile' ? styles.pillMobile : styles.pill}
+      >
+        <Heart size={14} strokeWidth={2.4} aria-hidden="true" />
+        <span>{label}</span>
+        <ChevronDown
+          size={13}
+          strokeWidth={2.4}
+          aria-hidden="true"
+          className={`${styles.chevron} ${open ? styles.chevronOpen : ''}`}
+        />
+      </button>
+
+      {open && (
+        <div
+          role="menu"
+          className={variant === 'mobile' ? styles.menuMobile : styles.menuDesktop}
+        >
+          {options.map((opt) => (
+            <a
+              key={opt.id}
+              role="menuitem"
+              href={opt.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => {
+                saveCooldown('clickedAt');
+                trackSupportEvent('support_prompt_click', placement, opt.id);
+                setOpen(false);
+                if (onClick) onClick();
+              }}
+              className={styles.menuItem}
+            >
+              <span className={styles.menuItemText}>
+                <span className={styles.menuItemName}>{opt.name}</span>
+                <span className={styles.menuItemSub}>{opt.sub}</span>
+              </span>
+              <ExternalLink size={13} strokeWidth={2.2} aria-hidden="true" />
+            </a>
+          ))}
+        </div>
+      )}
+    </div>
   );
 }
 
@@ -161,25 +220,17 @@ export function SupportToast() {
 
   if (!visible) return null;
 
-  const primaryProvider = isAR ? 'cafecito' : 'paypal';
-  const altProvider = isAR ? 'paypal' : 'cafecito';
-  const primaryHref = isAR ? CAFECITO_URL : PAYPAL_URL;
-  const altHref = isAR ? PAYPAL_URL : CAFECITO_URL;
-
+  const options = getOrderedOptions(isAR, lang);
   const copy =
     lang === 'en'
       ? {
           title: 'Enjoying JoApps for free?',
-          body: 'Thanks for visiting! Every tool stays 100% free and signup-free thanks to voluntary support.',
-          cta: isAR ? 'Buy us a Cafecito' : 'Support with $1 USD',
-          alt: isAR ? 'Outside Argentina? PayPal ($1 USD)' : 'From Argentina? Cafecito',
+          body: 'Thanks for visiting! Every tool stays 100% free and signup-free thanks to your donations.',
           close: 'Close',
         }
       : {
           title: '¡Gracias por usar JoApps!',
-          body: 'Todas nuestras herramientas son 100% gratis y sin registro gracias a quienes nos dan una mano.',
-          cta: isAR ? 'Invitanos un cafecito' : 'Apoyar con $1 USD (PayPal)',
-          alt: isAR ? '¿Desde el exterior? PayPal ($1 USD)' : '¿Desde Argentina? Cafecito',
+          body: 'Todas nuestras herramientas son 100% gratis y sin registro gracias a tus donaciones.',
           close: 'Cerrar',
         };
 
@@ -216,25 +267,21 @@ export function SupportToast() {
       </div>
 
       <div className={styles.toastActions}>
-        <a
-          href={primaryHref}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={() => handleClick(primaryProvider)}
-          className={styles.toastCta}
-        >
-          <span>{copy.cta}</span>
-          <ExternalLink size={13} strokeWidth={2.4} aria-hidden="true" />
-        </a>
-        <a
-          href={altHref}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={() => handleClick(altProvider)}
-          className={styles.toastAlt}
-        >
-          {copy.alt}
-        </a>
+        {options.map((opt, idx) => (
+          <a
+            key={opt.id}
+            href={opt.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => handleClick(opt.id)}
+            className={idx === 0 ? styles.toastCta : styles.toastCtaSecondary}
+          >
+            <span>
+              {opt.name} · {opt.sub}
+            </span>
+            <ExternalLink size={13} strokeWidth={2.4} aria-hidden="true" />
+          </a>
+        ))}
       </div>
     </aside>
   );
