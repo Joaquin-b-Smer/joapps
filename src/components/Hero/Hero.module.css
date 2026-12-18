@@ -59,6 +59,10 @@
   color: var(--accent-yellow);
 }
 
+.titleEnd {
+  margin-left: -0.03em;
+}
+
 .subtitle {
   margin-top: 20px;
   margin-inline: auto;

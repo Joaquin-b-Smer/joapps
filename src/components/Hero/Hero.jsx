@@ -19,8 +19,7 @@ export function Hero() {
 
             <h1 className={styles.title}>
               {t.hero.titleStart}{' '}
-              <span className={styles.highlight}>{t.hero.titleHighlight}</span>
-              {t.hero.titleEnd}
+              <span className={styles.highlight}>{t.hero.titleHighlight}</span><span className={styles.titleEnd}>{t.hero.titleEnd}</span>
             </h1>
 
             <p className={styles.subtitle}>{t.hero.subtitle}</p>
