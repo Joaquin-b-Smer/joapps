@@ -9,17 +9,17 @@
       "es": {
         "shortLabel": "Inicio",
         "title": "JoApps — Herramientas digitales gratuitas para simplificar tu día",
-        "description": "Ecosistema de aplicaciones web gratuitas y 100% locales en tu navegador: PDFNauta (suite PDF), StemNauta (separador de 5 pistas), ConverNauta (conversor multimedia), VeriNauta (Instagram) y VozNauta (voz a texto con Whisper IA).",
+        "description": "Ecosistema de aplicaciones web gratuitas en tu navegador: PDFNauta (suite PDF), StemNauta (separador de 5 pistas), ConverNauta (conversor multimedia), VeriNauta (Instagram), VozNauta (voz a texto con Whisper IA) y ModiNauta (diseño de espacios con IA).",
         "h1": "Herramientas digitales gratuitas para simplificar tu día",
-        "subtitle": "Aplicaciones gratuitas, simples y 100% locales: PDFNauta, StemNauta, ConverNauta, VeriNauta y VozNauta sin registros ni suscripciones.",
+        "subtitle": "Aplicaciones gratuitas y simples en tu navegador: PDFNauta, StemNauta, ConverNauta, VeriNauta, VozNauta y ModiNauta sin registros ni suscripciones.",
         "faqs": [
           {
             "q": "¿Las aplicaciones de JoApps son realmente gratuitas?",
-            "a": "Sí. Todas las aplicaciones públicas de JoApps (PDFNauta, StemNauta, ConverNauta, VeriNauta y VozNauta) son 100% gratuitas. No trabajamos con suscripciones, planes pagos encubiertos ni límites artificiales."
+            "a": "Sí. Todas las aplicaciones públicas de JoApps (PDFNauta, StemNauta, ConverNauta, VeriNauta, VozNauta y ModiNauta) son 100% gratuitas. No trabajamos con suscripciones, planes pagos encubiertos ni límites artificiales."
           },
           {
             "q": "¿Qué herramientas están disponibles hoy en el ecosistema JoApps?",
-            "a": "Actualmente podés usar gratis PDFNauta (11 herramientas PDF con OCR y Excel), StemNauta (separador de canciones en 5 pistas con IA), ConverNauta (conversor multimedia local), VeriNauta (analizador de seguidores y sorteos de Instagram) y VozNauta (transcriptor de voz a texto con Whisper IA)."
+            "a": "Actualmente podés usar gratis PDFNauta (11 herramientas PDF con OCR y Excel), StemNauta (separador de canciones en 5 pistas con IA), ConverNauta (conversor multimedia local), VeriNauta (analizador de seguidores y sorteos de Instagram), VozNauta (transcriptor de voz a texto con Whisper IA) y ModiNauta (rediseño de espacios con IA y presupuesto estimativo)."
           },
           {
             "q": "¿Necesito crear una cuenta o subir mis archivos a un servidor?",
@@ -38,17 +38,17 @@
       "en": {
         "shortLabel": "Home",
         "title": "JoApps — Free Local-First Digital Tools to Simplify Your Day",
-        "description": "Ecosystem of free, 100% in-browser web apps: PDFNauta (PDF suite), StemNauta (AI 5-stem separator), ConverNauta (local media converter), VeriNauta (Instagram analyzer), and VozNauta (local Whisper AI speech-to-text).",
+        "description": "Ecosystem of free in-browser web apps: PDFNauta (PDF suite), StemNauta (AI 5-stem separator), ConverNauta (local media converter), VeriNauta (Instagram analyzer), VozNauta (local Whisper AI speech-to-text), and ModiNauta (AI room & space makeover).",
         "h1": "Free digital tools to simplify your day",
-        "subtitle": "Free, private, 100% local-first web tools: PDFNauta, StemNauta, ConverNauta, VeriNauta, and VozNauta with no sign-up or subscriptions.",
+        "subtitle": "Free, private web tools: PDFNauta, StemNauta, ConverNauta, VeriNauta, VozNauta, and ModiNauta with no sign-up or subscriptions.",
         "faqs": [
           {
             "q": "Are JoApps applications really free?",
-            "a": "Yes. All public JoApps apps (PDFNauta, StemNauta, ConverNauta, VeriNauta, and VozNauta) are 100% free with no subscriptions, hidden tiers, or artificial daily caps."
+            "a": "Yes. All public JoApps apps (PDFNauta, StemNauta, ConverNauta, VeriNauta, VozNauta, and ModiNauta) are 100% free with no subscriptions, hidden tiers, or artificial daily caps."
           },
           {
             "q": "Which tools are live in the JoApps ecosystem today?",
-            "a": "You can use PDFNauta (11 local PDF tools with OCR and Excel), StemNauta (AI 5-stem song separator and smart metronome), ConverNauta (local media converter), VeriNauta (local Instagram follower analyzer and giveaway picker), and VozNauta (local Whisper AI speech-to-text) for free."
+            "a": "You can use PDFNauta (11 local PDF tools with OCR and Excel), StemNauta (AI 5-stem song separator and smart metronome), ConverNauta (local media converter), VeriNauta (local Instagram follower analyzer and giveaway picker), VozNauta (local Whisper AI speech-to-text), and ModiNauta (AI room makeover with budget estimator) for free."
           },
           {
             "q": "Do I need an account or to upload my files to a server?",
@@ -221,6 +221,46 @@
           {
             "q": "Are my audio recordings uploaded to a server?",
             "a": "Never. With local Whisper AI (WebGPU + CPU), transcription runs directly inside your browser for complete privacy."
+          }
+        ]
+      }
+    },
+    {
+      "id": "space-design-tools",
+      "esPath": "/disenar-espacios-con-ia",
+      "enPath": "/en/ai-room-redesign-tools",
+      "category": "productividad",
+      "es": {
+        "shortLabel": "Diseño de Espacios con IA (ModiNauta)",
+        "title": "Diseñar y Remodelar Espacios con IA Gratis — JoApps & ModiNauta",
+        "description": "Imaginá cambios en tu comedor, habitación, terraza, cocina o baño con IA gratis usando ModiNauta by JoApps. 18 ideas listas, comparador Antes/Después y presupuesto estimativo ARS/USD.",
+        "h1": "Diseño y Remodelación de Espacios con IA",
+        "subtitle": "Subí una foto de tu ambiente y probá remodelaciones reales con ModiNauta by JoApps: gratis, sin guardar tus fotos y con presupuesto estimativo.",
+        "faqs": [
+          {
+            "q": "¿Qué ambientes puedo rediseñar con ModiNauta?",
+            "a": "Podés rediseñar livings, comedores, habitaciones, terrazas, patios, cocinas y baños usando 18 ideas listas (pérgola, parrilla, varillado, pintura, piso, espejo LED) o tus propias instrucciones libres."
+          },
+          {
+            "q": "¿ModiNauta guarda mis fotos o calcula un presupuesto?",
+            "a": "No guarda tus fotos: se comprimen en tu navegador (512–768 px) y se procesan de forma efímera. Además, genera un presupuesto estimativo con IA en ARS (ref. Mercado Libre) y USD (ref. Amazon)."
+          }
+        ]
+      },
+      "en": {
+        "shortLabel": "AI Room Redesign (ModiNauta)",
+        "title": "Free AI Room & Space Makeover Tool — JoApps & ModiNauta",
+        "description": "Preview AI makeovers for your living room, bedroom, patio, kitchen, or bathroom from a photo with ModiNauta by JoApps. 18 presets, Before/After slider, and ARS/USD budget estimator.",
+        "h1": "Free AI Room & Space Redesign",
+        "subtitle": "Upload a photo of any room and preview realistic makeovers with ModiNauta by JoApps — free, without storing your photos, and with an estimated budget.",
+        "faqs": [
+          {
+            "q": "Which rooms can I redesign with ModiNauta?",
+            "a": "Redesign living rooms, bedrooms, patios, terraces, kitchens, and bathrooms with 18 ready-made presets (pergola, BBQ, wood slats, paint, flooring, LED mirror) or custom free-text prompts."
+          },
+          {
+            "q": "Does ModiNauta store my photos or estimate costs?",
+            "a": "Your photos are never stored: they are resized locally in your browser (512–768 px) and processed ephemerally. It also generates an AI-estimated materials budget in ARS (Mercado Libre ref.) and USD (Amazon ref.)."
           }
         ]
       }

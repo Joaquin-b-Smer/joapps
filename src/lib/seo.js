@@ -122,6 +122,16 @@ export function buildJsonLd(route, lang) {
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
       publisher: { '@type': 'Organization', name: 'JoApps', url: SITE_URL },
     },
+    {
+      '@type': 'WebApplication',
+      name: 'ModiNauta by JoApps',
+      applicationCategory: 'DesignApplication',
+      operatingSystem: 'Any (Web Browser)',
+      inLanguage: lang,
+      url: `https://modinauta.joapps.com.ar${langSuffix}`,
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      publisher: { '@type': 'Organization', name: 'JoApps', url: SITE_URL },
+    },
   ];
 
   if (copy.faqs && copy.faqs.length > 0) {

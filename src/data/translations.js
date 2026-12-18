@@ -127,16 +127,18 @@ export const translations = {
             'Exportación a CSV, respaldo local (.json) y procesamiento 100% en tu navegador',
           ],
         },
-        'agenda-inteligente': {
-          name: 'Agenda inteligente',
+        modinauta: {
+          name: 'ModiNauta',
           shortDescription:
-            'Agenda pensada para crear recordatorios usando voz o texto natural, como “Recordame el martes a las 10 que tengo turno con el dentista”.',
-          tags: ['Recordatorios', 'Voz', 'Calendario', 'Tareas'],
-          featuresLabel: 'Alcance previsto',
+            'Imaginá cambios en tu comedor, habitación, terraza, cocina o baño con IA gratis a partir de una foto, con comparador Antes/Después y presupuesto estimativo.',
+          tags: ['IA', 'Espacios', 'Presupuesto', 'Gratis'],
+          featuresLabel: 'Funciones incluidas',
           features: [
-            'Carga rápida de recordatorios por voz o texto',
-            'Vista de calendario y tareas diarias',
-            'Sistema de notificaciones configurables',
+            '18 ideas listas para usar por ambiente (pérgola, parrilla, varillado, pintura, piso, LED y más)',
+            'Instrucciones libres para describir cualquier cambio con tus propias palabras',
+            'Comparador interactivo Antes / Después, historial de sesión y «Seguir editando esta»',
+            'Presupuesto estimativo con IA en ARS (ref. Mercado Libre) y USD (ref. Amazon)',
+            'Compresión liviana en tu navegador (512–768 px) y fotos nunca almacenadas en servidores',
           ],
         },
         voznauta: {
@@ -408,6 +410,7 @@ export const translations = {
         { name: 'ConverNauta — Conversor Multimedia Local', baseUrl: 'https://convernauta.joapps.com.ar' },
         { name: 'VeriNauta — Analizador IG 100% Local', baseUrl: 'https://verinauta.joapps.com.ar' },
         { name: 'VozNauta — Voz a Texto con Whisper IA', baseUrl: 'https://voznauta.joapps.com.ar' },
+        { name: 'ModiNauta — Diseño de Espacios con IA', baseUrl: 'https://modinauta.joapps.com.ar' },
       ],
       links: {
         apps: 'Aplicaciones gratuitas',
@@ -587,16 +590,18 @@ export const translations = {
             'CSV export, local backup (.json), and 100% local processing in your browser',
           ],
         },
-        'agenda-inteligente': {
-          name: 'Smart Planner',
+        modinauta: {
+          name: 'ModiNauta',
           shortDescription:
-            'Create reminders with natural voice or text, like “Remind me Tuesday at 10 AM about my dentist appointment”.',
-          tags: ['Reminders', 'Voice', 'Calendar', 'Tasks'],
-          featuresLabel: 'Planned scope',
+            'Preview AI makeovers for your living room, bedroom, patio, kitchen, or bathroom from a photo—free, with Before/After slider and estimated budget.',
+          tags: ['AI', 'Spaces', 'Budget', 'Free'],
+          featuresLabel: 'Included features',
           features: [
-            'Quick voice or text reminder entry',
-            'Calendar and daily task views',
-            'Configurable notifications',
+            '18 ready-made presets by room (pergola, BBQ, wood slats, paint, flooring, LED mirror & more)',
+            'Custom free-text prompts to describe any makeover in plain words',
+            'Interactive Before / After slider, session history & «Keep editing this»',
+            'AI-estimated materials budget in ARS (Mercado Libre ref.) and USD (Amazon ref.)',
+            'Lightweight browser resizing (512–768 px) with photos never stored on servers',
           ],
         },
         voznauta: {
@@ -865,6 +870,7 @@ export const translations = {
         { name: 'ConverNauta — Local Media Converter', baseUrl: 'https://convernauta.joapps.com.ar' },
         { name: 'VeriNauta — 100% Local IG Analyzer', baseUrl: 'https://verinauta.joapps.com.ar' },
         { name: 'VozNauta — Local Whisper Speech-to-Text', baseUrl: 'https://voznauta.joapps.com.ar' },
+        { name: 'ModiNauta — AI Room & Space Makeover', baseUrl: 'https://modinauta.joapps.com.ar' },
       ],
       links: {
         apps: 'Free applications',
