@@ -309,26 +309,26 @@ export const translations = {
       subtitle:
         'Enterate de las nuevas aplicaciones integradas, mejoras y avances reales dentro de JoApps.',
       items: {
-        'portal-y-pdfnauta': {
-          tag: 'Disponible',
-          title: 'PDFNauta se integra como primera aplicación oficial de JoApps',
+        'lanzamiento-modinauta': {
+          tag: 'Nuevo',
+          title: 'ModiNauta: imaginá cambios en tu espacio con IA gratis',
           summary:
-            'Ya podés acceder de forma directa y gratuita a PDFNauta desde el catálogo de JoApps para convertir, unir, dividir, comprimir, firmar y proteger documentos PDF.',
-          actionLabel: 'Abrir PDFNauta',
+            'Subí una foto de tu comedor, habitación, terraza, cocina o baño, probá 18 ideas listas o tus propias instrucciones con comparador Antes/Después y presupuesto estimativo ARS/USD.',
+          actionLabel: 'Abrir ModiNauta',
         },
-        'herramientas-en-desarrollo': {
+        'lanzamiento-voznauta': {
           tag: 'Disponible',
-          title: 'StemNauta ya está disponible gratis para músicos',
+          title: 'VozNauta: transcriptor de voz a texto 100% local con Whisper IA',
           summary:
-            'Separá cualquier canción en 5 pistas reales (voz, batería, bajo, guitarra y otros), muteá tu instrumento en 1 clic, ajustá la velocidad sin cambiar el tono y descargá en WAV, MP3 o ZIP.',
-          actionLabel: 'Abrir StemNauta',
+            'Convertí notas de voz de WhatsApp en lote, reuniones sin bots, videos y dictado en vivo a texto editable o subtítulos SRT/VTT sin subir tus audios a ningún servidor.',
+          actionLabel: 'Abrir VozNauta',
         },
-        'arquitectura-ecosistema': {
-          tag: 'Ecosistema',
-          title: 'Arquitectura modular pensada para sumar nuevas herramientas gratuitas',
+        'lanzamiento-verinauta': {
+          tag: 'Disponible',
+          title: 'VeriNauta: analizador de seguidores de Instagram sin contraseñas',
           summary:
-            'Cada aplicación de JoApps funciona de manera independiente, permitiendo incorporar nuevas utilidades sin afectar el rendimiento ni la estabilidad del resto del ecosistema.',
-          actionLabel: 'Sugerir una app',
+            'Descubrí quién no te sigue, compará 2 exportaciones .ZIP o realizá sorteos transparentes con placa 9:16 para Historias, 100% en tu navegador.',
+          actionLabel: 'Abrir VeriNauta',
         },
       },
     },
@@ -771,26 +771,26 @@ export const translations = {
       subtitle:
         'Stay up to date with newly integrated apps, improvements, and real progress across JoApps.',
       items: {
-        'portal-y-pdfnauta': {
-          tag: 'Available',
-          title: 'PDFNauta joins as the first official JoApps application',
+        'lanzamiento-modinauta': {
+          tag: 'New',
+          title: 'ModiNauta: preview AI makeovers for your space for free',
           summary:
-            'You can now access PDFNauta directly and for free from the JoApps catalog to convert, merge, split, compress, sign, and protect PDF documents.',
-          actionLabel: 'Open PDFNauta',
+            'Upload a photo of your living room, bedroom, patio, kitchen, or bathroom, try 18 ready-made presets or custom prompts with a Before/After slider and ARS/USD budget estimate.',
+          actionLabel: 'Open ModiNauta',
         },
-        'herramientas-en-desarrollo': {
+        'lanzamiento-voznauta': {
           tag: 'Available',
-          title: 'StemNauta is now available for free for musicians',
+          title: 'VozNauta: 100% local Whisper AI speech-to-text',
           summary:
-            'Separate any song into 5 real tracks (vocals, drums, bass, guitar, and other), mute your instrument in 1 click, change speed without shifting pitch, and download in WAV, MP3, or ZIP.',
-          actionLabel: 'Open StemNauta',
+            'Batch transcribe WhatsApp voice notes, bot-free meetings, videos, and live dictation into editable text or SRT/VTT subtitles without uploading your audio.',
+          actionLabel: 'Open VozNauta',
         },
-        'arquitectura-ecosistema': {
-          tag: 'Ecosystem',
-          title: 'Modular architecture designed to grow with new free tools',
+        'lanzamiento-verinauta': {
+          tag: 'Available',
+          title: 'VeriNauta: password-free Instagram follower analyzer',
           summary:
-            'Each JoApps application runs independently, allowing us to ship new utilities without affecting the speed or stability of the rest of the ecosystem.',
-          actionLabel: 'Suggest an app',
+            'See who doesn’t follow back, compare 2 .ZIP exports, or run transparent giveaways with a 9:16 Stories card — 100% inside your browser.',
+          actionLabel: 'Open VeriNauta',
         },
       },
     },

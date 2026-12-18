@@ -6,30 +6,30 @@
 
 export const newsItems = [
   {
-    id: 'portal-y-pdfnauta',
-    tag: 'Disponible',
-    title: 'PDFNauta se integra como primera aplicación oficial de JoApps',
+    id: 'lanzamiento-modinauta',
+    tag: 'Nuevo',
+    title: 'ModiNauta: imaginá cambios en tu espacio con IA gratis',
     summary:
-      'Ya podés acceder de forma directa y gratuita a PDFNauta desde el catálogo de JoApps para convertir, unir, dividir, comprimir, firmar y proteger documentos PDF.',
-    actionLabel: 'Abrir PDFNauta',
-    actionUrl: 'https://pdfnauta.joapps.com.ar',
+      'Subí una foto de tu comedor, habitación, terraza, cocina o baño, probá 18 ideas listas o tus propias instrucciones con comparador Antes/Después y presupuesto estimativo ARS/USD.',
+    actionLabel: 'Abrir ModiNauta',
+    actionUrl: 'https://modinauta.joapps.com.ar',
   },
   {
-    id: 'herramientas-en-desarrollo',
+    id: 'lanzamiento-voznauta',
     tag: 'Disponible',
-    title: 'StemNauta ya está disponible gratis para músicos',
+    title: 'VozNauta: transcriptor de voz a texto 100% local con Whisper IA',
     summary:
-      'Separá cualquier canción en 5 pistas reales (voz, batería, bajo, guitarra y otros), muteá tu instrumento en 1 clic, ajustá la velocidad sin cambiar el tono y descargá en WAV, MP3 o ZIP.',
-    actionLabel: 'Abrir StemNauta',
-    actionUrl: 'https://stemnauta.joapps.com.ar/',
+      'Convertí notas de voz de WhatsApp en lote, reuniones sin bots, videos y dictado en vivo a texto editable o subtítulos SRT/VTT sin subir tus audios a ningún servidor.',
+    actionLabel: 'Abrir VozNauta',
+    actionUrl: 'https://voznauta.joapps.com.ar',
   },
   {
-    id: 'arquitectura-ecosistema',
-    tag: 'Ecosistema',
-    title: 'Arquitectura modular pensada para sumar nuevas herramientas gratuitas',
+    id: 'lanzamiento-verinauta',
+    tag: 'Disponible',
+    title: 'VeriNauta: analizador de seguidores de Instagram sin contraseñas',
     summary:
-      'Cada aplicación de JoApps funciona de manera independiente, permitiendo incorporar nuevas utilidades sin afectar el rendimiento ni la estabilidad del resto del ecosistema.',
-    actionLabel: 'Sugerir una app',
-    actionUrl: '#sugerir',
+      'Descubrí quién no te sigue, compará 2 exportaciones .ZIP o realizá sorteos transparentes con placa 9:16 para Historias, 100% en tu navegador.',
+    actionLabel: 'Abrir VeriNauta',
+    actionUrl: 'https://verinauta.joapps.com.ar',
   },
 ];
