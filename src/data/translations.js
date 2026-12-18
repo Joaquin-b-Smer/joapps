@@ -138,15 +138,18 @@ export const translations = {
             'Sistema de notificaciones configurables',
           ],
         },
-        'transcriptor-voz': {
-          name: 'Transcriptor de voz a texto',
+        voznauta: {
+          name: 'VozNauta',
           shortDescription:
-            'Herramienta para convertir grabaciones de audio o dictados por voz en texto de manera sencilla y rápida.',
-          tags: ['Audio', 'Transcripción', 'Voz a texto'],
-          featuresLabel: 'Alcance previsto',
+            'Transcriptor de voz a texto 100% local con Whisper IA para audios de WhatsApp, reuniones sin bots, videos y dictado en vivo.',
+          tags: ['Voz a texto', 'Whisper IA', '100% Local', 'Gratis'],
+          featuresLabel: 'Funciones incluidas',
           features: [
-            'Conversión de notas de voz y grabaciones a texto editable',
-            'Interfaz directa sin configuraciones complejas',
+            'Transcribí notas de voz de WhatsApp (.ogg / .opus / .m4a) en lote',
+            'Grabación y transcripción de reuniones sin bots (Meet, Zoom, Teams)',
+            'Dictado por voz en tiempo real y modo 100% privado offline',
+            'Generador de subtítulos SRT y VTT para Reels, TikTok y YouTube',
+            'Exportación local a Word (.docx), PDF, SRT, VTT, Markdown, TXT y CSV',
           ],
         },
         'creador-baterias': {
@@ -170,7 +173,8 @@ export const translations = {
         'Elegí un área para filtrar el catálogo. La estructura está preparada para incorporar nuevas categorías a medida que crece el ecosistema.',
       toolSingular: 'herramienta',
       toolPlural: 'herramientas',
-      availableNow: (n) => `${n} disponible ahora · Ver categoría`,
+      availableNow: (n) =>
+        n === 1 ? '1 disponible ahora · Ver categoría' : `${n} disponibles ahora · Ver categoría`,
       viewProjects: 'Ver proyectos de esta categoría',
       items: {
         productividad: {
@@ -390,6 +394,7 @@ export const translations = {
         { name: 'PDFNauta — Suite PDF 100% Local', baseUrl: 'https://pdfnauta.joapps.com.ar' },
         { name: 'StemNauta — Separador de 5 Pistas IA', baseUrl: 'https://stemnauta.joapps.com.ar' },
         { name: 'ConverNauta — Conversor Multimedia Local', baseUrl: 'https://convernauta.joapps.com.ar' },
+        { name: 'VozNauta — Voz a Texto con Whisper IA', baseUrl: 'https://voznauta.joapps.com.ar' },
       ],
       links: {
         apps: 'Aplicaciones gratuitas',
@@ -580,15 +585,18 @@ export const translations = {
             'Configurable notifications',
           ],
         },
-        'transcriptor-voz': {
-          name: 'Voice-to-Text Transcriber',
+        voznauta: {
+          name: 'VozNauta',
           shortDescription:
-            'Turn audio recordings or voice dictation into clean, editable text quickly and easily.',
-          tags: ['Audio', 'Transcription', 'Speech to text'],
-          featuresLabel: 'Planned scope',
+            '100% local Whisper AI speech-to-text for WhatsApp voice notes, bot-free meetings, videos, and live dictation.',
+          tags: ['Speech to text', 'Whisper AI', '100% Local', 'Free'],
+          featuresLabel: 'Included features',
           features: [
-            'Convert voice notes and recordings into editable text',
-            'Direct interface with no complicated settings',
+            'Batch transcribe WhatsApp voice notes (.ogg / .opus / .m4a)',
+            'Record & transcribe bot-free meetings (Meet, Zoom, Teams)',
+            'Real-time live voice dictation and 100% private offline mode',
+            'Automatic SRT & VTT subtitle generator for Reels, TikTok & YouTube',
+            'Local export to Word (.docx), PDF, SRT, VTT, Markdown, TXT & CSV',
           ],
         },
         'creador-baterias': {
@@ -830,6 +838,7 @@ export const translations = {
         { name: 'PDFNauta — 100% Local PDF Suite', baseUrl: 'https://pdfnauta.joapps.com.ar' },
         { name: 'StemNauta — AI 5-Stem Music Separator', baseUrl: 'https://stemnauta.joapps.com.ar' },
         { name: 'ConverNauta — Local Media Converter', baseUrl: 'https://convernauta.joapps.com.ar' },
+        { name: 'VozNauta — Local Whisper Speech-to-Text', baseUrl: 'https://voznauta.joapps.com.ar' },
       ],
       links: {
         apps: 'Free applications',

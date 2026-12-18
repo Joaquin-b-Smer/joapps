@@ -102,6 +102,28 @@ export const apps = [
     ],
   },
   {
+    id: 'voznauta',
+    name: 'VozNauta',
+    shortDescription:
+      'Transcriptor de voz a texto 100% local con Whisper IA para audios de WhatsApp, reuniones sin bots, videos y dictado en vivo.',
+    category: 'productividad',
+    icon: 'Mic',
+    url: 'https://voznauta.joapps.com.ar',
+    plannedSubdomain: 'https://voznauta.joapps.com.ar',
+    status: APP_STATUS.AVAILABLE,
+    launchDate: null,
+    featured: true,
+    tags: ['Voz a texto', 'Whisper IA', '100% Local', 'Gratis'],
+    featuresLabel: 'Funciones incluidas',
+    features: [
+      'Transcribí notas de voz de WhatsApp (.ogg / .opus / .m4a) en lote',
+      'Grabación y transcripción de reuniones sin bots (Meet, Zoom, Teams)',
+      'Dictado por voz en tiempo real y modo 100% privado offline',
+      'Generador de subtítulos SRT y VTT para Reels, TikTok y YouTube',
+      'Exportación local a Word (.docx), PDF, SRT, VTT, Markdown, TXT y CSV',
+    ],
+  },
+  {
     id: 'creador-reels',
     name: 'Creador automático de Reels e historias',
     shortDescription:
@@ -140,25 +162,6 @@ export const apps = [
       'Carga rápida de recordatorios por voz o texto',
       'Vista de calendario y tareas diarias',
       'Sistema de notificaciones configurables',
-    ],
-  },
-  {
-    id: 'transcriptor-voz',
-    name: 'Transcriptor de voz a texto',
-    shortDescription:
-      'Herramienta para convertir grabaciones de audio o dictados por voz en texto de manera sencilla y rápida.',
-    category: 'productividad',
-    icon: 'Mic',
-    url: '',
-    plannedSubdomain: '',
-    status: APP_STATUS.COMING_SOON,
-    launchDate: null,
-    featured: false,
-    tags: ['Audio', 'Transcripción', 'Voz a texto'],
-    featuresLabel: 'Alcance previsto',
-    features: [
-      'Conversión de notas de voz y grabaciones a texto editable',
-      'Interfaz directa sin configuraciones complejas',
     ],
   },
   {

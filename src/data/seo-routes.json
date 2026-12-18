@@ -9,17 +9,17 @@
       "es": {
         "shortLabel": "Inicio",
         "title": "JoApps — Herramientas digitales gratuitas para simplificar tu día",
-        "description": "Ecosistema de aplicaciones web gratuitas y 100% locales en tu navegador: PDFNauta (suite PDF), StemNauta (separador de 5 pistas musicales) y ConverNauta (conversor multimedia). Sin registro ni suscripciones.",
+        "description": "Ecosistema de aplicaciones web gratuitas y 100% locales en tu navegador: PDFNauta (suite PDF), StemNauta (separador de 5 pistas musicales), ConverNauta (conversor multimedia) y VozNauta (voz a texto con Whisper IA). Sin registro ni suscripciones.",
         "h1": "Herramientas digitales gratuitas para simplificar tu día",
-        "subtitle": "Aplicaciones gratuitas, simples y 100% locales para PDF, música y multimedia: PDFNauta, StemNauta y ConverNauta sin registros ni suscripciones.",
+        "subtitle": "Aplicaciones gratuitas, simples y 100% locales para PDF, música, multimedia y voz a texto: PDFNauta, StemNauta, ConverNauta y VozNauta sin registros ni suscripciones.",
         "faqs": [
           {
             "q": "¿Las aplicaciones de JoApps son realmente gratuitas?",
-            "a": "Sí. Todas las aplicaciones públicas de JoApps (PDFNauta, StemNauta y ConverNauta) son 100% gratuitas. No trabajamos con suscripciones, planes pagos encubiertos ni límites artificiales."
+            "a": "Sí. Todas las aplicaciones públicas de JoApps (PDFNauta, StemNauta, ConverNauta y VozNauta) son 100% gratuitas. No trabajamos con suscripciones, planes pagos encubiertos ni límites artificiales."
           },
           {
             "q": "¿Qué herramientas están disponibles hoy en el ecosistema JoApps?",
-            "a": "Actualmente podés usar gratis PDFNauta (11 herramientas PDF con OCR y Excel), StemNauta (separador de canciones en 5 pistas con IA y metrónomo inteligente) y ConverNauta (conversor local de imágenes, video y audio)."
+            "a": "Actualmente podés usar gratis PDFNauta (11 herramientas PDF con OCR y Excel), StemNauta (separador de canciones en 5 pistas con IA y metrónomo inteligente), ConverNauta (conversor local de imágenes, video y audio) y VozNauta (transcriptor de voz a texto con Whisper IA)."
           },
           {
             "q": "¿Necesito crear una cuenta o subir mis archivos a un servidor?",
@@ -38,17 +38,17 @@
       "en": {
         "shortLabel": "Home",
         "title": "JoApps — Free Local-First Digital Tools to Simplify Your Day",
-        "description": "Ecosystem of free, 100% in-browser web apps: PDFNauta (PDF suite), StemNauta (AI 5-stem music separator), and ConverNauta (local media converter). No sign-up or subscriptions.",
+        "description": "Ecosystem of free, 100% in-browser web apps: PDFNauta (PDF suite), StemNauta (AI 5-stem music separator), ConverNauta (local media converter), and VozNauta (local Whisper AI speech-to-text). No sign-up or subscriptions.",
         "h1": "Free digital tools to simplify your day",
-        "subtitle": "Free, private, 100% local-first web tools for PDFs, music, and media: PDFNauta, StemNauta, and ConverNauta with no sign-up or subscriptions.",
+        "subtitle": "Free, private, 100% local-first web tools for PDFs, music, media, and voice-to-text: PDFNauta, StemNauta, ConverNauta, and VozNauta with no sign-up or subscriptions.",
         "faqs": [
           {
             "q": "Are JoApps applications really free?",
-            "a": "Yes. All public JoApps apps (PDFNauta, StemNauta, and ConverNauta) are 100% free with no subscriptions, hidden tiers, or artificial daily caps."
+            "a": "Yes. All public JoApps apps (PDFNauta, StemNauta, ConverNauta, and VozNauta) are 100% free with no subscriptions, hidden tiers, or artificial daily caps."
           },
           {
             "q": "Which tools are live in the JoApps ecosystem today?",
-            "a": "You can use PDFNauta (11 local PDF tools with OCR and Excel export), StemNauta (AI 5-stem song separator and smart metronome), and ConverNauta (local image, video, and audio converter) for free."
+            "a": "You can use PDFNauta (11 local PDF tools with OCR and Excel export), StemNauta (AI 5-stem song separator and smart metronome), ConverNauta (local image, video, and audio converter), and VozNauta (local Whisper AI speech-to-text) for free."
           },
           {
             "q": "Do I need an account or to upload my files to a server?",
@@ -181,6 +181,46 @@
           {
             "q": "Does ConverNauta add watermarks or daily limits?",
             "a": "Never. Everything runs locally on your device with no watermarks, no sign-up, and no artificial daily caps."
+          }
+        ]
+      }
+    },
+    {
+      "id": "voice-tools",
+      "esPath": "/transcriptor-voz-a-texto",
+      "enPath": "/en/voice-to-text-tools",
+      "category": "productividad",
+      "es": {
+        "shortLabel": "Transcriptor de Voz a Texto (VozNauta)",
+        "title": "Transcriptor de Voz a Texto Gratis con Whisper IA — JoApps & VozNauta",
+        "description": "Pasá voz a texto 100% local y gratis con VozNauta by JoApps: audios de WhatsApp (.ogg/.opus), reuniones sin bots, videos y dictado en vivo con exportación a Word, PDF y SRT.",
+        "h1": "Transcriptor de Voz a Texto 100% Local",
+        "subtitle": "Convertí notas de voz de WhatsApp, reuniones, videos y dictado en vivo a texto editable usando VozNauta by JoApps, gratis y sin subir archivos.",
+        "faqs": [
+          {
+            "q": "¿Qué puede transcribir VozNauta?",
+            "a": "Transcribí notas de voz de WhatsApp (.ogg, .opus, .m4a) en lote, grabá reuniones de Meet/Zoom/Teams sin bots, dictá en vivo o pasá videos MP4/WebM/MOV a texto y subtítulos SRT/VTT."
+          },
+          {
+            "q": "¿Mis audios se suben a algún servidor?",
+            "a": "No. Con Whisper IA local (WebGPU + CPU), la transcripción se ejecuta directamente dentro de tu navegador o celular con privacidad total."
+          }
+        ]
+      },
+      "en": {
+        "shortLabel": "Speech-to-Text (VozNauta)",
+        "title": "Free Local Speech-to-Text with Whisper AI — JoApps & VozNauta",
+        "description": "Convert speech to text 100% locally for free with VozNauta by JoApps: WhatsApp voice notes (.ogg/.opus), bot-free meetings, videos, and live dictation with Word, PDF & SRT export.",
+        "h1": "100% Local Speech-to-Text",
+        "subtitle": "Transcribe WhatsApp voice notes, meetings, videos, and live dictation into editable text using VozNauta by JoApps — free and zero uploads.",
+        "faqs": [
+          {
+            "q": "What can VozNauta transcribe?",
+            "a": "Batch WhatsApp voice notes (.ogg, .opus, .m4a), bot-free Meet/Zoom/Teams meetings, live dictation, and MP4/WebM/MOV videos into text or SRT/VTT subtitles."
+          },
+          {
+            "q": "Are my audio recordings uploaded to a server?",
+            "a": "Never. With local Whisper AI (WebGPU + CPU), transcription runs directly inside your browser for complete privacy."
           }
         ]
       }

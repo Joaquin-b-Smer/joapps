@@ -30,20 +30,23 @@
   <text x="80" y="382" font-family="system-ui, -apple-system, sans-serif" font-size="44" font-weight="800" fill="#FFD22D">para simplificar tu día, sin registros.</text>
 
   <!-- Ecosystem Chips -->
-  <g font-family="system-ui, sans-serif" font-size="20" font-weight="700">
-    <rect x="80" y="435" width="190" height="46" rx="12" fill="#18181B" stroke="#27272A" />
-    <text x="175" y="465" text-anchor="middle" fill="#E4E4E7">PDFNauta</text>
+  <g font-family="system-ui, sans-serif" font-size="19" font-weight="700">
+    <rect x="80" y="435" width="165" height="46" rx="12" fill="#18181B" stroke="#27272A" />
+    <text x="162" y="465" text-anchor="middle" fill="#E4E4E7">PDFNauta</text>
 
-    <rect x="286" y="435" width="200" height="46" rx="12" fill="#18181B" stroke="#27272A" />
-    <text x="386" y="465" text-anchor="middle" fill="#E4E4E7">StemNauta</text>
+    <rect x="260" y="435" width="175" height="46" rx="12" fill="#18181B" stroke="#27272A" />
+    <text x="347" y="465" text-anchor="middle" fill="#E4E4E7">StemNauta</text>
 
-    <rect x="502" y="435" width="220" height="46" rx="12" fill="#18181B" stroke="#27272A" />
-    <text x="612" y="465" text-anchor="middle" fill="#E4E4E7">ConverNauta</text>
+    <rect x="450" y="435" width="195" height="46" rx="12" fill="#18181B" stroke="#27272A" />
+    <text x="547" y="465" text-anchor="middle" fill="#E4E4E7">ConverNauta</text>
 
-    <rect x="738" y="435" width="245" height="46" rx="12" fill="#10B981" fill-opacity="0.14" stroke="#10B981" stroke-opacity="0.45" />
-    <text x="860" y="465" text-anchor="middle" fill="#34D399">100% Local y Privado</text>
+    <rect x="660" y="435" width="170" height="46" rx="12" fill="#18181B" stroke="#27272A" />
+    <text x="745" y="465" text-anchor="middle" fill="#E4E4E7">VozNauta</text>
+
+    <rect x="845" y="435" width="235" height="46" rx="12" fill="#10B981" fill-opacity="0.14" stroke="#10B981" stroke-opacity="0.45" />
+    <text x="962" y="465" text-anchor="middle" fill="#34D399">100% Local y Privado</text>
   </g>
 
   <!-- Footer -->
-  <text x="80" y="562" font-family="system-ui, sans-serif" font-size="22" font-weight="600" fill="#A1A1AA">joapps.com.ar  •  PDF • Música • Multimedia</text>
+  <text x="80" y="562" font-family="system-ui, sans-serif" font-size="22" font-weight="600" fill="#A1A1AA">joapps.com.ar  •  PDF • Música • Multimedia • Voz a Texto</text>
 </svg>
